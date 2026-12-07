@@ -2,324 +2,551 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <!-- Cette balise est CRUCIALE pour l'adaptation mobile -->
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI Remote Opportunities | micro1 & Mercor</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="color-scheme" content="light">
+    <title>AI Talent Network | micro1 & Mercor Opportunities</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-color: #0f172a;
-            --card-bg: #1e293b;
-            --text-main: #f8fafc;
-            --text-muted: #94a3b8;
-            --accent: #3b82f6;
-            --accent-hover: #2563eb;
-            --mercor-accent: #8b5cf6;
+            --paper: #ffffff;
+            --wash: #f3f7fd;
+            --ink: #0a1f44;
+            --body: #3a4a66;
+            --muted: #6b7a93;
+            --hairline: #dce4f2;
+            --blue: #1e4fd8;
+            --blue-deep: #163cae;
+            --blue-soft: #e6eefc;
+            --focus: #1e4fd8;
+
+            --serif: 'Fraunces', Georgia, 'Times New Roman', serif;
+            --sans: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
         }
 
-        * {
+        *, *::before, *::after {
+            box-sizing: border-box;
             margin: 0;
             padding: 0;
-            box-sizing: border-box;
-            font-family: 'Inter', sans-serif;
         }
+
+        html { scroll-behavior: smooth; }
 
         body {
-            background-color: var(--bg-color);
-            color: var(--text-main);
+            font-family: var(--sans);
+            background: var(--paper);
+            color: var(--body);
             line-height: 1.6;
-            display: flex;
-            flex-direction: column;
             min-height: 100vh;
-        }
-
-        .container {
-            max-width: 1100px;
-            margin: 0 auto;
-            padding: 40px 20px;
-            flex: 1;
-            width: 100%;
-        }
-
-        header {
-            text-align: center;
-            margin-bottom: 40px;
-        }
-
-        .badge {
-            background: rgba(59, 130, 246, 0.1);
-            color: var(--accent);
-            padding: 6px 16px;
-            border-radius: 20px;
-            font-size: 0.875rem;
-            font-weight: 600;
-            display: inline-block;
-            margin-bottom: 20px;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-
-        h1 {
-            font-size: 2.5rem;
-            font-weight: 800;
-            margin-bottom: 15px;
-            letter-spacing: -0.5px;
-        }
-
-        p.subtitle {
-            font-size: 1.125rem;
-            color: var(--text-muted);
-            max-width: 600px;
-            margin: 0 auto;
-        }
-
-        .section-title {
-            font-size: 1.8rem;
-            font-weight: 700;
-            margin: 40px 0 20px 0;
-            padding-bottom: 10px;
-            border-bottom: 2px solid rgba(255, 255, 255, 0.1);
-        }
-        .section-title.micro1 { color: #60a5fa; }
-        .section-title.mercor { color: #a78bfa; }
-
-        /* Grille flexible qui s'adapte au nombre de colonnes selon l'écran */
-        .jobs-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 20px;
-        }
-
-        .job-card {
-            background-color: var(--card-bg);
-            border-radius: 16px;
-            padding: 25px;
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
             display: flex;
             flex-direction: column;
-            border: 1px solid rgba(255, 255, 255, 0.05);
+            -webkit-font-smoothing: antialiased;
         }
 
-        .job-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-            border-color: rgba(59, 130, 246, 0.3);
+        a:focus-visible,
+        button:focus-visible {
+            outline: 3px solid var(--focus);
+            outline-offset: 3px;
+            border-radius: 4px;
         }
 
-        .job-card.mercor-card:hover {
-            border-color: rgba(139, 92, 246, 0.3);
+        .page {
+            width: 100%;
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 0 24px;
+            flex: 1;
         }
 
-        .job-title {
+        /* Header */
+        .masthead {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 28px 0;
+            border-bottom: 1px solid var(--hairline);
+        }
+
+        .brand {
+            font-family: var(--serif);
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--ink);
+            letter-spacing: -0.01em;
+        }
+
+        .brand span {
+            color: var(--blue);
+        }
+
+        .masthead nav {
+            font-size: 0.9rem;
+            color: var(--muted);
+        }
+
+        /* Hero */
+        .hero {
+            padding: 96px 0 72px;
+            display: grid;
+            grid-template-columns: 1.25fr 1fr;
+            gap: 56px;
+            align-items: end;
+        }
+
+        .hero h1 {
+            font-family: var(--serif);
+            font-weight: 700;
+            font-size: clamp(2.6rem, 5.4vw, 4.2rem);
+            line-height: 1.04;
+            letter-spacing: -0.025em;
+            color: var(--ink);
+            font-variation-settings: "opsz" 144;
+        }
+
+        .hero-copy {
+            font-size: 1.1rem;
+            color: var(--body);
+            max-width: 420px;
+            padding-bottom: 8px;
+        }
+
+        .hero-copy p + p {
+            margin-top: 16px;
+        }
+
+        .hero-copy .lede {
+            color: var(--ink);
+            font-weight: 500;
+        }
+
+        /* Sections */
+        .board {
+            padding-bottom: 88px;
+        }
+
+        .board-head {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 16px;
+            padding-bottom: 18px;
+            margin-bottom: 8px;
+            border-bottom: 2px solid var(--ink);
+        }
+
+        .board-head h2 {
+            font-family: var(--serif);
+            font-weight: 600;
+            font-size: 1.9rem;
+            letter-spacing: -0.015em;
+            color: var(--ink);
+        }
+
+        .board-head p {
+            font-size: 0.9rem;
+            color: var(--muted);
+            white-space: nowrap;
+        }
+
+        .board + .board {
+            padding-top: 16px;
+        }
+
+        /* Listing rows */
+        .listings {
+            list-style: none;
+        }
+
+        .listing {
+            display: grid;
+            grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) auto;
+            gap: 32px;
+            align-items: center;
+            padding: 28px 0;
+            border-bottom: 1px solid var(--hairline);
+            transition: background-color 0.25s ease;
+        }
+
+        .listing:hover {
+            background-color: var(--wash);
+        }
+
+        .listing-main {
+            padding: 0 4px;
+        }
+
+        .listing-title {
+            font-family: var(--serif);
+            font-weight: 600;
+            font-size: 1.3rem;
+            color: var(--ink);
+            line-height: 1.25;
+            margin-bottom: 6px;
+        }
+
+        .listing-desc {
+            font-size: 0.95rem;
+            color: var(--body);
+        }
+
+        .listing-meta {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            align-items: flex-start;
+        }
+
+        .pay {
+            font-family: var(--serif);
             font-size: 1.25rem;
             font-weight: 600;
-            margin-bottom: 10px;
+            color: var(--blue);
+            font-variant-numeric: lining-nums tabular-nums;
         }
 
-        .job-pay {
-            color: #10b981;
-            font-weight: 600;
-            font-size: 1.1rem;
-            margin-bottom: 15px;
+        .pay small {
+            font-family: var(--sans);
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--muted);
+            margin-left: 2px;
         }
 
-        .job-tags {
+        .tags {
             display: flex;
             flex-wrap: wrap;
-            gap: 8px;
-            margin-bottom: 20px;
+            gap: 6px;
         }
 
         .tag {
-            background: rgba(255, 255, 255, 0.05);
-            padding: 4px 12px;
-            border-radius: 6px;
-            font-size: 0.75rem;
-            color: var(--text-muted);
+            font-size: 0.78rem;
+            font-weight: 500;
+            padding: 3px 10px;
+            border-radius: 999px;
+            border: 1px solid var(--hairline);
+            color: var(--body);
+            background: var(--paper);
+            white-space: nowrap;
         }
 
-        .tag.location-us {
-            background: rgba(239, 68, 68, 0.1);
-            color: #f87171;
-            border: 1px solid rgba(239, 68, 68, 0.2);
-            font-weight: 600;
+        .tag.region-us {
+            border-color: var(--ink);
+            color: var(--ink);
         }
-        .tag.location-global {
-            background: rgba(16, 185, 129, 0.1);
-            color: #34d399;
-            border: 1px solid rgba(16, 185, 129, 0.2);
-            font-weight: 600;
+
+        .tag.region-global {
+            background: var(--blue-soft);
+            border-color: transparent;
+            color: var(--blue-deep);
         }
+
         .tag.openings {
-            background: rgba(245, 158, 11, 0.1);
-            color: #fbbf24;
-            border: 1px solid rgba(245, 158, 11, 0.2);
-            font-weight: 600;
+            color: var(--muted);
         }
 
-        .job-desc {
-            color: var(--text-muted);
-            font-size: 0.9rem;
-            margin-bottom: 25px;
-            flex: 1;
-        }
-
-        .btn {
-            display: block;
-            width: 100%;
-            background-color: var(--accent);
-            color: white;
-            text-align: center;
-            padding: 14px; /* Un peu plus grand pour le tactile sur mobile */
+        .apply {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 168px;
+            padding: 12px 20px;
             border-radius: 8px;
-            text-decoration: none;
+            background: var(--blue);
+            color: #ffffff;
+            font-size: 0.92rem;
             font-weight: 600;
-            transition: background-color 0.2s;
+            text-decoration: none;
+            transition: background-color 0.2s ease;
+            white-space: nowrap;
         }
 
-        .btn:hover {
-            background-color: var(--accent-hover);
+        .apply:hover {
+            background: var(--blue-deep);
         }
 
-        .btn.mercor-btn {
-            background-color: var(--mercor-accent);
+        .apply.outline {
+            background: transparent;
+            color: var(--blue);
+            box-shadow: inset 0 0 0 1.5px var(--blue);
         }
 
-        .btn.mercor-btn:hover {
-            background-color: #7c3aed;
+        .apply.outline:hover {
+            background: var(--blue-soft);
         }
 
+        /* Footer */
         footer {
-            text-align: center;
-            padding: 30px 20px;
-            color: var(--text-muted);
+            width: 100%;
+            max-width: 1080px;
+            margin: 0 auto;
+            border-top: 1px solid var(--hairline);
+            padding: 28px 24px;
             font-size: 0.875rem;
-            border-top: 1px solid rgba(255, 255, 255, 0.05);
-            margin-top: 40px;
+            color: var(--muted);
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
         }
 
-        /* --- ADAPTATION POUR MOBILES ET TABLETTES --- */
-        @media (max-width: 768px) {
-            h1 { font-size: 2rem; }
-            p.subtitle { font-size: 1rem; }
-            .section-title { font-size: 1.5rem; }
-            .container { padding: 20px 15px; }
-            .job-card { padding: 20px; }
-            
-            /* Force une seule colonne sur les petits écrans */
-            .jobs-grid { 
-                grid-template-columns: 1fr; 
+        /* Single entrance, on load only */
+        @media (prefers-reduced-motion: no-preference) {
+            .hero > * {
+                animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
             }
+            .hero > .hero-copy {
+                animation-delay: 0.12s;
+            }
+            @keyframes rise {
+                from { opacity: 0; transform: translateY(12px); }
+                to   { opacity: 1; transform: none; }
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            *, *::before, *::after {
+                transition: none !important;
+                animation: none !important;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 860px) {
+            .hero {
+                grid-template-columns: 1fr;
+                gap: 28px;
+                padding: 64px 0 52px;
+            }
+
+            .listing {
+                grid-template-columns: 1fr;
+                gap: 18px;
+                padding: 24px 0;
+            }
+
+            .listing-meta {
+                flex-direction: row;
+                flex-wrap: wrap;
+                align-items: center;
+                justify-content: space-between;
+            }
+
+            .apply {
+                width: 100%;
+                min-width: 0;
+            }
+
+            .listing-meta .tags {
+                order: 3;
+            }
+        }
+
+        @media (max-width: 520px) {
+            .page { padding: 0 18px; }
+            .masthead nav { display: none; }
+            .board-head { flex-direction: column; align-items: flex-start; gap: 6px; }
+            .board-head p { white-space: normal; }
+            .hero h1 { font-size: 2.3rem; }
+            footer { flex-direction: column; }
         }
     </style>
 </head>
 <body>
 
-    <div class="container">
-        <header>
-            <span class="badge">Exclusive Partner Network</span>
-            <h1>Work on the Future of AI</h1>
-            <p class="subtitle">We connect top-tier experts with leading AI labs. Review data, train models, and earn highly competitive rates from anywhere in the world.</p>
+    <div class="page">
+
+        <header class="masthead">
+            <div class="brand">AI Talent <span>Network</span></div>
+            <nav aria-label="Principal">Expert network for AI labs</nav>
         </header>
 
-        <!-- SECTION MICRO1 -->
-        <h2 class="section-title micro1">🔥 micro1 Opportunities</h2>
-        <main class="jobs-grid">
-            
-            <div class="job-card">
-                <div class="job-title">Rust Architect / Backend</div>
-                <div class="job-pay">$50 - $70 / hr</div>
-                <div class="job-tags">
-                    <span class="tag location-global">🌍 Global</span>
-                    <span class="tag openings">🔥 10 Openings</span>
-                    <span class="tag">15+ hrs/week</span>
-                </div>
-                <div class="job-desc">
-                    Solve and validate Rust backend problems involving service behavior, APIs, concurrency, and production reliability.
-                </div>
-                <a href="METTRE_LE_LIEN_MICRO1_RUST_ICI" target="_blank" class="btn">Apply via micro1</a>
+        <section class="hero" aria-labelledby="hero-title">
+            <h1 id="hero-title">Work on the future of AI.</h1>
+            <div class="hero-copy">
+                <p class="lede">We connect top-tier experts with leading AI labs.</p>
+                <p>Review data, train models, and earn highly competitive rates from anywhere in the world.</p>
+            </div>
+        </section>
+
+        <!-- MICRO1 -->
+        <section class="board" aria-labelledby="micro1-title">
+            <div class="board-head">
+                <h2 id="micro1-title">micro1</h2>
+                <p>8 open roles</p>
             </div>
 
-            <div class="job-card">
-                <div class="job-title">Board-Certified Endocrinologist</div>
-                <div class="job-pay">$100 - $150 / hr</div>
-                <div class="job-tags">
-                    <span class="tag location-us">🇺🇸 US Only</span>
-                    <span class="tag openings">🔥 100 Openings</span>
-                    <span class="tag">Medical AI</span>
-                </div>
-                <div class="job-desc">
-                    Review AI-generated medical cases, diagnoses, and management plans. Evaluate hormone panels and diabetes management.
-                </div>
-                <a href="METTRE_LE_LIEN_MICRO1_MEDECIN_ICI" target="_blank" class="btn">Apply via micro1</a>
+            <ul class="listings">
+                
+                <!-- NOUVELLE OFFRE 1 : ATTORNEY -->
+                <li class="listing">
+                    <div class="listing-main">
+                        <h3 class="listing-title">Attorney, Legal Research and Analysis</h3>
+                        <p class="listing-desc">Explain legal reasoning, synthesize evidence, and write briefs to train advanced legal AI models.</p>
+                    </div>
+                    <div class="listing-meta">
+                        <div class="pay">$80 – $150 <small>/ hr</small></div>
+                        <div class="tags">
+                            <span class="tag region-us">US only</span>
+                            <span class="tag openings">100 openings</span>
+                            <span class="tag">Legal AI</span>
+                        </div>
+                    </div>
+                    <!-- METTRE LE LIEN ATTORNEY ICI -->
+                    <a href="METTRE_LE_LIEN_ATTORNEY_ICI" target="_blank" rel="noopener" class="apply">Apply via micro1</a>
+                </li>
+
+                <!-- NOUVELLE OFFRE 2 : CONTRACT ATTORNEY -->
+                <li class="listing">
+                    <div class="listing-main">
+                        <h3 class="listing-title">Contract Attorney</h3>
+                        <p class="listing-desc">Draft, redline, and negotiate contracts to help build robust AI systems for legal analysis.</p>
+                    </div>
+                    <div class="listing-meta">
+                        <div class="pay">$80 – $130 <small>/ hr</small></div>
+                        <div class="tags">
+                            <span class="tag region-us">US only</span>
+                            <span class="tag openings">100 openings</span>
+                            <span class="tag">Contract Law</span>
+                        </div>
+                    </div>
+                    <!-- METTRE LE LIEN CONTRACT ATTORNEY ICI -->
+                    <a href="METTRE_LE_LIEN_CONTRACT_ATTORNEY_ICI" target="_blank" rel="noopener" class="apply">Apply via micro1</a>
+                </li>
+
+                <!-- NOUVELLE OFFRE 3 : PARALEGAL -->
+                <li class="listing">
+                    <div class="listing-main">
+                        <h3 class="listing-title">Paralegal and Law School Students</h3>
+                        <p class="listing-desc">Conduct legal research, writing, and analytical reasoning to support AI model training.</p>
+                    </div>
+                    <div class="listing-meta">
+                        <div class="pay">$50 – $100 <small>/ hr</small></div>
+                        <div class="tags">
+                            <span class="tag region-us">US only</span>
+                            <span class="tag openings">100 openings</span>
+                            <span class="tag">Legal Research</span>
+                        </div>
+                    </div>
+                    <!-- METTRE LE LIEN PARALEGAL ICI -->
+                    <a href="METTRE_LE_LIEN_PARALEGAL_ICI" target="_blank" rel="noopener" class="apply">Apply via micro1</a>
+                </li>
+
+                <!-- ANCIENNES OFFRES -->
+                <li class="listing">
+                    <div class="listing-main">
+                        <h3 class="listing-title">Rust Architect / Backend</h3>
+                        <p class="listing-desc">Solve and validate Rust backend problems involving service behavior, APIs, concurrency, and production reliability.</p>
+                    </div>
+                    <div class="listing-meta">
+                        <div class="pay">$50 – $70 <small>/ hr</small></div>
+                        <div class="tags">
+                            <span class="tag region-global">Global</span>
+                            <span class="tag openings">10 openings</span>
+                            <span class="tag">15+ hrs/week</span>
+                        </div>
+                    </div>
+                    <a href="https://jobs.micro1.ai/post/6f83d131-cbf2-4817-a66f-99e05104eb47?referralCode=b5181a5a-6b38-4d69-b639-b568a494189d" target="_blank" rel="noopener" class="apply">Apply via micro1</a>
+                </li>
+
+                <li class="listing">
+                    <div class="listing-main">
+                        <h3 class="listing-title">Board-Certified Endocrinologist</h3>
+                        <p class="listing-desc">Review AI-generated medical cases, diagnoses, and management plans. Evaluate hormone panels and diabetes management.</p>
+                    </div>
+                    <div class="listing-meta">
+                        <div class="pay">$100 – $150 <small>/ hr</small></div>
+                        <div class="tags">
+                            <span class="tag region-us">US only</span>
+                            <span class="tag openings">100 openings</span>
+                            <span class="tag">Medical AI</span>
+                        </div>
+                    </div>
+                    <a href="METTRE_LE_LIEN_MICRO1_MEDECIN_ICI" target="_blank" rel="noopener" class="apply">Apply via micro1</a>
+                </li>
+
+                <li class="listing">
+                    <div class="listing-main">
+                        <h3 class="listing-title">Computational Life Scientist</h3>
+                        <p class="listing-desc">Create realistic computational life-science tasks, evaluate model outputs, and identify biological or statistical errors.</p>
+                    </div>
+                    <div class="listing-meta">
+                        <div class="pay">$60 – $120 <small>/ hr</small></div>
+                        <div class="tags">
+                            <span class="tag region-global">Global</span>
+                            <span class="tag openings">100 openings</span>
+                            <span class="tag">Python</span>
+                        </div>
+                    </div>
+                    <a href="https://jobs.micro1.ai/post/897f0ed9-1fec-447a-a48a-7d188823b207?referralCode=b5181a5a-6b38-4d69-b639-b568a494189d" target="_blank" rel="noopener" class="apply">Apply via micro1</a>
+                </li>
+
+                <li class="listing">
+                    <div class="listing-main">
+                        <h3 class="listing-title">Junior Lawyer (U.S. Law)</h3>
+                        <p class="listing-desc">Review and annotate complex legal documents, conduct cite-checking, and evaluate legal writing samples to train legal AI.</p>
+                    </div>
+                    <div class="listing-meta">
+                        <div class="pay">$50 – $80 <small>/ hr</small></div>
+                        <div class="tags">
+                            <span class="tag region-us">US only</span>
+                            <span class="tag openings">10 openings</span>
+                            <span class="tag">J.D. required</span>
+                        </div>
+                    </div>
+                    <a href="https://jobs.micro1.ai/post/0e78e401-56d5-423c-8b26-bcf85bab25ff?referralCode=b5181a5a-6b38-4d69-b639-b568a494189d" target="_blank" rel="noopener" class="apply">Apply via micro1</a>
+                </li>
+
+                <li class="listing">
+                    <div class="listing-main">
+                        <h3 class="listing-title">Image Annotator</h3>
+                        <p class="listing-desc">Compare images, identify visual AI errors, and provide clear written feedback. No prior AI experience needed.</p>
+                    </div>
+                    <div class="listing-meta">
+                        <div class="pay">$21 – $45 <small>/ hr</small></div>
+                        <div class="tags">
+                            <span class="tag region-us">US only</span>
+                            <span class="tag openings">1,000 openings</span>
+                            <span class="tag">Part-time</span>
+                        </div>
+                    </div>
+                    <a href="METTRE_LE_LIEN_MICRO1_IMAGE_ANNOTATOR_ICI" target="_blank" rel="noopener" class="apply">Apply via micro1</a>
+                </li>
+            </ul>
+        </section>
+
+        <!-- MERCOR -->
+        <section class="board" aria-labelledby="mercor-title">
+            <div class="board-head">
+                <h2 id="mercor-title">Mercor</h2>
+                <p>1 open role</p>
             </div>
 
-            <div class="job-card">
-                <div class="job-title">Computational Life Scientist</div>
-                <div class="job-pay">$60 - $120 / hr</div>
-                <div class="job-tags">
-                    <span class="tag location-global">🌍 Global</span>
-                    <span class="tag openings">🔥 100 Openings</span>
-                    <span class="tag">Python</span>
-                </div>
-                <div class="job-desc">
-                    Create realistic computational life-science tasks, evaluate model outputs, and identify biological or statistical errors.
-                </div>
-                <a href="METTRE_LE_LIEN_MICRO1_LIFESCIENCES_ICI" target="_blank" class="btn">Apply via micro1</a>
-            </div>
+            <ul class="listings">
+                <li class="listing">
+                    <div class="listing-main">
+                        <h3 class="listing-title">Film &amp; Video Craft Expert</h3>
+                        <p class="listing-desc">Apply your expertise in camera, VFX, editing, and performance to train next-generation AI models.</p>
+                    </div>
+                    <div class="listing-meta">
+                        <div class="pay">$70 – $100 <small>/ hr</small></div>
+                        <div class="tags">
+                            <span class="tag region-global">Global</span>
+                            <span class="tag openings">55 hired this month</span>
+                            <span class="tag">Part-time</span>
+                        </div>
+                    </div>
+                    <a href="METTRE_LE_LIEN_MERCOR_ICI" target="_blank" rel="noopener" class="apply outline">Apply via Mercor</a>
+                </li>
+            </ul>
+        </section>
 
-            <div class="job-card">
-                <div class="job-title">Junior Lawyer (U.S. Law)</div>
-                <div class="job-pay">$50 - $80 / hr</div>
-                <div class="job-tags">
-                    <span class="tag location-us">🇺🇸 US Only</span>
-                    <span class="tag openings">🔥 10 Openings</span>
-                    <span class="tag">J.D. Required</span>
-                </div>
-                <div class="job-desc">
-                    Review and annotate complex legal documents, conduct cite-checking, and evaluate legal writing samples to train legal AI.
-                </div>
-                <a href="METTRE_LE_LIEN_MICRO1_JURISTE_ICI" target="_blank" class="btn">Apply via micro1</a>
-            </div>
-
-            <div class="job-card">
-                <div class="job-title">Image Annotator</div>
-                <div class="job-pay">$21 - $45 / hr</div>
-                <div class="job-tags">
-                    <span class="tag location-us">🇺🇸 US Only</span>
-                    <span class="tag openings">🔥 1,000 Openings</span>
-                    <span class="tag">Part-time</span>
-                </div>
-                <div class="job-desc">
-                    Compare images, identify visual AI errors, and provide clear written feedback. No prior AI experience needed.
-                </div>
-                <a href="METTRE_LE_LIEN_MICRO1_IMAGE_ANNOTATOR_ICI" target="_blank" class="btn">Apply via micro1</a>
-            </div>
-        </main>
-
-        <!-- SECTION MERCOR -->
-        <h2 class="section-title mercor">✨ Mercor Opportunities</h2>
-        <main class="jobs-grid">
-
-            <div class="job-card mercor-card">
-                <div class="job-title">Film & Video Craft Expert</div>
-                <div class="job-pay">$70 - $100 / hr</div>
-                <div class="job-tags">
-                    <span class="tag location-global">🌍 Global</span>
-                    <span class="tag openings">🔥 55 Hired this month</span>
-                    <span class="tag">Part-time</span>
-                </div>
-                <div class="job-desc">
-                    Apply your expertise in camera, VFX, editing, and performance to train next-generation AI models.
-                </div>
-                <a href="METTRE_LE_LIEN_MERCOR_ICI" target="_blank" class="btn mercor-btn">Apply via Mercor</a>
-            </div>
-
-        </main>
     </div>
 
     <footer>
-        &copy; 2024 Independent Recruiting Partner. All rights reserved.
+        <span>&copy; 2026 AI Talent Network. All rights reserved.</span>
+        <span>Rates are indicative and set by each platform.</span>
     </footer>
 
 </body>
