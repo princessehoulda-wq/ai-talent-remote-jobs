@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="color-scheme" content="light">
-    <title>AI Talent Network | micro1 & Mercor Opportunities</title>
+    <title>AI Talent Network | Top Remote Opportunities</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -19,19 +19,13 @@
             --blue: #1e4fd8;
             --blue-deep: #163cae;
             --blue-soft: #e6eefc;
-            --focus: #1e4fd8;
-
             --serif: 'Fraunces', Georgia, 'Times New Roman', serif;
             --sans: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
         }
 
-        *, *::before, *::after {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
         html { scroll-behavior: smooth; }
+        [hidden] { display: none !important; }
 
         body {
             font-family: var(--sans);
@@ -44,183 +38,239 @@
             -webkit-font-smoothing: antialiased;
         }
 
-        a:focus-visible,
-        button:focus-visible {
-            outline: 3px solid var(--focus);
+        a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+            outline: 3px solid var(--blue);
             outline-offset: 3px;
             border-radius: 4px;
         }
 
-        .page {
-            width: 100%;
-            max-width: 1080px;
-            margin: 0 auto;
-            padding: 0 24px;
-            flex: 1;
-        }
+        .page { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 24px; flex: 1; }
 
-        /* Header */
+        /* ---------- Header / nav ---------- */
         .masthead {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 28px 0;
+            flex-wrap: wrap;
+            gap: 12px 24px;
+            padding: 24px 0;
             border-bottom: 1px solid var(--hairline);
         }
-
         .brand {
             font-family: var(--serif);
             font-weight: 700;
             font-size: 1.1rem;
             color: var(--ink);
+            text-decoration: none;
             letter-spacing: -0.01em;
         }
-
-        .brand span {
-            color: var(--blue);
-        }
-
-        .masthead nav {
-            font-size: 0.9rem;
+        .brand span { color: var(--blue); }
+        .nav { display: flex; gap: 24px; flex-wrap: wrap; }
+        .nav a {
             color: var(--muted);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            padding: 6px 0;
+            border-bottom: 2px solid transparent;
+            transition: color 0.2s ease, border-color 0.2s ease;
         }
+        .nav a:hover { color: var(--ink); }
+        .nav a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--blue); }
 
-        /* Hero */
+        /* ---------- Shared ---------- */
+        .eyebrow-text { font-size: 0.95rem; color: var(--muted); }
+        h1.display {
+            font-family: var(--serif);
+            font-weight: 700;
+            font-size: clamp(2.4rem, 5vw, 4rem);
+            line-height: 1.05;
+            letter-spacing: -0.025em;
+            color: var(--ink);
+            font-variation-settings: "opsz" 144;
+        }
+        .section-head {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px 16px;
+            padding-bottom: 14px;
+            margin-bottom: 8px;
+            border-bottom: 2px solid var(--ink);
+        }
+        .section-head h2 {
+            font-family: var(--serif);
+            font-weight: 600;
+            font-size: clamp(1.6rem, 3vw, 2rem);
+            letter-spacing: -0.015em;
+            color: var(--ink);
+        }
+        .section-head p { font-size: 0.9rem; color: var(--muted); }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 13px 24px;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            text-decoration: none;
+            border: 1.5px solid var(--blue);
+            transition: background-color 0.2s ease, color 0.2s ease;
+            cursor: pointer;
+            font-family: var(--sans);
+        }
+        .btn-primary { background: var(--blue); color: #fff; }
+        .btn-primary:hover { background: var(--blue-deep); border-color: var(--blue-deep); }
+        .btn-ghost { background: transparent; color: var(--blue); }
+        .btn-ghost:hover { background: var(--blue-soft); }
+
+        /* ---------- Home ---------- */
         .hero {
-            padding: 96px 0 72px;
+            padding: 80px 0 64px;
             display: grid;
             grid-template-columns: 1.25fr 1fr;
             gap: 56px;
             align-items: end;
         }
+        .hero-copy { font-size: 1.1rem; max-width: 440px; }
+        .hero-copy p + p { margin-top: 16px; }
+        .hero-copy .lede { color: var(--ink); font-weight: 500; }
+        .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
 
-        .hero h1 {
-            font-family: var(--serif);
-            font-weight: 700;
-            font-size: clamp(2.6rem, 5.4vw, 4.2rem);
-            line-height: 1.04;
-            letter-spacing: -0.025em;
-            color: var(--ink);
-            font-variation-settings: "opsz" 144;
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 20px;
+            padding-bottom: 80px;
         }
-
-        .hero-copy {
-            font-size: 1.1rem;
-            color: var(--body);
-            max-width: 420px;
-            padding-bottom: 8px;
-        }
-
-        .hero-copy p + p {
-            margin-top: 16px;
-        }
-
-        .hero-copy .lede {
-            color: var(--ink);
-            font-weight: 500;
-        }
-
-        /* Sections */
-        .board {
-            padding-bottom: 88px;
-        }
-
-        .board-head {
+        .category-card {
             display: flex;
-            align-items: baseline;
+            flex-direction: column;
             justify-content: space-between;
-            gap: 16px;
-            padding-bottom: 18px;
-            margin-bottom: 8px;
-            border-bottom: 2px solid var(--ink);
+            gap: 20px;
+            min-height: 190px;
+            padding: 28px;
+            background: var(--wash);
+            border: 1px solid var(--hairline);
+            border-radius: 12px;
+            text-decoration: none;
+            color: inherit;
+            transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
         }
-
-        .board-head h2 {
+        .category-card:hover {
+            background: var(--paper);
+            border-color: var(--blue);
+            box-shadow: 0 10px 30px rgba(30, 79, 216, 0.08);
+            transform: translateY(-3px);
+        }
+        .category-card h3 {
             font-family: var(--serif);
-            font-weight: 600;
-            font-size: 1.9rem;
-            letter-spacing: -0.015em;
+            font-size: 1.4rem;
             color: var(--ink);
+            margin-bottom: 8px;
+            line-height: 1.2;
         }
-
-        .board-head p {
+        .category-card p { color: var(--muted); font-size: 0.95rem; }
+        .category-card .meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
             font-size: 0.9rem;
-            color: var(--muted);
-            white-space: nowrap;
+            font-weight: 600;
+            color: var(--blue);
+        }
+        .category-card .count { color: var(--muted); font-weight: 500; }
+
+        .cta-band {
+            margin-bottom: 96px;
+            padding: 48px;
+            border-radius: 16px;
+            background: var(--blue-soft);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 24px;
+        }
+        .cta-band h2 {
+            font-family: var(--serif);
+            font-size: clamp(1.6rem, 3vw, 2.1rem);
+            color: var(--ink);
+            letter-spacing: -0.015em;
+            max-width: 480px;
         }
 
-        .board + .board {
-            padding-top: 16px;
-        }
+        /* ---------- Explore ---------- */
+        .page-intro { padding: 64px 0 32px; }
+        .page-intro h1 { font-size: clamp(2.2rem, 4.5vw, 3.4rem); }
+        .page-intro p { margin-top: 14px; font-size: 1.05rem; max-width: 560px; }
 
-        /* Listing rows */
-        .listings {
-            list-style: none;
+        .chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 28px;
         }
+        .chip {
+            font-size: 0.9rem;
+            font-weight: 600;
+            padding: 8px 16px;
+            border-radius: 999px;
+            border: 1px solid var(--hairline);
+            color: var(--body);
+            text-decoration: none;
+            background: var(--paper);
+            transition: all 0.2s ease;
+        }
+        .chip:hover { border-color: var(--blue); color: var(--blue); }
+        .chip[aria-current="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
 
+        .listings { list-style: none; padding-bottom: 96px; }
         .listing {
             display: grid;
             grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) auto;
             gap: 32px;
             align-items: center;
-            padding: 28px 0;
+            padding: 24px 0;
             border-bottom: 1px solid var(--hairline);
             transition: background-color 0.25s ease;
         }
-
-        .listing:hover {
-            background-color: var(--wash);
+        .listing:hover { background-color: var(--wash); }
+        .listing-main { padding: 0 4px; }
+        .platform-tag {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 4px;
+            background: var(--blue-soft);
+            color: var(--blue-deep);
+            margin-bottom: 8px;
         }
-
-        .listing-main {
-            padding: 0 4px;
-        }
-
         .listing-title {
             font-family: var(--serif);
             font-weight: 600;
-            font-size: 1.3rem;
+            font-size: 1.25rem;
             color: var(--ink);
             line-height: 1.25;
             margin-bottom: 6px;
         }
-
-        .listing-desc {
-            font-size: 0.95rem;
-            color: var(--body);
-        }
-
-        .listing-meta {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-            align-items: flex-start;
-        }
-
+        .listing-desc { font-size: 0.95rem; }
+        .listing-meta { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
         .pay {
             font-family: var(--serif);
-            font-size: 1.25rem;
+            font-size: 1.2rem;
             font-weight: 600;
             color: var(--blue);
             font-variant-numeric: lining-nums tabular-nums;
         }
-
-        .pay small {
-            font-family: var(--sans);
-            font-size: 0.8rem;
-            font-weight: 500;
-            color: var(--muted);
-            margin-left: 2px;
-        }
-
-        .tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px;
-        }
-
+        .pay small { font-family: var(--sans); font-size: 0.8rem; font-weight: 500; color: var(--muted); }
+        .tags { display: flex; flex-wrap: wrap; gap: 6px; }
         .tag {
-            font-size: 0.78rem;
+            font-size: 0.75rem;
             font-weight: 500;
             padding: 3px 10px;
             border-radius: 999px;
@@ -229,53 +279,78 @@
             background: var(--paper);
             white-space: nowrap;
         }
-
-        .tag.region-us {
-            border-color: var(--ink);
-            color: var(--ink);
-        }
-
-        .tag.region-global {
-            background: var(--blue-soft);
-            border-color: transparent;
-            color: var(--blue-deep);
-        }
-
-        .tag.openings {
-            color: var(--muted);
-        }
-
+        .tag.region-us { border-color: var(--ink); color: var(--ink); }
+        .tag.region-global { background: var(--blue-soft); border-color: transparent; color: var(--blue-deep); }
         .apply {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            min-width: 168px;
+            min-width: 170px;
             padding: 12px 20px;
             border-radius: 8px;
             background: var(--blue);
-            color: #ffffff;
-            font-size: 0.92rem;
+            color: #fff;
+            font-size: 0.9rem;
             font-weight: 600;
             text-decoration: none;
-            transition: background-color 0.2s ease;
             white-space: nowrap;
+            transition: background-color 0.2s ease;
         }
+        .apply:hover { background: var(--blue-deep); }
+        .empty { padding: 40px 0; color: var(--muted); }
 
-        .apply:hover {
-            background: var(--blue-deep);
+        /* ---------- Contact ---------- */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 64px;
+            padding-bottom: 96px;
+            align-items: start;
         }
-
-        .apply.outline {
-            background: transparent;
+        .contact-info p { margin-top: 16px; font-size: 1.05rem; }
+        .contact-email {
+            display: inline-block;
+            margin-top: 28px;
+            font-family: var(--serif);
+            font-size: clamp(1.25rem, 2.6vw, 1.6rem);
+            font-weight: 600;
             color: var(--blue);
-            box-shadow: inset 0 0 0 1.5px var(--blue);
+            text-decoration: none;
+            word-break: break-word;
+            border-bottom: 2px solid var(--blue-soft);
         }
-
-        .apply.outline:hover {
-            background: var(--blue-soft);
+        .contact-email:hover { border-bottom-color: var(--blue); }
+        .contact-form {
+            display: grid;
+            gap: 18px;
+            padding: 36px;
+            background: var(--wash);
+            border: 1px solid var(--hairline);
+            border-radius: 16px;
         }
+        .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+        .field { display: flex; flex-direction: column; gap: 6px; }
+        .field label { font-size: 0.9rem; font-weight: 600; color: var(--ink); }
+        .field input, .field select, .field textarea {
+            font-family: var(--sans);
+            font-size: 1rem;
+            color: var(--ink);
+            background: var(--paper);
+            border: 1px solid var(--hairline);
+            border-radius: 8px;
+            padding: 12px 14px;
+            width: 100%;
+        }
+        .field textarea { min-height: 150px; resize: vertical; }
+        .field input:focus, .field select:focus, .field textarea:focus {
+            outline: none;
+            border-color: var(--blue);
+            box-shadow: 0 0 0 3px var(--blue-soft);
+        }
+        .form-note { font-size: 0.85rem; color: var(--muted); }
+        .contact-form .btn { width: 100%; }
 
-        /* Footer */
+        /* ---------- Footer ---------- */
         footer {
             width: 100%;
             max-width: 1080px;
@@ -289,67 +364,59 @@
             flex-wrap: wrap;
             gap: 12px;
         }
+        footer a { color: var(--blue); text-decoration: none; }
+        footer a:hover { text-decoration: underline; }
 
-        /* Single entrance, on load only */
-        @media (prefers-reduced-motion: no-preference) {
-            .hero > * {
-                animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-            }
-            .hero > .hero-copy {
-                animation-delay: 0.12s;
-            }
-            @keyframes rise {
-                from { opacity: 0; transform: translateY(12px); }
-                to   { opacity: 1; transform: none; }
-            }
+        /* ---------- Responsive ---------- */
+        @media (max-width: 1024px) {
+            .listing { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
+            .listing .apply { grid-column: 1 / -1; width: 100%; }
         }
 
-        @media (prefers-reduced-motion: reduce) {
-            html { scroll-behavior: auto; }
-            *, *::before, *::after {
-                transition: none !important;
-                animation: none !important;
-            }
-        }
-
-        /* Responsive */
         @media (max-width: 860px) {
-            .hero {
-                grid-template-columns: 1fr;
-                gap: 28px;
-                padding: 64px 0 52px;
-            }
-
-            .listing {
-                grid-template-columns: 1fr;
-                gap: 18px;
-                padding: 24px 0;
-            }
-
+            .hero { grid-template-columns: 1fr; gap: 28px; padding: 56px 0 44px; }
+            .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+            .listing { grid-template-columns: 1fr; gap: 16px; padding: 22px 0; }
             .listing-meta {
                 flex-direction: row;
                 flex-wrap: wrap;
                 align-items: center;
                 justify-content: space-between;
             }
-
-            .apply {
-                width: 100%;
-                min-width: 0;
-            }
-
-            .listing-meta .tags {
-                order: 3;
-            }
+            .listing .apply { width: 100%; min-width: 0; }
+            .cta-band { padding: 36px; }
         }
 
-        @media (max-width: 520px) {
+        @media (max-width: 600px) {
             .page { padding: 0 18px; }
-            .masthead nav { display: none; }
-            .board-head { flex-direction: column; align-items: flex-start; gap: 6px; }
-            .board-head p { white-space: normal; }
-            .hero h1 { font-size: 2.3rem; }
-            footer { flex-direction: column; }
+            .field-row { grid-template-columns: 1fr; }
+            .contact-form { padding: 24px; }
+            .section-head { flex-direction: column; align-items: flex-start; }
+            .cta-band { padding: 28px; }
+            .hero { padding-top: 40px; }
+            .page-intro { padding-top: 44px; }
+            .masthead { padding: 20px 0; }
+            .nav { gap: 18px; }
+            footer { flex-direction: column; padding: 24px 18px; }
+        }
+
+        @media (max-width: 380px) {
+            .nav a { font-size: 0.88rem; }
+            .btn { width: 100%; }
+        }
+
+        /* ---------- Motion ---------- */
+        @media (prefers-reduced-motion: no-preference) {
+            .hero > * { animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+            .hero > .hero-copy { animation-delay: 0.12s; }
+            @keyframes rise {
+                from { opacity: 0; transform: translateY(12px); }
+                to   { opacity: 1; transform: none; }
+            }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            *, *::before, *::after { transition: none !important; animation: none !important; }
         }
     </style>
 </head>
@@ -358,140 +425,263 @@
     <div class="page">
 
         <header class="masthead">
-            <div class="brand">AI Talent <span>Network</span></div>
-            <nav aria-label="Principal">Expert network for AI labs</nav>
+            <a href="#home" class="brand">AI Talent <span>Network</span></a>
+            <nav class="nav" aria-label="Main navigation">
+                <a href="#home" data-nav="home">Home</a>
+                <a href="#explore" data-nav="explore">Explore offers</a>
+                <a href="#contact" data-nav="contact">Contact</a>
+            </nav>
         </header>
 
-        <section class="hero" aria-labelledby="hero-title">
-            <h1 id="hero-title">Work on the future of AI.</h1>
-            <div class="hero-copy">
-                <p class="lede">We connect top-tier experts with leading AI labs.</p>
-                <p>Review data, train models, and earn highly competitive rates from anywhere in the world.</p>
+        <!-- ============ HOME ============ -->
+        <main id="page-home">
+            <section class="hero" aria-labelledby="hero-title">
+                <div>
+                    <h1 class="display" id="hero-title">Work on the future of AI.</h1>
+                    <div class="hero-actions">
+                        <a href="#explore" class="btn btn-primary">Explore offers</a>
+                        <a href="#contact" class="btn btn-ghost">Contact us</a>
+                    </div>
+                </div>
+                <div class="hero-copy">
+                    <p class="lede">Discover top-tier remote opportunities with leading AI labs.</p>
+                    <p>Review data, train models, and earn highly competitive rates from anywhere in the world.</p>
+                </div>
+            </section>
+
+            <div class="category-grid" id="category-grid"></div>
+
+            <section class="cta-band">
+                <h2>Not sure where you fit? Write to us.</h2>
+                <a href="#contact" class="btn btn-primary">Contact us</a>
+            </section>
+        </main>
+
+        <!-- ============ EXPLORE ============ -->
+        <main id="page-explore" hidden>
+            <section class="page-intro">
+                <h1 class="display">Explore offers</h1>
+                <p>Browse every open role by field. Apply directly through the partner platform.</p>
+            </section>
+
+            <nav class="chips" id="chips" aria-label="Filter by category"></nav>
+
+            <ul class="listings" id="explore-list"></ul>
+        </main>
+
+        <!-- ============ CONTACT ============ -->
+        <main id="page-contact" hidden>
+            <section class="page-intro">
+                <h1 class="display">Contact</h1>
+                <p>Questions about an opportunity or your application? Send us a message.</p>
+            </section>
+
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <p>We usually reply within two business days.</p>
+                    <a class="contact-email" href="mailto:contact@growthdatareferral.com">contact@growthdatareferral.com</a>
+                </div>
+
+                <form class="contact-form" id="contact-form">
+                    <div class="field-row">
+                        <div class="field">
+                            <label for="c-name">Full name</label>
+                            <input id="c-name" name="name" type="text" autocomplete="name" required>
+                        </div>
+                        <div class="field">
+                            <label for="c-email">Email</label>
+                            <input id="c-email" name="email" type="email" autocomplete="email" required>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label for="c-topic">Topic</label>
+                        <select id="c-topic" name="topic">
+                            <option>General question</option>
+                            <option>Application status</option>
+                            <option>Partnership</option>
+                            <option>Technical issue</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="c-message">Message</label>
+                        <textarea id="c-message" name="message" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Send message</button>
+                    <p class="form-note">This opens your email app with your message ready to send to contact@growthdatareferral.com.</p>
+                </form>
             </div>
-        </section>
-
-        <!-- MICRO1 -->
-        <section class="board" aria-labelledby="micro1-title">
-            <div class="board-head">
-                <h2 id="micro1-title">micro1</h2>
-                <p>5 open roles</p>
-            </div>
-
-            <ul class="listings">
-                <li class="listing">
-                    <div class="listing-main">
-                        <h3 class="listing-title">Rust Architect / Backend</h3>
-                        <p class="listing-desc">Solve and validate Rust backend problems involving service behavior, APIs, concurrency, and production reliability.</p>
-                    </div>
-                    <div class="listing-meta">
-                        <div class="pay">$50 – $70 <small>/ hr</small></div>
-                        <div class="tags">
-                            <span class="tag region-global">Global</span>
-                            <span class="tag openings">10 openings</span>
-                            <span class="tag">15+ hrs/week</span>
-                        </div>
-                    </div>
-                    <a href="METTRE_LE_LIEN_MICRO1_RUST_ICI" target="_blank" rel="noopener" class="apply">Apply via micro1</a>
-                </li>
-
-                <li class="listing">
-                    <div class="listing-main">
-                        <h3 class="listing-title">Board-Certified Endocrinologist</h3>
-                        <p class="listing-desc">Review AI-generated medical cases, diagnoses, and management plans. Evaluate hormone panels and diabetes management.</p>
-                    </div>
-                    <div class="listing-meta">
-                        <div class="pay">$100 – $150 <small>/ hr</small></div>
-                        <div class="tags">
-                            <span class="tag region-us">US only</span>
-                            <span class="tag openings">100 openings</span>
-                            <span class="tag">Medical AI</span>
-                        </div>
-                    </div>
-                    <a href="METTRE_LE_LIEN_MICRO1_MEDECIN_ICI" target="_blank" rel="noopener" class="apply">Apply via micro1</a>
-                </li>
-
-                <li class="listing">
-                    <div class="listing-main">
-                        <h3 class="listing-title">Computational Life Scientist</h3>
-                        <p class="listing-desc">Create realistic computational life-science tasks, evaluate model outputs, and identify biological or statistical errors.</p>
-                    </div>
-                    <div class="listing-meta">
-                        <div class="pay">$60 – $120 <small>/ hr</small></div>
-                        <div class="tags">
-                            <span class="tag region-global">Global</span>
-                            <span class="tag openings">100 openings</span>
-                            <span class="tag">Python</span>
-                        </div>
-                    </div>
-                    <a href="METTRE_LE_LIEN_MICRO1_LIFESCIENCES_ICI" target="_blank" rel="noopener" class="apply">Apply via micro1</a>
-                </li>
-
-                <li class="listing">
-                    <div class="listing-main">
-                        <h3 class="listing-title">Junior Lawyer (U.S. Law)</h3>
-                        <p class="listing-desc">Review and annotate complex legal documents, conduct cite-checking, and evaluate legal writing samples to train legal AI.</p>
-                    </div>
-                    <div class="listing-meta">
-                        <div class="pay">$50 – $80 <small>/ hr</small></div>
-                        <div class="tags">
-                            <span class="tag region-us">US only</span>
-                            <span class="tag openings">10 openings</span>
-                            <span class="tag">J.D. required</span>
-                        </div>
-                    </div>
-                    <a href="METTRE_LE_LIEN_MICRO1_JURISTE_ICI" target="_blank" rel="noopener" class="apply">Apply via micro1</a>
-                </li>
-
-                <li class="listing">
-                    <div class="listing-main">
-                        <h3 class="listing-title">Image Annotator</h3>
-                        <p class="listing-desc">Compare images, identify visual AI errors, and provide clear written feedback. No prior AI experience needed.</p>
-                    </div>
-                    <div class="listing-meta">
-                        <div class="pay">$21 – $45 <small>/ hr</small></div>
-                        <div class="tags">
-                            <span class="tag region-us">US only</span>
-                            <span class="tag openings">1,000 openings</span>
-                            <span class="tag">Part-time</span>
-                        </div>
-                    </div>
-                    <a href="METTRE_LE_LIEN_MICRO1_IMAGE_ANNOTATOR_ICI" target="_blank" rel="noopener" class="apply">Apply via micro1</a>
-                </li>
-            </ul>
-        </section>
-
-        <!-- MERCOR -->
-        <section class="board" aria-labelledby="mercor-title">
-            <div class="board-head">
-                <h2 id="mercor-title">Mercor</h2>
-                <p>1 open role</p>
-            </div>
-
-            <ul class="listings">
-                <li class="listing">
-                    <div class="listing-main">
-                        <h3 class="listing-title">Film &amp; Video Craft Expert</h3>
-                        <p class="listing-desc">Apply your expertise in camera, VFX, editing, and performance to train next-generation AI models.</p>
-                    </div>
-                    <div class="listing-meta">
-                        <div class="pay">$70 – $100 <small>/ hr</small></div>
-                        <div class="tags">
-                            <span class="tag region-global">Global</span>
-                            <span class="tag openings">55 hired this month</span>
-                            <span class="tag">Part-time</span>
-                        </div>
-                    </div>
-                    <a href="METTRE_LE_LIEN_MERCOR_ICI" target="_blank" rel="noopener" class="apply outline">Apply via Mercor</a>
-                </li>
-            </ul>
-        </section>
+        </main>
 
     </div>
 
     <footer>
         <span>&copy; 2026 AI Talent Network. All rights reserved.</span>
-        <span>Rates are indicative and set by each platform.</span>
+        <span>Rates are indicative and set by each platform. <a href="mailto:contact@growthdatareferral.com">contact@growthdatareferral.com</a></span>
     </footer>
+
+    <script>
+        /* ---------- Categories ---------- */
+        const CATEGORIES = {
+            tech:     { name: "Tech & Engineering",   desc: "Software engineers, IT ops, GRC engineers, technical recruiters, and CAM programmers." },
+            legal:    { name: "Legal & Compliance",   desc: "Attorneys, paralegals, and law students for legal AI projects." },
+            health:   { name: "Healthcare & Science", desc: "Medical experts, endocrinologists, life scientists, and licensed therapists." },
+            business: { name: "Business & Finance",   desc: "Finance experts, business operations, and strategy consultants." },
+            creative: { name: "Creative & Education", desc: "Architects, designers, teachers, and social workers." },
+            defense:  { name: "Defense & Security",   desc: "Military intelligence, surveillance, and national security experts." },
+            gaming:   { name: "Game Development",     desc: "Game developers, designers, and engine specialists for AI training." }
+        };
+
+        /* ---------- Offers ---------- */
+        const M  = "https://jobs.micro1.ai/post/";
+        const R  = "?referralCode=b5181a5a-6b38-4d69-b639-b568a494189d";
+        const MC = "https://work.mercor.com/explore?domain=";
+        const MR = "&referralCode=3e2596ad-46f7-c3fa-0f93-7f120fba205f&utm_campaign=platform&utm_medium=direct&utm_source=referral";
+
+        const OFFERS = [
+            /* ----- Tech ----- */
+            { c:"tech", p:"micro1", t:"Sr. Full-Stack Software Engineer", d:"Solve and review software engineering tasks across front-end and back-end systems. 300 openings.", pay:"$50 – $100", unit:"hr", r:"Global", tags:["15+ hrs/week"], u: M+"4010d2c5-4a3d-41fe-9e33-28bc218626e5"+R },
+            { c:"tech", p:"micro1", t:"Technical Recruiter / Talent Acquisition", d:"Evaluate AI-generated role recommendations and assess technical profiles. 2 openings.", pay:"$25 – $45", unit:"hr", r:"Global", tags:["Recruiting"], u: M+"1122cd88-bdf7-4289-951d-c5ce2fd67e0f"+R },
+            { c:"tech", p:"micro1", t:"AI Trainer (SWE)", d:"Create challenging technical tasks, evaluate model-generated code, and establish standards. 100 openings.", pay:"$60 – $120", unit:"hr", r:"Global", tags:["15+ hrs/week"], u: M+"5f4dd97e-3976-4203-b1c7-9415a9305a98"+R },
+            { c:"tech", p:"micro1", t:"Software Engineer (Large Codebases)", d:"Solve and review real software engineering tasks. Ship changes in large codebases and frameworks.", pay:"$60 – $120", unit:"hr", r:"Global", tags:["10+ hrs/week"], u: M+"bd135bc3-c23e-4498-93f7-ea6d620a6fd8"+R },
+            { c:"tech", p:"micro1", t:"Software Engineer (Backend & Integrations)", d:"Solve real software engineering tasks on portal/backend workflows (claims, billing, ERP/CRM integrations).", pay:"$60 – $120", unit:"hr", r:"Global", tags:["10+ hrs/week"], u: M+"eaee6e74-1609-46df-ad41-8ac0bf5f7bd7"+R },
+            { c:"tech", p:"micro1", t:"GRC Engineer", d:"Design, implement, and automate security controls. Lead SOC 2 audits and manage compliance. Full-time role.", pay:"$200k – $250k", unit:"year", r:"US only", tags:["Full-time"], u: M+"90d85253-97f4-4a31-bb5c-11352ae7fe38"+R },
+            { c:"tech", p:"micro1", t:"IT Operations Engineer", d:"Own internal IT operations: automate onboarding, manage SaaS/IdP, hardware lifecycle, and endpoint security.", pay:"$200k – $225k", unit:"year", r:"Remote", tags:["Full-time"], u: M+"2833e768-0210-425f-a27e-07bf6c8cde8e"+R },
+            { c:"tech", p:"Mercor", t:"Software Engineer", d:"Join Mercor's exclusive network of software engineers and work on cutting-edge AI projects.", pay:"$80 – $150", unit:"hr", r:"Global", tags:["Software"], u: MC+"software-engineering"+MR },
+            { c:"tech", p:"Mercor", t:"Data Analyst", d:"Work on data analysis projects to train and evaluate advanced AI models.", pay:"$60 – $120", unit:"hr", r:"Global", tags:["Data"], u: MC+"data-analysis"+MR },
+            { c:"tech", p:"Mercor", t:"Other Engineering Roles", d:"Explore various engineering disciplines for AI training and evaluation.", pay:"$60 – $120", unit:"hr", r:"Global", tags:["Engineering"], u: MC+"other-engineering"+MR },
+            { c:"tech", p:"Braintrust", t:"Senior Tech Freelancer", d:"Join Braintrust's elite network of vetted tech freelancers and work with top-tier clients.", pay:"$100 – $200+", unit:"hr", r:"Global", tags:["Vetted"], u: "https://app.usebraintrust.com/r/princesse4/" },
+            { c:"tech", p:"micro1", t:"CAM Programmer", d:"Develop advanced CNC toolpaths in Autodesk Fusion 360 for 3, 4, and 5-axis machining operations.", pay:"$80 – $120", unit:"hr", r:"Global", tags:["Fusion 360"], u: M+"9e71c046-bf91-4a80-a3a5-084703ed068b"+R },
+            { c:"tech", p:"micro1", t:"CAM Programming Expert (Automation)", d:"Create realistic machining tasks, evaluate generated CAM programs, and establish standards.", pay:"$60 – $120", unit:"hr", r:"Global", tags:["10+ hrs/week"], u: M+"daac54d5-b42f-4cc5-ae82-5a0da117e3e4"+R },
+
+            /* ----- Legal ----- */
+            { c:"legal", p:"micro1", t:"Derivatives Counsel", d:"Negotiate and redline ISDA Master Agreements to train legal AI. 50 openings.", pay:"$90 – $200", unit:"hr", r:"US only", tags:["ISDA"], u: M+"7a9a3982-00c0-4dbf-9d7d-14fb9d83b103"+R },
+            { c:"legal", p:"micro1", t:"Contract Attorney", d:"Perform simulated contract negotiations, redlining, and assess AI responses to improve legal AI models.", pay:"$80 – $130", unit:"hr", r:"US only", tags:["J.D. required"], u: M+"d866e9e9-6de8-41f1-8d33-77616b95b099"+R },
+            { c:"legal", p:"micro1", t:"Paralegal and Law School Students", d:"Solve and review legal research and writing tasks. Must be familiar with Bluebook citation.", pay:"$50 – $100", unit:"hr", r:"US only", tags:["Bluebook"], u: M+"8e5678dc-0d7a-4115-a221-a0a73edec847"+R },
+            { c:"legal", p:"Mercor", t:"Legal Experts & Attorneys", d:"Join Mercor's legal AI network. Evaluate legal reasoning and documents.", pay:"$80 – $150", unit:"hr", r:"US only", tags:["Legal"], u: MC+"law"+MR },
+
+            /* ----- Health ----- */
+            { c:"health", p:"micro1", t:"Remote Licensed Therapist", d:"Evaluate AI-generated therapy summaries and clinical records. Must have active US license (LCSW, LPC, etc.).", pay:"$50 – $70", unit:"hr", r:"US only", tags:["Mental Health"], u: M+"9aefedea-c430-4791-a229-0266c300bcbb"+R },
+            { c:"health", p:"micro1", t:"Materials Science Expert", d:"Solve computational materials-science problems. Model structures, run simulations (Python, C++, etc).", pay:"$60 – $120", unit:"hr", r:"Global", tags:["15+ hrs/week"], u: M+"823d82cc-fdf0-4c6d-9c21-d14241c38f2e"+R },
+            { c:"health", p:"micro1", t:"Orthopedic Surgeon", d:"Review AI-generated clinical cases, surgical treatment plans, and provide expert medical feedback. 100 openings.", pay:"$100 – $150", unit:"hr", r:"US only", tags:["Surgery"], u: M+"e7179846-9c79-4c72-bdbd-3c81d0a5e690"+R },
+            { c:"health", p:"micro1", t:"Board-Certified Endocrinologist", d:"Review AI-generated medical cases, diagnoses, and management plans. Evaluate hormone panels and diabetes management.", pay:"$100 – $150", unit:"hr", r:"US only", tags:["Medical AI"], u: M+"63c33e4c-7dac-4da6-a3a8-91e0e09ea5ab"+R },
+            { c:"health", p:"Mercor", t:"Medical Experts (Medicine)", d:"Apply medical expertise to evaluate and train AI models in healthcare scenarios.", pay:"$80 – $150", unit:"hr", r:"US only", tags:["Medicine"], u: MC+"medicine"+MR },
+            { c:"health", p:"micro1", t:"Computational Life Scientist", d:"Create realistic computational life-science tasks, evaluate model outputs, and identify biological errors.", pay:"$60 – $120", unit:"hr", r:"Global", tags:["Python"], u: M+"897f0ed9-1fec-447a-a48a-7d188823b207"+R },
+            { c:"health", p:"Mercor", t:"Life, Physical & Social Science", d:"Various scientific roles to train AI in scientific reasoning and data analysis.", pay:"$50 – $100", unit:"hr", r:"Global", tags:["Science"], u: MC+"life-physical-and-social-science"+MR },
+
+            /* ----- Business ----- */
+            { c:"business", p:"Mercor", t:"Finance Experts", d:"Evaluate financial models, reports, and strategies to train AI in finance.", pay:"$80 – $150", unit:"hr", r:"Global", tags:["Finance"], u: MC+"finance"+MR },
+            { c:"business", p:"Mercor", t:"Business Operations", d:"Apply business operations expertise to optimize AI-driven workflows and management.", pay:"$60 – $120", unit:"hr", r:"Global", tags:["Operations"], u: MC+"business-operations"+MR },
+            { c:"business", p:"micro1", t:"Freight Damage Claims Examiner", d:"Adjudicate freight damage claims using Carmack Amendment and OS&D standards. Review bills of lading, freight bills, and palletized load photo evidence. 1 opening.", pay:"$40 – $60", unit:"hr", r:"US only", tags:["Logistics","Contractor"], u: M+"15583619-1c91-4492-9a18-3fc0f8d1d654"+R+"&utm_source=referral&utm_medium=share&utm_campaign=job_referral" },
+
+            /* ----- Creative ----- */
+            { c:"creative", p:"micro1", t:"Architect – BIM and Revit Specialist", d:"Review and refine AI-generated architectural content, BIM outputs, and construction documentation.", pay:"$30 – $50", unit:"hr", r:"Global", tags:["Revit / BIM"], u: M+"ab87db4e-6c29-4eed-afce-c5da671bd6e6"+R },
+            { c:"creative", p:"micro1", t:"Graphic Designer", d:"Compare original images with AI-generated counterparts, identifying visual flaws and providing feedback.", pay:"$21 – $45", unit:"hr", r:"US only", tags:["Visual Arts"], u: M+"ab1ebb4a-5a7a-44c3-81e2-226bbcf2ff74"+R },
+            { c:"creative", p:"micro1", t:"Creative Professional", d:"Evaluate AI-generated creative output (design, scripts, video) for originality, craft, and fit to the brief.", pay:"$20 – $80", unit:"hr", r:"US / Canada", tags:["Creative"], u: M+"1dbbf244-6499-4ad8-8472-7063034bcd61"+R },
+            { c:"creative", p:"micro1", t:"Teacher & Education Professional", d:"Evaluate AI-generated lesson plans, quizzes, and educational materials for accuracy.", pay:"$20 – $80", unit:"hr", r:"US / Canada", tags:["Education"], u: M+"748d27b9-24ae-40a0-bea5-4d1d413e0e73"+R },
+            { c:"creative", p:"micro1", t:"Social Work & Community Services", d:"Review AI-generated case notes, care plans, and resource guidance for accuracy, empathy, and safety.", pay:"$20 – $80", unit:"hr", r:"US / Canada", tags:["Social Work"], u: M+"791239c6-d495-4ad0-bbce-d07bd41bfc73"+R },
+
+            /* ----- Defense ----- */
+            { c:"defense", p:"micro1", t:"Military Intelligence & Surveillance Expert", d:"Apply intelligence and surveillance expertise to train AI models. 50 openings. No classified info required.", pay:"$90 – $170", unit:"hr", r:"US only", tags:["Intelligence"], u: M+"3db9fb39-3cb9-4111-bfee-d097e7c8c62d"+R },
+
+            /* ----- Gaming ----- */
+            { c:"gaming", p:"micro1", t:"Godot Game Developer", d:"Design and implement gameplay systems using the Godot engine. Requires portfolio. 50 openings.", pay:"$20 – $60", unit:"hr", r:"Global", tags:["Godot"], u: M+"fc778864-9bfa-4750-95da-4859df2e8caf"+R }
+        ];
+
+        /* ---------- Helpers ---------- */
+        const $ = (sel) => document.querySelector(sel);
+        const countFor = (key) => OFFERS.filter(o => o.c === key).length;
+
+        function offerRow(o) {
+            const regionClass = /US/.test(o.r) ? "region-us" : "region-global";
+            const cta = o.p === "Braintrust" ? "Join Braintrust" : "Apply via " + o.p;
+            const tags = [`<span class="tag ${regionClass}">${o.r}</span>`]
+                .concat(o.tags.map(t => `<span class="tag">${t}</span>`)).join("");
+            return `
+                <li class="listing">
+                    <div class="listing-main">
+                        <span class="platform-tag">${o.p}</span>
+                        <h3 class="listing-title">${o.t}</h3>
+                        <p class="listing-desc">${o.d}</p>
+                    </div>
+                    <div class="listing-meta">
+                        <div class="pay">${o.pay} <small>/ ${o.unit}</small></div>
+                        <div class="tags">${tags}</div>
+                    </div>
+                    <a href="${o.u}" target="_blank" rel="noopener" class="apply">${cta}</a>
+                </li>`;
+        }
+
+        /* ---------- Home ---------- */
+        function renderHome() {
+            $("#category-grid").innerHTML = Object.entries(CATEGORIES).map(([key, cat]) => `
+                <a class="category-card" href="#explore/${key}">
+                    <div>
+                        <h3>${cat.name}</h3>
+                        <p>${cat.desc}</p>
+                    </div>
+                    <div class="meta">
+                        <span>View roles &rarr;</span>
+                        <span class="count">${countFor(key)} open</span>
+                    </div>
+                </a>`).join("");
+        }
+
+        /* ---------- Explore ---------- */
+        function renderExplore(filter) {
+            const chips = [`<a class="chip" href="#explore" aria-current="${filter === "all" ? "true" : "false"}">All (${OFFERS.length})</a>`]
+                .concat(Object.entries(CATEGORIES).map(([key, cat]) =>
+                    `<a class="chip" href="#explore/${key}" aria-current="${filter === key ? "true" : "false"}">${cat.name} (${countFor(key)})</a>`
+                ));
+            $("#chips").innerHTML = chips.join("");
+
+            const list = filter === "all" ? OFFERS : OFFERS.filter(o => o.c === filter);
+            $("#explore-list").innerHTML = list.length
+                ? list.map(offerRow).join("")
+                : `<li class="empty">No open roles in this category right now.</li>`;
+        }
+
+        /* ---------- Contact ---------- */
+        $("#contact-form").addEventListener("submit", (e) => {
+            e.preventDefault();
+            const f = e.target;
+            const name = f.name.value.trim();
+            const email = f.email.value.trim();
+            const topic = f.topic.value;
+            const message = f.message.value.trim();
+            const subject = `[${topic}] Message from ${name}`;
+            const body = `${message}\n\n---\nName: ${name}\nEmail: ${email}`;
+            window.location.href = `mailto:contact@growthdatareferral.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        });
+
+        /* ---------- Router ---------- */
+        const PAGES = ["home", "explore", "contact"];
+
+        function route() {
+            const [page, cat] = location.hash.replace("#", "").split("/");
+            const current = PAGES.includes(page) ? page : "home";
+
+            PAGES.forEach(p => { $("#page-" + p).hidden = p !== current; });
+            document.querySelectorAll(".nav a").forEach(a => {
+                a.setAttribute("aria-current", a.dataset.nav === current ? "page" : "false");
+            });
+
+            if (current === "explore") {
+                const filter = cat && CATEGORIES[cat] ? cat : "all";
+                renderExplore(filter);
+                document.title = (filter === "all" ? "Explore offers" : CATEGORIES[filter].name) + " | AI Talent Network";
+            } else if (current === "contact") {
+                document.title = "Contact | AI Talent Network";
+            } else {
+                document.title = "AI Talent Network | Top Remote Opportunities";
+            }
+            window.scrollTo(0, 0);
+        }
+
+        renderHome();
+        window.addEventListener("hashchange", route);
+        route();
+    </script>
 
 </body>
 </html>
