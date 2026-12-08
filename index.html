@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="color-scheme" content="light">
-    <title>AI Talent Network | micro1 & Mercor Opportunities</title>
+    <title>AI Talent Network | micro1 Opportunities</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -20,19 +20,12 @@
             --blue-deep: #163cae;
             --blue-soft: #e6eefc;
             --focus: #1e4fd8;
-
             --serif: 'Fraunces', Georgia, 'Times New Roman', serif;
             --sans: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
         }
 
-        *, *::before, *::after {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
         html { scroll-behavior: smooth; }
-
         body {
             font-family: var(--sans);
             background: var(--paper);
@@ -43,306 +36,92 @@
             flex-direction: column;
             -webkit-font-smoothing: antialiased;
         }
+        a:focus-visible, button:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
 
-        a:focus-visible,
-        button:focus-visible {
-            outline: 3px solid var(--focus);
-            outline-offset: 3px;
-            border-radius: 4px;
-        }
-
-        .page {
-            width: 100%;
-            max-width: 1080px;
-            margin: 0 auto;
-            padding: 0 24px;
-            flex: 1;
-        }
+        .page { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 24px; flex: 1; }
 
         /* Header */
         .masthead {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 28px 0;
-            border-bottom: 1px solid var(--hairline);
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 28px 0; border-bottom: 1px solid var(--hairline);
         }
-
-        .brand {
-            font-family: var(--serif);
-            font-weight: 700;
-            font-size: 1.1rem;
-            color: var(--ink);
-            letter-spacing: -0.01em;
-        }
-
-        .brand span {
-            color: var(--blue);
-        }
-
-        .masthead nav {
-            font-size: 0.9rem;
-            color: var(--muted);
-        }
+        .brand { font-family: var(--serif); font-weight: 700; font-size: 1.1rem; color: var(--ink); letter-spacing: -0.01em; }
+        .brand span { color: var(--blue); }
+        .masthead nav { font-size: 0.9rem; color: var(--muted); }
 
         /* Hero */
-        .hero {
-            padding: 96px 0 72px;
-            display: grid;
-            grid-template-columns: 1.25fr 1fr;
-            gap: 56px;
-            align-items: end;
-        }
-
+        .hero { padding: 96px 0 72px; display: grid; grid-template-columns: 1.25fr 1fr; gap: 56px; align-items: end; }
         .hero h1 {
-            font-family: var(--serif);
-            font-weight: 700;
-            font-size: clamp(2.6rem, 5.4vw, 4.2rem);
-            line-height: 1.04;
-            letter-spacing: -0.025em;
-            color: var(--ink);
-            font-variation-settings: "opsz" 144;
+            font-family: var(--serif); font-weight: 700; font-size: clamp(2.6rem, 5.4vw, 4.2rem);
+            line-height: 1.04; letter-spacing: -0.025em; color: var(--ink); font-variation-settings: "opsz" 144;
         }
-
-        .hero-copy {
-            font-size: 1.1rem;
-            color: var(--body);
-            max-width: 420px;
-            padding-bottom: 8px;
-        }
-
-        .hero-copy p + p {
-            margin-top: 16px;
-        }
-
-        .hero-copy .lede {
-            color: var(--ink);
-            font-weight: 500;
-        }
+        .hero-copy { font-size: 1.1rem; color: var(--body); max-width: 420px; padding-bottom: 8px; }
+        .hero-copy p + p { margin-top: 16px; }
+        .hero-copy .lede { color: var(--ink); font-weight: 500; }
 
         /* Sections */
-        .board {
-            padding-bottom: 88px;
-        }
-
+        .board { padding-bottom: 88px; }
         .board-head {
-            display: flex;
-            align-items: baseline;
-            justify-content: space-between;
-            gap: 16px;
-            padding-bottom: 18px;
-            margin-bottom: 8px;
-            border-bottom: 2px solid var(--ink);
+            display: flex; align-items: baseline; justify-content: space-between; gap: 16px;
+            padding-bottom: 18px; margin-bottom: 8px; border-bottom: 2px solid var(--ink);
         }
-
-        .board-head h2 {
-            font-family: var(--serif);
-            font-weight: 600;
-            font-size: 1.9rem;
-            letter-spacing: -0.015em;
-            color: var(--ink);
-        }
-
-        .board-head p {
-            font-size: 0.9rem;
-            color: var(--muted);
-            white-space: nowrap;
-        }
-
-        .board + .board {
-            padding-top: 16px;
-        }
+        .board-head h2 { font-family: var(--serif); font-weight: 600; font-size: 1.9rem; letter-spacing: -0.015em; color: var(--ink); }
+        .board-head p { font-size: 0.9rem; color: var(--muted); white-space: nowrap; }
+        .board + .board { padding-top: 16px; }
 
         /* Listing rows */
-        .listings {
-            list-style: none;
-        }
-
+        .listings { list-style: none; }
         .listing {
-            display: grid;
-            grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) auto;
-            gap: 32px;
-            align-items: center;
-            padding: 28px 0;
-            border-bottom: 1px solid var(--hairline);
-            transition: background-color 0.25s ease;
+            display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) auto;
+            gap: 32px; align-items: center; padding: 28px 0;
+            border-bottom: 1px solid var(--hairline); transition: background-color 0.25s ease;
         }
+        .listing:hover { background-color: var(--wash); }
+        .listing-main { padding: 0 4px; }
+        .listing-title { font-family: var(--serif); font-weight: 600; font-size: 1.3rem; color: var(--ink); line-height: 1.25; margin-bottom: 6px; }
+        .listing-desc { font-size: 0.95rem; color: var(--body); }
+        .listing-meta { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
 
-        .listing:hover {
-            background-color: var(--wash);
-        }
+        .pay { font-family: var(--serif); font-size: 1.25rem; font-weight: 600; color: var(--blue); font-variant-numeric: lining-nums tabular-nums; }
+        .pay small { font-family: var(--sans); font-size: 0.8rem; font-weight: 500; color: var(--muted); margin-left: 2px; }
 
-        .listing-main {
-            padding: 0 4px;
-        }
-
-        .listing-title {
-            font-family: var(--serif);
-            font-weight: 600;
-            font-size: 1.3rem;
-            color: var(--ink);
-            line-height: 1.25;
-            margin-bottom: 6px;
-        }
-
-        .listing-desc {
-            font-size: 0.95rem;
-            color: var(--body);
-        }
-
-        .listing-meta {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-            align-items: flex-start;
-        }
-
-        .pay {
-            font-family: var(--serif);
-            font-size: 1.25rem;
-            font-weight: 600;
-            color: var(--blue);
-            font-variant-numeric: lining-nums tabular-nums;
-        }
-
-        .pay small {
-            font-family: var(--sans);
-            font-size: 0.8rem;
-            font-weight: 500;
-            color: var(--muted);
-            margin-left: 2px;
-        }
-
-        .tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px;
-        }
-
+        .tags { display: flex; flex-wrap: wrap; gap: 6px; }
         .tag {
-            font-size: 0.78rem;
-            font-weight: 500;
-            padding: 3px 10px;
-            border-radius: 999px;
-            border: 1px solid var(--hairline);
-            color: var(--body);
-            background: var(--paper);
-            white-space: nowrap;
+            font-size: 0.78rem; font-weight: 500; padding: 3px 10px; border-radius: 999px;
+            border: 1px solid var(--hairline); color: var(--body); background: var(--paper); white-space: nowrap;
         }
-
-        .tag.region-us {
-            border-color: var(--ink);
-            color: var(--ink);
-        }
-
-        .tag.region-global {
-            background: var(--blue-soft);
-            border-color: transparent;
-            color: var(--blue-deep);
-        }
-
-        .tag.openings {
-            color: var(--muted);
-        }
+        .tag.region-us { border-color: var(--ink); color: var(--ink); }
+        .tag.region-global { background: var(--blue-soft); border-color: transparent; color: var(--blue-deep); }
+        .tag.openings { color: var(--muted); }
 
         .apply {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            min-width: 168px;
-            padding: 12px 20px;
-            border-radius: 8px;
-            background: var(--blue);
-            color: #ffffff;
-            font-size: 0.92rem;
-            font-weight: 600;
-            text-decoration: none;
-            transition: background-color 0.2s ease;
-            white-space: nowrap;
+            display: inline-flex; align-items: center; justify-content: center;
+            min-width: 168px; padding: 12px 20px; border-radius: 8px;
+            background: var(--blue); color: #ffffff; font-size: 0.92rem; font-weight: 600;
+            text-decoration: none; transition: background-color 0.2s ease; white-space: nowrap;
         }
-
-        .apply:hover {
-            background: var(--blue-deep);
-        }
-
-        .apply.outline {
-            background: transparent;
-            color: var(--blue);
-            box-shadow: inset 0 0 0 1.5px var(--blue);
-        }
-
-        .apply.outline:hover {
-            background: var(--blue-soft);
-        }
+        .apply:hover { background: var(--blue-deep); }
 
         /* Footer */
         footer {
-            width: 100%;
-            max-width: 1080px;
-            margin: 0 auto;
-            border-top: 1px solid var(--hairline);
-            padding: 28px 24px;
-            font-size: 0.875rem;
-            color: var(--muted);
-            display: flex;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 12px;
+            width: 100%; max-width: 1080px; margin: 0 auto; border-top: 1px solid var(--hairline);
+            padding: 28px 24px; font-size: 0.875rem; color: var(--muted);
+            display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
         }
 
-        /* Single entrance, on load only */
         @media (prefers-reduced-motion: no-preference) {
-            .hero > * {
-                animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-            }
-            .hero > .hero-copy {
-                animation-delay: 0.12s;
-            }
-            @keyframes rise {
-                from { opacity: 0; transform: translateY(12px); }
-                to   { opacity: 1; transform: none; }
-            }
+            .hero > * { animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+            .hero > .hero-copy { animation-delay: 0.12s; }
+            @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
         }
 
-        @media (prefers-reduced-motion: reduce) {
-            html { scroll-behavior: auto; }
-            *, *::before, *::after {
-                transition: none !important;
-                animation: none !important;
-            }
-        }
-
-        /* Responsive */
         @media (max-width: 860px) {
-            .hero {
-                grid-template-columns: 1fr;
-                gap: 28px;
-                padding: 64px 0 52px;
-            }
-
-            .listing {
-                grid-template-columns: 1fr;
-                gap: 18px;
-                padding: 24px 0;
-            }
-
-            .listing-meta {
-                flex-direction: row;
-                flex-wrap: wrap;
-                align-items: center;
-                justify-content: space-between;
-            }
-
-            .apply {
-                width: 100%;
-                min-width: 0;
-            }
-
-            .listing-meta .tags {
-                order: 3;
-            }
+            .hero { grid-template-columns: 1fr; gap: 28px; padding: 64px 0 52px; }
+            .listing { grid-template-columns: 1fr; gap: 18px; padding: 24px 0; }
+            .listing-meta { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+            .apply { width: 100%; min-width: 0; }
+            .listing-meta .tags { order: 3; }
         }
-
         @media (max-width: 520px) {
             .page { padding: 0 18px; }
             .masthead nav { display: none; }
@@ -374,171 +153,187 @@
         <section class="board" aria-labelledby="micro1-title">
             <div class="board-head">
                 <h2 id="micro1-title">micro1</h2>
-                <p>8 open roles</p>
+                <p>10+ open roles</p>
             </div>
 
             <ul class="listings">
                 
-                <!-- NOUVELLE OFFRE 1 : ATTORNEY -->
+                <!-- IT Operations Engineer -->
                 <li class="listing">
                     <div class="listing-main">
-                        <h3 class="listing-title">Attorney, Legal Research and Analysis</h3>
-                        <p class="listing-desc">Explain legal reasoning, synthesize evidence, and write briefs to train advanced legal AI models.</p>
+                        <h3 class="listing-title">IT Operations Engineer</h3>
+                        <p class="listing-desc">Own internal IT operations: automate onboarding, manage SaaS/IdP, hardware lifecycle, and endpoint security. Full-time role.</p>
                     </div>
                     <div class="listing-meta">
-                        <div class="pay">$80 – $150 <small>/ hr</small></div>
+                        <div class="pay">$200k – $225k <small>/ year</small></div>
                         <div class="tags">
-                            <span class="tag region-us">US only</span>
-                            <span class="tag openings">100 openings</span>
-                            <span class="tag">Legal AI</span>
+                            <span class="tag region-global">Remote</span>
+                            <span class="tag">Full-time</span>
                         </div>
                     </div>
-                    <!-- METTRE LE LIEN ATTORNEY ICI -->
-                    <a href="METTRE_LE_LIEN_ATTORNEY_ICI" target="_blank" rel="noopener" class="apply">Apply via micro1</a>
+                    <a href="https://jobs.micro1.ai/post/2833e768-0210-425f-a27e-07bf6c8cde8e?referralCode=b5181a5a-6b38-4d69-b639-b568a494189d" target="_blank" rel="noopener" class="apply">Apply via micro1</a>
                 </li>
 
-                <!-- NOUVELLE OFFRE 2 : CONTRACT ATTORNEY -->
+                <!-- Contract Attorney -->
                 <li class="listing">
                     <div class="listing-main">
                         <h3 class="listing-title">Contract Attorney</h3>
-                        <p class="listing-desc">Draft, redline, and negotiate contracts to help build robust AI systems for legal analysis.</p>
+                        <p class="listing-desc">Perform simulated contract negotiations, redlining, and assess AI responses to improve legal AI models.</p>
                     </div>
                     <div class="listing-meta">
                         <div class="pay">$80 – $130 <small>/ hr</small></div>
                         <div class="tags">
                             <span class="tag region-us">US only</span>
-                            <span class="tag openings">100 openings</span>
-                            <span class="tag">Contract Law</span>
+                            <span class="tag">J.D. required</span>
                         </div>
                     </div>
-                    <!-- METTRE LE LIEN CONTRACT ATTORNEY ICI -->
-                    <a href="METTRE_LE_LIEN_CONTRACT_ATTORNEY_ICI" target="_blank" rel="noopener" class="apply">Apply via micro1</a>
+                    <a href="https://jobs.micro1.ai/post/d866e9e9-6de8-41f1-8d33-77616b95b099?referralCode=b5181a5a-6b38-4d69-b639-b568a494189d" target="_blank" rel="noopener" class="apply">Apply via micro1</a>
                 </li>
 
-                <!-- NOUVELLE OFFRE 3 : PARALEGAL -->
+                <!-- CAM Programmer -->
                 <li class="listing">
                     <div class="listing-main">
-                        <h3 class="listing-title">Paralegal and Law School Students</h3>
-                        <p class="listing-desc">Conduct legal research, writing, and analytical reasoning to support AI model training.</p>
+                        <h3 class="listing-title">CAM Programmer</h3>
+                        <p class="listing-desc">Develop advanced CNC toolpaths in Autodesk Fusion 360 for 3, 4, and 5-axis machining operations.</p>
                     </div>
                     <div class="listing-meta">
-                        <div class="pay">$50 – $100 <small>/ hr</small></div>
-                        <div class="tags">
-                            <span class="tag region-us">US only</span>
-                            <span class="tag openings">100 openings</span>
-                            <span class="tag">Legal Research</span>
-                        </div>
-                    </div>
-                    <!-- METTRE LE LIEN PARALEGAL ICI -->
-                    <a href="METTRE_LE_LIEN_PARALEGAL_ICI" target="_blank" rel="noopener" class="apply">Apply via micro1</a>
-                </li>
-
-                <!-- ANCIENNES OFFRES -->
-                <li class="listing">
-                    <div class="listing-main">
-                        <h3 class="listing-title">Rust Architect / Backend</h3>
-                        <p class="listing-desc">Solve and validate Rust backend problems involving service behavior, APIs, concurrency, and production reliability.</p>
-                    </div>
-                    <div class="listing-meta">
-                        <div class="pay">$50 – $70 <small>/ hr</small></div>
+                        <div class="pay">$80 – $120 <small>/ hr</small></div>
                         <div class="tags">
                             <span class="tag region-global">Global</span>
-                            <span class="tag openings">10 openings</span>
-                            <span class="tag">15+ hrs/week</span>
+                            <span class="tag">Fusion 360</span>
                         </div>
                     </div>
-                    <a href="https://jobs.micro1.ai/post/6f83d131-cbf2-4817-a66f-99e05104eb47?referralCode=b5181a5a-6b38-4d69-b639-b568a494189d" target="_blank" rel="noopener" class="apply">Apply via micro1</a>
+                    <a href="https://jobs.micro1.ai/post/9e71c046-bf91-4a80-a3a5-084703ed068b?referralCode=b5181a5a-6b38-4d69-b639-b568a494189d" target="_blank" rel="noopener" class="apply">Apply via micro1</a>
                 </li>
 
+                <!-- CAM Automation Expert (Second CAM) -->
                 <li class="listing">
                     <div class="listing-main">
-                        <h3 class="listing-title">Board-Certified Endocrinologist</h3>
-                        <p class="listing-desc">Review AI-generated medical cases, diagnoses, and management plans. Evaluate hormone panels and diabetes management.</p>
-                    </div>
-                    <div class="listing-meta">
-                        <div class="pay">$100 – $150 <small>/ hr</small></div>
-                        <div class="tags">
-                            <span class="tag region-us">US only</span>
-                            <span class="tag openings">100 openings</span>
-                            <span class="tag">Medical AI</span>
-                        </div>
-                    </div>
-                    <a href="METTRE_LE_LIEN_MICRO1_MEDECIN_ICI" target="_blank" rel="noopener" class="apply">Apply via micro1</a>
-                </li>
-
-                <li class="listing">
-                    <div class="listing-main">
-                        <h3 class="listing-title">Computational Life Scientist</h3>
-                        <p class="listing-desc">Create realistic computational life-science tasks, evaluate model outputs, and identify biological or statistical errors.</p>
+                        <h3 class="listing-title">CAM Programming Expert (Automation)</h3>
+                        <p class="listing-desc">Create realistic machining tasks, evaluate generated CAM programs, and establish standards for manufacturing AI.</p>
                     </div>
                     <div class="listing-meta">
                         <div class="pay">$60 – $120 <small>/ hr</small></div>
                         <div class="tags">
                             <span class="tag region-global">Global</span>
-                            <span class="tag openings">100 openings</span>
-                            <span class="tag">Python</span>
+                            <span class="tag">10+ hrs/week</span>
                         </div>
                     </div>
-                    <a href="https://jobs.micro1.ai/post/897f0ed9-1fec-447a-a48a-7d188823b207?referralCode=b5181a5a-6b38-4d69-b639-b568a494189d" target="_blank" rel="noopener" class="apply">Apply via micro1</a>
+                    <a href="https://jobs.micro1.ai/post/daac54d5-b42f-4cc5-ae82-5a0da117e3e4?referralCode=b5181a5a-6b38-4d69-b639-b568a494189d" target="_blank" rel="noopener" class="apply">Apply via micro1</a>
                 </li>
 
+                <!-- Manufacturing Specialist -->
                 <li class="listing">
                     <div class="listing-main">
-                        <h3 class="listing-title">Junior Lawyer (U.S. Law)</h3>
-                        <p class="listing-desc">Review and annotate complex legal documents, conduct cite-checking, and evaluate legal writing samples to train legal AI.</p>
+                        <h3 class="listing-title">Manufacturing Specialist</h3>
+                        <p class="listing-desc">Provide expert feedback on manufacturing processes (CAM, CNC, Fusion 360) and validate AI-generated workflows.</p>
                     </div>
                     <div class="listing-meta">
-                        <div class="pay">$50 – $80 <small>/ hr</small></div>
+                        <div class="pay">$60 – $100 <small>/ hr</small></div>
                         <div class="tags">
-                            <span class="tag region-us">US only</span>
-                            <span class="tag openings">10 openings</span>
-                            <span class="tag">J.D. required</span>
+                            <span class="tag region-global">Global</span>
+                            <span class="tag">CNC</span>
                         </div>
                     </div>
-                    <a href="https://jobs.micro1.ai/post/0e78e401-56d5-423c-8b26-bcf85bab25ff?referralCode=b5181a5a-6b38-4d69-b639-b568a494189d" target="_blank" rel="noopener" class="apply">Apply via micro1</a>
+                    <a href="https://jobs.micro1.ai/post/e511d686-859b-422d-8562-70f7c8257035?referralCode=b5181a5a-6b38-4d69-b639-b568a494189d" target="_blank" rel="noopener" class="apply">Apply via micro1</a>
                 </li>
 
+                <!-- Paralegal -->
                 <li class="listing">
                     <div class="listing-main">
-                        <h3 class="listing-title">Image Annotator</h3>
-                        <p class="listing-desc">Compare images, identify visual AI errors, and provide clear written feedback. No prior AI experience needed.</p>
+                        <h3 class="listing-title">Paralegal and Law School Students</h3>
+                        <p class="listing-desc">Solve and review legal research and writing tasks. Must be familiar with Bluebook citation.</p>
+                    </div>
+                    <div class="listing-meta">
+                        <div class="pay">$50 – $100 <small>/ hr</small></div>
+                        <div class="tags">
+                            <span class="tag region-us">US only</span>
+                            <span class="tag">Bluebook</span>
+                        </div>
+                    </div>
+                    <a href="https://jobs.micro1.ai/post/8e5678dc-0d7a-4115-a221-a0a73edec847?referralCode=b5181a5a-6b38-4d69-b639-b568a494189d" target="_blank" rel="noopener" class="apply">Apply via micro1</a>
+                </li>
+
+                <!-- Architect -->
+                <li class="listing">
+                    <div class="listing-main">
+                        <h3 class="listing-title">Architect – BIM and Revit Specialist</h3>
+                        <p class="listing-desc">Review and refine AI-generated architectural content, BIM outputs, and construction documentation.</p>
+                    </div>
+                    <div class="listing-meta">
+                        <div class="pay">$30 – $50 <small>/ hr</small></div>
+                        <div class="tags">
+                            <span class="tag region-global">Global</span>
+                            <span class="tag">Revit / BIM</span>
+                        </div>
+                    </div>
+                    <a href="https://jobs.micro1.ai/post/ab87db4e-6c29-4eed-afce-c5da671bd6e6?referralCode=b5181a5a-6b38-4d69-b639-b568a494189d" target="_blank" rel="noopener" class="apply">Apply via micro1</a>
+                </li>
+
+                <!-- Graphic Designer -->
+                <li class="listing">
+                    <div class="listing-main">
+                        <h3 class="listing-title">Graphic Designer</h3>
+                        <p class="listing-desc">Compare original images with AI-generated counterparts, identifying visual flaws and providing written feedback.</p>
                     </div>
                     <div class="listing-meta">
                         <div class="pay">$21 – $45 <small>/ hr</small></div>
                         <div class="tags">
                             <span class="tag region-us">US only</span>
-                            <span class="tag openings">1,000 openings</span>
-                            <span class="tag">Part-time</span>
+                            <span class="tag">Visual Arts</span>
                         </div>
                     </div>
-                    <a href="METTRE_LE_LIEN_MICRO1_IMAGE_ANNOTATOR_ICI" target="_blank" rel="noopener" class="apply">Apply via micro1</a>
+                    <a href="https://jobs.micro1.ai/post/ab1ebb4a-5a7a-44c3-81e2-226bbcf2ff74?referralCode=b5181a5a-6b38-4d69-b639-b568a494189d" target="_blank" rel="noopener" class="apply">Apply via micro1</a>
                 </li>
-            </ul>
-        </section>
 
-        <!-- MERCOR -->
-        <section class="board" aria-labelledby="mercor-title">
-            <div class="board-head">
-                <h2 id="mercor-title">Mercor</h2>
-                <p>1 open role</p>
-            </div>
-
-            <ul class="listings">
+                <!-- Creative Professional -->
                 <li class="listing">
                     <div class="listing-main">
-                        <h3 class="listing-title">Film &amp; Video Craft Expert</h3>
-                        <p class="listing-desc">Apply your expertise in camera, VFX, editing, and performance to train next-generation AI models.</p>
+                        <h3 class="listing-title">Creative Professional (Domain Expert)</h3>
+                        <p class="listing-desc">Evaluate AI-generated creative output (design, scripts, video) for originality, craft, and fit to the brief.</p>
                     </div>
                     <div class="listing-meta">
-                        <div class="pay">$70 – $100 <small>/ hr</small></div>
+                        <div class="pay">$20 – $80 <small>/ hr</small></div>
                         <div class="tags">
-                            <span class="tag region-global">Global</span>
-                            <span class="tag openings">55 hired this month</span>
-                            <span class="tag">Part-time</span>
+                            <span class="tag region-us">US / Canada</span>
+                            <span class="tag">Creative</span>
                         </div>
                     </div>
-                    <a href="METTRE_LE_LIEN_MERCOR_ICI" target="_blank" rel="noopener" class="apply outline">Apply via Mercor</a>
+                    <a href="https://jobs.micro1.ai/post/1dbbf244-6499-4ad8-8472-7063034bcd61?referralCode=b5181a5a-6b38-4d69-b639-b568a494189d" target="_blank" rel="noopener" class="apply">Apply via micro1</a>
                 </li>
+
+                <!-- Teacher -->
+                <li class="listing">
+                    <div class="listing-main">
+                        <h3 class="listing-title">Teacher & Education Professional</h3>
+                        <p class="listing-desc">Evaluate AI-generated lesson plans, quizzes, and educational materials for accuracy and age-appropriateness.</p>
+                    </div>
+                    <div class="listing-meta">
+                        <div class="pay">$20 – $80 <small>/ hr</small></div>
+                        <div class="tags">
+                            <span class="tag region-us">US / Canada</span>
+                            <span class="tag">Education</span>
+                        </div>
+                    </div>
+                    <a href="https://jobs.micro1.ai/post/748d27b9-24ae-40a0-bea5-4d1d413e0e73?referralCode=b5181a5a-6b38-4d69-b639-b568a494189d" target="_blank" rel="noopener" class="apply">Apply via micro1</a>
+                </li>
+
+                <!-- Social Work -->
+                <li class="listing">
+                    <div class="listing-main">
+                        <h3 class="listing-title">Social Work & Community Services Professional</h3>
+                        <p class="listing-desc">Review AI-generated case notes, care plans, and resource guidance for accuracy, empathy, and safety.</p>
+                    </div>
+                    <div class="listing-meta">
+                        <div class="pay">$20 – $80 <small>/ hr</small></div>
+                        <div class="tags">
+                            <span class="tag region-us">US / Canada</span>
+                            <span class="tag">Social Work</span>
+                        </div>
+                    </div>
+                    <a href="https://jobs.micro1.ai/post/791239c6-d495-4ad0-bbce-d07bd41bfc73?referralCode=b5181a5a-6b38-4d69-b639-b568a494189d" target="_blank" rel="noopener" class="apply">Apply via micro1</a>
+                </li>
+
             </ul>
         </section>
 
