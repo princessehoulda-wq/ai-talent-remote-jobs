@@ -90,7 +90,7 @@
         .nav a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--blue); }
 
         /* ---------- Shared ---------- */
-        h1.display {
+        .display {
             font-family: var(--serif);
             font-weight: 700;
             font-size: clamp(2.4rem, 5vw, 4rem);
@@ -276,18 +276,6 @@
         .chip:hover { border-color: var(--blue); color: var(--blue); }
         .chip[aria-current="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
 
-        .section-head {
-            display: flex;
-            align-items: baseline;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 8px 16px;
-            padding-bottom: 14px;
-            margin-bottom: 8px;
-            border-bottom: 2px solid var(--ink);
-        }
-        .section-head p { font-size: 0.9rem; color: var(--muted); }
-
         .listings { list-style: none; padding-bottom: 96px; }
         .listing {
             display: grid;
@@ -454,7 +442,6 @@
             .page { padding: 0 18px; }
             .field-row { grid-template-columns: 1fr; }
             .contact-form { padding: 24px; }
-            .section-head { flex-direction: column; align-items: flex-start; }
             .cta-band { padding: 28px; }
             .hero { padding-top: 40px; }
             .block { padding: 52px 0; }
@@ -615,7 +602,7 @@
         <!-- ============ EXPLORE ============ -->
         <main id="page-explore" hidden>
             <section class="page-intro">
-                <h1 class="display">Explore offers</h1>
+                <h2 class="display">Explore offers</h2>
                 <p>Browse the open roles by field, then apply directly on the partner platform.</p>
             </section>
 
@@ -627,7 +614,7 @@
         <!-- ============ CONTACT ============ -->
         <main id="page-contact" hidden>
             <section class="page-intro">
-                <h1 class="display">Contact</h1>
+                <h2 class="display">Contact</h2>
                 <p>Questions about an opportunity or about this site? Send us a message.</p>
             </section>
 
