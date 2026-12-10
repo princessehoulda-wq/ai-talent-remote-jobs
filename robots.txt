@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://growthdatareferral.com/sitemap.xml
