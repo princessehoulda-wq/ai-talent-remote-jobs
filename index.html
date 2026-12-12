@@ -263,6 +263,42 @@
         .page-intro { padding: 64px 0 32px; }
         .page-intro p { margin-top: 14px; font-size: 1.05rem; max-width: 560px; }
 
+        .search-wrap {
+            position: relative;
+            margin-bottom: 20px;
+        }
+        .search-icon {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 18px;
+            height: 18px;
+            color: var(--muted);
+            pointer-events: none;
+        }
+        .search-input {
+            width: 100%;
+            font-family: var(--sans);
+            font-size: 1rem;
+            color: var(--ink);
+            background: var(--paper);
+            border: 1px solid var(--hairline);
+            border-radius: 10px;
+            padding: 14px 16px 14px 46px;
+        }
+        .search-input::placeholder { color: var(--muted); }
+        .search-input:focus {
+            outline: none;
+            border-color: var(--blue);
+            box-shadow: 0 0 0 3px var(--blue-soft);
+        }
+        .search-count {
+            font-size: 0.9rem;
+            color: var(--muted);
+            margin-bottom: 8px;
+        }
+
         .chips {
             display: flex;
             flex-wrap: wrap;
@@ -613,7 +649,24 @@
                 <p>Browse the open roles by field, then apply directly on the partner platform.</p>
             </section>
 
+            <div class="search-wrap" role="search">
+                <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="7"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <label for="offer-search" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">Search offers</label>
+                <input
+                    type="search"
+                    id="offer-search"
+                    class="search-input"
+                    placeholder="Search by role, skill, platform, or pay"
+                    autocomplete="off"
+                >
+            </div>
+
             <nav class="chips" id="chips" aria-label="Filter by category"></nav>
+
+            <p class="search-count" id="search-count" aria-live="polite"></p>
 
             <ul class="listings" id="explore-list"></ul>
         </main>
@@ -800,19 +853,50 @@
                 </li>`;
         }
 
+        /* ---------- Search ---------- */
+        // Every word typed must appear somewhere in the offer (title, description,
+        // platform, location, pay, badges, or category name).
+        function matchesSearch(o, term) {
+            if (!term) return true;
+            const haystack = [
+                o.t, o.d, o.p, o.r, o.pay, o.unit,
+                CATEGORIES[o.c].name,
+                ...o.tags
+            ].join(" ").toLowerCase();
+            return term.split(/\s+/).every(word => haystack.includes(word));
+        }
+
         /* ---------- Explore ---------- */
+        let activeCategory = "all";
+        const searchInput = $("#offer-search");
+
+        function renderList() {
+            const term = searchInput.value.trim().toLowerCase();
+            const base = activeCategory === "all" ? OFFERS : OFFERS.filter(o => o.c === activeCategory);
+            const list = base.filter(o => matchesSearch(o, term));
+
+            $("#search-count").textContent = list.length === 1
+                ? "1 role found"
+                : `${list.length} roles found`;
+
+            $("#explore-list").innerHTML = list.length
+                ? list.map(offerRow).join("")
+                : `<li class="empty">No roles match your search. Try a different keyword, or choose another category.</li>`;
+        }
+
         function renderExplore(filter) {
+            activeCategory = filter;
+
             const chips = [`<a class="chip" href="#explore" aria-current="${filter === "all" ? "true" : "false"}">All (${OFFERS.length})</a>`]
                 .concat(Object.entries(CATEGORIES).map(([key, cat]) =>
                     `<a class="chip" href="#explore/${key}" aria-current="${filter === key ? "true" : "false"}">${cat.name} (${countFor(key)})</a>`
                 ));
             $("#chips").innerHTML = chips.join("");
 
-            const list = filter === "all" ? OFFERS : OFFERS.filter(o => o.c === filter);
-            $("#explore-list").innerHTML = list.length
-                ? list.map(offerRow).join("")
-                : `<li class="empty">No open roles in this category right now.</li>`;
+            renderList();
         }
+
+        searchInput.addEventListener("input", renderList);
 
         /* ---------- Contact ---------- */
         $("#contact-form").addEventListener("submit", (e) => {
