@@ -777,6 +777,7 @@
             { c:"tech", p:"Neurai Labs", t:"Information Security Specialist", d:"Assess security assurance practices, review software engineering processes, and evaluate AI model outputs for cybersecurity and information security accuracy.", pay:"$70 – $90", unit:"hr", r:"Global", tags:["Contractor","Security"], u: N+"intake-security-assurance" },
             { c:"tech", p:"Neurai Labs", t:"Integrated Circuit Design Specialist", d:"Assess datasets and model results in integrated circuit design and electrical engineering. Open to experts in chip design and hardware engineering.", pay:"$40 – $140", unit:"hr", r:"Global", tags:["Contractor","Hardware"], u: N+"intake-chip-design" },
             { c:"tech", p:"Neurai Labs", t:"Data analysis specialist", d:"Investigate reported figures, profile datasets, and review validation methods. Trace discrepancies to definition or join changes. Requires experience reconciling metrics and tracing data definitions.", pay:"$60 – $120", unit:"hr", r:"Global", tags:["Contractor","Data Analysis"], u: N+"intake-data-analysis" },
+            { c:"tech", p:"micro1", t:"Member of Technical Staff, Coding Agent Research & Evaluations", d:"Design evaluation frameworks and benchmarks for frontier coding agents. Analyze model behavior, build evaluation pipelines, and establish best practices. 3+ yrs experience in SWE/ML/AI. 1 opening.", pay:"$600k – $1.3M", unit:"year", r:"Remote", tags:["Full-time"], u: M+"20d7f8c6-344c-4e71-a5ea-7ee3ba74ce18"+R+"&utm_source=referral&utm_medium=share&utm_campaign=job_referral" },
 
             /* ----- Legal ----- */
             { c:"legal", p:"micro1", t:"Derivatives Counsel", d:"Negotiate and redline ISDA Master Agreements to train legal AI. 50 openings.", pay:"$90 – $200", unit:"hr", r:"US only", tags:["ISDA"], u: M+"7a9a3982-00c0-4dbf-9d7d-14fb9d83b103"+R },
@@ -849,7 +850,7 @@
                         <div class="pay">${o.pay} <small>/ ${o.unit}</small></div>
                         <div class="tags">${tags}</div>
                     </div>
-                    <a href="${o.u}" target="_blank" rel="noopener" class="apply">${cta}</a>
+                    <a href="${o.u.replace(/&/g, '&amp;')}" target="_blank" rel="noopener" class="apply">${cta}</a>
                 </li>`;
         }
 
