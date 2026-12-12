@@ -595,6 +595,19 @@
                 <div class="notes">
                     <div>
                         <h2 class="heading" id="about-title">Good to know</h2>
+                                        <section class="block" aria-labelledby="fulltime-title">
+                <div class="block-intro">
+                    <h2 class="heading" id="fulltime-title">Looking for a full-time tech job?</h2>
+                    <p>In addition to freelance AI missions, we also help tech professionals get referred to top companies.</p>
+                </div>
+                <div class="cta-band" style="margin: 0; background: var(--paper); border: 2px solid var(--blue);">
+                    <div>
+                        <h3 style="font-family: var(--serif); font-size: 1.4rem; color: var(--ink); margin-bottom: 8px;">Refer.me — Warm Job Referrals</h3>
+                        <p style="color: var(--body); font-size: 0.95rem;">Get referred by real employees at top tech companies.</p>
+                    </div>
+                    <a href="https://refer.me/?via=princesse" target="_blank" rel="noopener" class="btn btn-primary">Find a Job Referral</a>
+                </div>
+            </section>
                     </div>
                     <ul>
                         <li>We are an independent site. We do not employ you and we are not the company that pays you.</li>
@@ -736,7 +749,8 @@
             business: { name: "Business & Finance",   desc: "Finance experts, business operations, and strategy consultants." },
             creative: { name: "Creative & Education", desc: "Architects, designers, teachers, and social workers." },
             defense:  { name: "Defense & Security",   desc: "Military intelligence, surveillance, and national security experts." },
-            gaming:   { name: "Game Development",     desc: "Game developers, designers, and engine specialists for AI training." }
+            gaming:   { name: "Game Development",     desc: "Game developers, designers, and engine specialists for AI training." },
+            referrals:{ name: "Full-Time Tech Jobs",  desc: "Get referred to top tech companies by real employees (CDI)." }    
         };
 
         /* ---------- Offer link bases ---------- */
@@ -834,6 +848,9 @@
             { c:"gaming", p:"micro1", t:"Godot Game Developer", d:"Design and implement gameplay systems using the Godot engine. Requires portfolio. 50 openings.", pay:"$20 – $60", unit:"hr", r:"Global", tags:["Godot"], u: M+"fc778864-9bfa-4750-95da-4859df2e8caf"+R },
             { c:"gaming", p:"Neurai Labs", t:"Real-Time Graphics Developer", d:"Build or review interactive 3D scenes, write/review shaders, and optimize rendering performance. Diagnose frame rate drops and identify rendering faults. Requires experience in real-time rendering or game dev.", pay:"$50 – $100", unit:"hr", r:"Global", tags:["Contractor","Real-Time Rendering"], u: N+"intake-real-time-graphics" },            
             { c:"gaming", p:"Neurai Labs", t:"Digital Twin and Simulation Artist", d:"Create scaled 3D models of real objects and environments from photos and measurements. Evaluate existing assets for proportions and simulation-readiness. Requires 3D modeling or technical art experience.", pay:"$30 – $100", unit:"hr", r:"Global", tags:["Contractor","3D Modeling"], u: N+"intake-simulation-assets" },
+           
+            /* ----- Referrals ----- */
+            { c:"referrals", p:"Refer.me", t:"Tech Job Referral", d:"Get warm introductions to top tech companies through real employees. Skip the cold applications and increase your chances of getting hired.", pay:"Warm Intro", unit:"referral", r:"Global", tags:["Full-Time","Job Referral"], u: "https://refer.me/?via=princesse" }      
         ];
 
         /* ---------- Helpers ---------- */
