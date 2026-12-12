@@ -744,7 +744,7 @@
         const R  = "?referralCode=b5181a5a-6b38-4d69-b639-b568a494189d";
         const MC = "https://work.mercor.com/explore?domain=";
         const MR = "&referralCode=3e2596ad-46f7-c3fa-0f93-7f120fba205f&utm_campaign=platform&utm_medium=direct&utm_source=referral";
-        const N  = "https://METTRE-LE-LIEN-NEURAI/"; // TODO: replace with the real Neurai Labs base URL
+        const N  = "https://neurailabs.ai/expert-network?ref=486df5fc508488955723aa6ee6b7f796&role="; // Neurai Labs: role slug is appended to this
 
         /* ---------- Offers ---------- */
         const OFFERS = [
@@ -850,7 +850,7 @@
                         <div class="pay">${o.pay} <small>/ ${o.unit}</small></div>
                         <div class="tags">${tags}</div>
                     </div>
-                    <a href="${o.u.replace(/&/g, '&amp;')}" target="_blank" rel="noopener" class="apply">${cta}</a>
+                    <a href="${o.u}" target="_blank" rel="noopener" class="apply">${cta}</a>
                 </li>`;
         }
 
