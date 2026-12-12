@@ -268,7 +268,7 @@
 
         .search-wrap {
             position: relative;
-            margin-bottom: 20px;
+            margin-bottom: 24px;
         }
         .search-icon {
             position: absolute;
@@ -302,13 +302,21 @@
             margin-bottom: 8px;
         }
 
+        .filter-group { margin-bottom: 20px; }
+        .filter-label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--muted);
+            margin-bottom: 10px;
+        }
+
         .chips {
             display: flex;
             flex-wrap: wrap;
             gap: 8px;
-            margin-bottom: 28px;
         }
         .chip {
+            font-family: var(--sans);
             font-size: 0.9rem;
             font-weight: 600;
             padding: 8px 16px;
@@ -318,9 +326,16 @@
             text-decoration: none;
             background: var(--paper);
             transition: all 0.2s ease;
+            cursor: pointer;
+            line-height: 1.4;
         }
         .chip:hover { border-color: var(--blue); color: var(--blue); }
-        .chip[aria-current="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+        .chip[aria-current="true"],
+        .chip[aria-pressed="true"] {
+            background: var(--ink);
+            border-color: var(--ink);
+            color: #fff;
+        }
 
         .listings { list-style: none; padding-bottom: 96px; }
         .listing {
@@ -663,7 +678,7 @@
         <main id="page-explore" hidden>
             <section class="page-intro">
                 <h2 class="display">Explore offers</h2>
-                <p>Browse the open roles by field, then apply directly on the partner platform.</p>
+                <p>Browse the open roles by field or by platform, then apply directly on the partner platform.</p>
             </section>
 
             <div class="search-wrap" role="search">
@@ -681,7 +696,15 @@
                 >
             </div>
 
-            <nav class="chips" id="chips" aria-label="Filter by category"></nav>
+            <div class="filter-group">
+                <p class="filter-label" id="category-label">Field</p>
+                <nav class="chips" id="chips" aria-labelledby="category-label"></nav>
+            </div>
+
+            <div class="filter-group">
+                <p class="filter-label" id="platform-label">Platform</p>
+                <div class="chips" id="platform-chips" role="group" aria-labelledby="platform-label"></div>
+            </div>
 
             <p class="search-count" id="search-count" aria-live="polite"></p>
 
@@ -970,14 +993,38 @@
             return term.split(/\s+/).every(word => haystack.includes(word));
         }
 
-        /* ---------- Explore ---------- */
+        /* ---------- Explore : filters ---------- */
         let activeCategory = "all";
+        let activePlatform = "all";
         const searchInput = $("#offer-search");
+
+        // Offers of the current category only (used for platform counts)
+        function offersInCategory() {
+            return activeCategory === "all" ? OFFERS : OFFERS.filter(o => o.c === activeCategory);
+        }
+
+        function renderPlatforms() {
+            const base = offersInCategory();
+            const counts = {};
+            base.forEach(o => { counts[o.p] = (counts[o.p] || 0) + 1; });
+
+            const names = Object.keys(counts).sort((a, b) => a.localeCompare(b));
+
+            // If the selected platform does not exist in this category, reset it
+            if (activePlatform !== "all" && !counts[activePlatform]) activePlatform = "all";
+
+            $("#platform-chips").innerHTML = [
+                `<button type="button" class="chip" data-platform="all" aria-pressed="${activePlatform === "all"}">All platforms (${base.length})</button>`
+            ].concat(names.map(name =>
+                `<button type="button" class="chip" data-platform="${esc(name)}" aria-pressed="${activePlatform === name}">${esc(name)} (${counts[name]})</button>`
+            )).join("");
+        }
 
         function renderList() {
             const term = searchInput.value.trim().toLowerCase();
-            const base = activeCategory === "all" ? OFFERS : OFFERS.filter(o => o.c === activeCategory);
-            const list = base.filter(o => matchesSearch(o, term));
+            const list = offersInCategory()
+                .filter(o => activePlatform === "all" || o.p === activePlatform)
+                .filter(o => matchesSearch(o, term));
 
             $("#search-count").textContent = list.length === 1
                 ? "1 role found"
@@ -985,11 +1032,12 @@
 
             $("#explore-list").innerHTML = list.length
                 ? list.map(offerRow).join("")
-                : `<li class="empty">No roles match your search. Try a different keyword, or choose another category.</li>`;
+                : `<li class="empty">No roles match your search. Try a different keyword, or choose another category or platform.</li>`;
         }
 
         function renderExplore(filter) {
             activeCategory = filter;
+            activePlatform = "all";
 
             const chips = [`<a class="chip" href="#explore" aria-current="${filter === "all" ? "true" : "false"}">All (${OFFERS.length})</a>`]
                 .concat(Object.entries(CATEGORIES).map(([key, cat]) =>
@@ -997,8 +1045,18 @@
                 ));
             $("#chips").innerHTML = chips.join("");
 
+            renderPlatforms();
             renderList();
         }
+
+        // Platform buttons: clicking one filters the list without changing the page
+        $("#platform-chips").addEventListener("click", (e) => {
+            const button = e.target.closest("button[data-platform]");
+            if (!button) return;
+            activePlatform = button.dataset.platform;
+            renderPlatforms();
+            renderList();
+        });
 
         searchInput.addEventListener("input", renderList);
 
