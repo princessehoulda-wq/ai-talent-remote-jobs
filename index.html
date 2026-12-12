@@ -1,13 +1,15 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-        <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtm.js?id=G-DZWQF0EQNC"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-DZWQF0EQNC"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-DZWQF0EQNC');
+    </script>
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="color-scheme" content="light">
@@ -591,11 +593,7 @@
                 </div>
             </section>
 
-            <section class="block" aria-labelledby="about-title">
-                <div class="notes">
-                    <div>
-                        <h2 class="heading" id="about-title">Good to know</h2>
-                                        <section class="block" aria-labelledby="fulltime-title">
+            <section class="block" aria-labelledby="fulltime-title">
                 <div class="block-intro">
                     <h2 class="heading" id="fulltime-title">Looking for a full-time tech job?</h2>
                     <p>In addition to freelance AI missions, we also help tech professionals get referred to top companies.</p>
@@ -608,6 +606,11 @@
                     <a href="https://refer.me/?via=princesse" target="_blank" rel="noopener" class="btn btn-primary">Find a Job Referral</a>
                 </div>
             </section>
+
+            <section class="block" aria-labelledby="about-title">
+                <div class="notes">
+                    <div>
+                        <h2 class="heading" id="about-title">Good to know</h2>
                     </div>
                     <ul>
                         <li>We are an independent site. We do not employ you and we are not the company that pays you.</li>
@@ -667,7 +670,7 @@
                     <circle cx="11" cy="11" r="7"></circle>
                     <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
                 </svg>
-                <label for="offer-search" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">Search offers</label>
+                <label for="offer-search" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">Search offers</label>
                 <input
                     type="search"
                     id="offer-search"
@@ -741,16 +744,19 @@
     </footer>
 
     <script>
+        /* ---------- API ---------- */
+        const OPENTRAIN_API = "https://www.opentrain.ai/app/api/public/v1/jobs?view=compact&order=newest&limit=50";
+
         /* ---------- Categories ---------- */
         const CATEGORIES = {
-            tech:     { name: "Tech & Engineering",   desc: "Software engineers, IT ops, GRC engineers, technical recruiters, and CAM programmers." },
-            legal:    { name: "Legal & Compliance",   desc: "Attorneys, paralegals, and law students for legal AI projects." },
-            health:   { name: "Healthcare & Science", desc: "Medical experts, endocrinologists, life scientists, and licensed therapists." },
-            business: { name: "Business & Finance",   desc: "Finance experts, business operations, and strategy consultants." },
-            creative: { name: "Creative & Education", desc: "Architects, designers, teachers, and social workers." },
-            defense:  { name: "Defense & Security",   desc: "Military intelligence, surveillance, and national security experts." },
-            gaming:   { name: "Game Development",     desc: "Game developers, designers, and engine specialists for AI training." },
-            referrals:{ name: "Full-Time Tech Jobs",  desc: "Get referred to top tech companies by real employees (CDI)." }    
+            tech:      { name: "Tech & Engineering",   desc: "Software engineers, IT ops, GRC engineers, technical recruiters, and CAM programmers." },
+            legal:     { name: "Legal & Compliance",   desc: "Attorneys, paralegals, and law students for legal AI projects." },
+            health:    { name: "Healthcare & Science", desc: "Medical experts, endocrinologists, life scientists, and licensed therapists." },
+            business:  { name: "Business & Finance",   desc: "Finance experts, business operations, and strategy consultants." },
+            creative:  { name: "Creative & Education", desc: "Architects, designers, teachers, and social workers." },
+            defense:   { name: "Defense & Security",   desc: "Military intelligence, surveillance, and national security experts." },
+            gaming:    { name: "Game Development",     desc: "Game developers, designers, and engine specialists for AI training." },
+            referrals: { name: "Full-Time Tech Jobs",  desc: "Get referred to top tech companies by real employees (CDI)." }
         };
 
         /* ---------- Offer link bases ---------- */
@@ -788,10 +794,11 @@
             { c:"tech", p:"micro1", t:"Mathlib Contributor", d:"Create formalization tasks, write machine-checked reference proofs, and evaluate generated Lean code. Requires publicly verifiable mathlib contributions. 50 openings.", pay:"$60 – $120", unit:"hr", r:"Global", tags:["15+ hrs/week","Contractor"], u: M+"16a30c0f-7cb0-4587-82e1-0de5c2762cd7"+R+"&utm_source=referral&utm_medium=share&utm_campaign=job_referral" },
             { c:"tech", p:"micro1", t:"Math Programmer (Lean 4)", d:"Create formal proof tasks, translate informal mathematics into Lean 4, write machine-checked reference proofs, and evaluate generated proofs. Lean 4 experience required. 50 openings.", pay:"$60 – $120", unit:"hr", r:"Global", tags:["15+ hrs/week","Contractor"], u: M+"7bb29087-0c94-4f52-a89f-a8932e4894eb"+R+"&utm_source=referral&utm_medium=share&utm_campaign=job_referral" },
             { c:"tech", p:"Neurai Labs", t:"Forward-Deployed Engineer", d:"Work with client teams to design, implement, and hand over production integrations. Python or TypeScript, SQL, and experience with ERP/CRM integrations required. $10,000/month.", pay:"$10,000", unit:"month", r:"Remote", tags:["Contractor","Client Delivery"], u: N+"fde-regular" },
-            { c:"tech", p:"Neurai Labs", t:"Information Security Specialist", d:"Review defensive controls, software assurance, and documentation for information systems. Test account procedures, examine access governance, and write evidence-based findings. Requires experience in information security, IT audit, or compliance.", pay:"$70 – $90", unit:"hr", r:"Global", tags:["Contractor","Security"], u: N+"intake-security-assurance" },            { c:"tech", p:"Neurai Labs", t:"Integrated Circuit Design Specialist", d:"Assess datasets and model results in integrated circuit design and electrical engineering. Open to experts in chip design and hardware engineering.", pay:"$40 – $140", unit:"hr", r:"Global", tags:["Contractor","Hardware"], u: N+"intake-chip-design" },
+            { c:"tech", p:"Neurai Labs", t:"Information Security Specialist", d:"Review defensive controls, software assurance, and documentation for information systems. Test account procedures, examine access governance, and write evidence-based findings. Requires experience in information security, IT audit, or compliance.", pay:"$70 – $90", unit:"hr", r:"Global", tags:["Contractor","Security"], u: N+"intake-security-assurance" },
+            { c:"tech", p:"Neurai Labs", t:"Integrated Circuit Design Specialist", d:"Assess datasets and model results in integrated circuit design and electrical engineering. Open to experts in chip design and hardware engineering.", pay:"$40 – $140", unit:"hr", r:"Global", tags:["Contractor","Hardware"], u: N+"intake-chip-design" },
             { c:"tech", p:"Neurai Labs", t:"Data analysis specialist", d:"Investigate reported figures, profile datasets, and review validation methods. Trace discrepancies to definition or join changes. Requires experience reconciling metrics and tracing data definitions.", pay:"$60 – $120", unit:"hr", r:"Global", tags:["Contractor","Data Analysis"], u: N+"intake-data-analysis" },
             { c:"tech", p:"Neurai Labs", t:"Integrated Circuit Design Specialist", d:"Evaluate digital logic, analog circuits, and chip verification. Compare specifications with simulation results, review timing diagrams, and examine verification plans for coverage gaps. Requires experience in digital/analog design or verification.", pay:"$40 – $140", unit:"hr", r:"Global", tags:["Contractor","Hardware"], u: N+"intake-chip-design" },
-            { c:"tech", p:"Neurai Labs", t:"Chemical Process Engineer", d:"Review process descriptions, equipment requirements, and quality records. Test mass/energy balances against meter readings and plant records. Requires chemical or process engineering background.", pay:"$105", unit:"hr", r:"Global", tags:["Contractor","Process Engineering"], u: N+"intake-chemical-engineering" },           
+            { c:"tech", p:"Neurai Labs", t:"Chemical Process Engineer", d:"Review process descriptions, equipment requirements, and quality records. Test mass/energy balances against meter readings and plant records. Requires chemical or process engineering background.", pay:"$105", unit:"hr", r:"Global", tags:["Contractor","Process Engineering"], u: N+"intake-chemical-engineering" },
             { c:"tech", p:"micro1", t:"Frontend Engineer", d:"Evaluate AI-generated responses, documents, and artifacts using Claude with Google Workspace and Microsoft 365. Requires JS, TypeScript, React, and an active paid M365 subscription. 50 openings.", pay:"$65 – $120", unit:"hr", r:"Global", tags:["Contractor","Frontend"], u: M+"e907ce21-988d-4d34-87b1-a902bbd07316"+R+"&utm_source=referral&utm_medium=share&utm_campaign=job_referral" },
             { c:"tech", p:"micro1", t:"Member of Technical Staff, Coding Agent Research & Evaluations", d:"Design evaluation frameworks and benchmarks for frontier coding agents. Analyze model behavior, build evaluation pipelines, and establish best practices. 3+ yrs experience in SWE/ML/AI. 1 opening.", pay:"$600k – $1.3M", unit:"year", r:"Remote", tags:["Full-time"], u: M+"20d7f8c6-344c-4e71-a5ea-7ee3ba74ce18"+R+"&utm_source=referral&utm_medium=share&utm_campaign=job_referral" },
 
@@ -813,13 +820,14 @@
             { c:"health", p:"micro1", t:"Hospitalist Physician | Locum Tenens", d:"Review AI-generated clinical cases, diagnoses, and treatment plans for inpatient medicine. Board-certified in Internal Medicine or Family Medicine. 100 openings.", pay:"$100 – $120", unit:"hr", r:"US only", tags:["Contractor","Inpatient Medicine"], u: M+"214bb4e7-e5e4-40a6-b1fa-857ca9ecc4cc"+R+"&utm_source=referral&utm_medium=share&utm_campaign=job_referral" },
             { c:"health", p:"micro1", t:"Pathologist", d:"Review and annotate histopathology images, lab results, and clinical notes. Board-certified Pathologist with active credentials required. 100 openings.", pay:"$80 – $100", unit:"hr", r:"US only", tags:["Contractor","Pathology"], u: M+"7fe94441-482e-4f42-96f7-daf1b1957b54"+R+"&utm_source=referral&utm_medium=share&utm_campaign=job_referral" },
             { c:"health", p:"micro1", t:"PhysioNet Competitor (Biomedical Signal Processing & ML)", d:"Create and solve technical problems involving biomedical signals (ECG, EEG, PPG, EMG), signal processing, and machine learning. PhysioNet Challenge experience preferred. 50 openings.", pay:"$60 – $120", unit:"hr", r:"Global", tags:["15+ hrs/week","Contractor"], u: M+"539bd8bc-374f-4c75-bf03-0648c3b9c47d"+R+"&utm_source=referral&utm_medium=share&utm_campaign=job_referral" },
-            { c:"health", p:"Neurai Labs", t:"Quantum Computing Specialist", d:"Review explanations of quantum circuits, algorithms, and error correction. Compare what circuits actually do against text claims using hand calculations. Requires quantum information background and ability to verify measurement probabilities.", pay:"$40 – $140", unit:"hr", r:"Global", tags:["Contractor","Physics"], u: N+"intake-quantum-computing" },            { c:"health", p:"Neurai Labs", t:"Materials Characterization Specialist", d:"Assess datasets and model results in chemistry and materials characterization. Open to experts in materials science, chemistry, and related fields.", pay:"$40 – $100", unit:"hr", r:"Global", tags:["Contractor","Materials Science"], u: N+"intake-materials-science" },
-            { c:"health", p:"Neurai Labs", t:"Astrophysics and Plasma Specialist", d:"Interpret astronomical observations (spectra, light curves) and assess plasma and fluid models. Test reported signals against observation limits and review simulation assumptions. Requires astronomy, astrophysics, or plasma physics background.", pay:"$40 – $140", unit:"hr", r:"Global", tags:["Contractor","Physics"], u: N+"intake-astrophysics" },            { c:"health", p:"Neurai Labs", t:"Materials Characterization Specialist", d:"Interpret materials testing results (ceramics, metals, polymers) and review models linking composition to performance. Compare hardness, strength, and microstructure data against test conditions.", pay:"$40 – $100", unit:"hr", r:"Global", tags:["Contractor","Materials Science"], u: N+"intake-materials-science" },
+            { c:"health", p:"Neurai Labs", t:"Quantum Computing Specialist", d:"Review explanations of quantum circuits, algorithms, and error correction. Compare what circuits actually do against text claims using hand calculations. Requires quantum information background and ability to verify measurement probabilities.", pay:"$40 – $140", unit:"hr", r:"Global", tags:["Contractor","Physics"], u: N+"intake-quantum-computing" },
+            { c:"health", p:"Neurai Labs", t:"Materials Characterization Specialist", d:"Assess datasets and model results in chemistry and materials characterization. Open to experts in materials science, chemistry, and related fields.", pay:"$40 – $100", unit:"hr", r:"Global", tags:["Contractor","Materials Science"], u: N+"intake-materials-science" },
+            { c:"health", p:"Neurai Labs", t:"Astrophysics and Plasma Specialist", d:"Interpret astronomical observations (spectra, light curves) and assess plasma and fluid models. Test reported signals against observation limits and review simulation assumptions. Requires astronomy, astrophysics, or plasma physics background.", pay:"$40 – $140", unit:"hr", r:"Global", tags:["Contractor","Physics"], u: N+"intake-astrophysics" },
+            { c:"health", p:"Neurai Labs", t:"Materials Characterization Specialist", d:"Interpret materials testing results (ceramics, metals, polymers) and review models linking composition to performance. Compare hardness, strength, and microstructure data against test conditions.", pay:"$40 – $100", unit:"hr", r:"Global", tags:["Contractor","Materials Science"], u: N+"intake-materials-science" },
 
             /* ----- Business ----- */
             { c:"business", p:"Mercor", t:"Finance Experts", d:"Evaluate financial models, reports, and strategies to train AI in finance.", pay:"$80 – $150", unit:"hr", r:"Global", tags:["Finance"], u: MC+"finance"+MR },
             { c:"business", p:"Mercor", t:"Business Operations", d:"Apply business operations expertise to optimize AI-driven workflows and management.", pay:"$60 – $120", unit:"hr", r:"Global", tags:["Operations"], u: MC+"business-operations"+MR },
-                        
             { c:"business", p:"micro1", t:"Sales Specialist", d:"Rebuild executive-level business slides in PowerPoint using data visualization and visual storytelling. Document every change and its rationale. Requires strong sales, marketing, and presentation design expertise. 10 openings.", pay:"$100 – $300", unit:"hr", r:"US / Canada", tags:["Contractor","Sales"], u: M+"e367f4bf-33f8-40ef-8674-223e8584ba20"+R+"&utm_source=referral&utm_medium=share&utm_campaign=job_referral" },
             { c:"business", p:"micro1", t:"Freight Damage Claims Examiner", d:"Adjudicate freight damage claims using Carmack Amendment and OS&D standards. Review bills of lading, freight bills, and palletized load photo evidence. 1 opening.", pay:"$40 – $60", unit:"hr", r:"US only", tags:["Logistics","Contractor"], u: M+"15583619-1c91-4492-9a18-3fc0f8d1d654"+R+"&utm_source=referral&utm_medium=share&utm_campaign=job_referral" },
 
@@ -846,34 +854,105 @@
 
             /* ----- Gaming ----- */
             { c:"gaming", p:"micro1", t:"Godot Game Developer", d:"Design and implement gameplay systems using the Godot engine. Requires portfolio. 50 openings.", pay:"$20 – $60", unit:"hr", r:"Global", tags:["Godot"], u: M+"fc778864-9bfa-4750-95da-4859df2e8caf"+R },
-            { c:"gaming", p:"Neurai Labs", t:"Real-Time Graphics Developer", d:"Build or review interactive 3D scenes, write/review shaders, and optimize rendering performance. Diagnose frame rate drops and identify rendering faults. Requires experience in real-time rendering or game dev.", pay:"$50 – $100", unit:"hr", r:"Global", tags:["Contractor","Real-Time Rendering"], u: N+"intake-real-time-graphics" },            
+            { c:"gaming", p:"Neurai Labs", t:"Real-Time Graphics Developer", d:"Build or review interactive 3D scenes, write/review shaders, and optimize rendering performance. Diagnose frame rate drops and identify rendering faults. Requires experience in real-time rendering or game dev.", pay:"$50 – $100", unit:"hr", r:"Global", tags:["Contractor","Real-Time Rendering"], u: N+"intake-real-time-graphics" },
             { c:"gaming", p:"Neurai Labs", t:"Digital Twin and Simulation Artist", d:"Create scaled 3D models of real objects and environments from photos and measurements. Evaluate existing assets for proportions and simulation-readiness. Requires 3D modeling or technical art experience.", pay:"$30 – $100", unit:"hr", r:"Global", tags:["Contractor","3D Modeling"], u: N+"intake-simulation-assets" },
-           
+
             /* ----- Referrals ----- */
-            { c:"referrals", p:"Refer.me", t:"Tech Job Referral", d:"Get warm introductions to top tech companies through real employees. Skip the cold applications and increase your chances of getting hired.", pay:"Warm Intro", unit:"referral", r:"Global", tags:["Full-Time","Job Referral"], u: "https://refer.me/?via=princesse" }      
+            { c:"referrals", p:"Refer.me", t:"Tech Job Referral", d:"Get warm introductions to top tech companies through real employees. Skip the cold applications and increase your chances of getting hired.", pay:"Warm Intro", unit:"referral", r:"Global", tags:["Full-Time","Job Referral"], u: "https://refer.me/?via=princesse" }
         ];
 
         /* ---------- Helpers ---------- */
         const $ = (sel) => document.querySelector(sel);
         const countFor = (key) => OFFERS.filter(o => o.c === key).length;
 
+        // Escapes text that comes from outside (e.g. OpenTrain) before it goes into HTML
+        const esc = (value) => String(value ?? "").replace(/[&<>"']/g, ch => ({
+            "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+        }[ch]));
+
+        /* ---------- OpenTrain AI offers ---------- */
+        async function fetchOpenTrainJobs() {
+            try {
+                const response = await fetch(OPENTRAIN_API);
+                const data = await response.json();
+
+                if (!data || !data.jobs) return;
+
+                // On map les catégories d'OpenTrain vers VOS catégories
+                const categoryMap = {
+                    "coding-software": "tech",
+                    "medical-health": "health",
+                    "generative-ai-rlhf": "tech",
+                    "audio-speech": "creative",
+                    "writing-editing": "creative",
+                    "general-annotation": "creative",
+                    "data-collection": "tech"
+                };
+
+                const formattedOffers = data.jobs.map(job => {
+                    // 1. Formater le paiement (ex: $60 - $100)
+                    let payText = "Competitive";
+                    if (job.pay && job.pay.hourlyMin && job.pay.hourlyMax) {
+                        payText = `$${job.pay.hourlyMin} – $${job.pay.hourlyMax}`;
+                    } else if (job.pay && job.pay.perLabelRate) {
+                        payText = `$${job.pay.perLabelRate} / label`;
+                    } else if (job.pay && job.pay.hourlyMin) {
+                        payText = `$${job.pay.hourlyMin}`;
+                    }
+
+                    // 2. Formater la région (ex: "US only" ou "Global")
+                    let region = "Global";
+                    if (job.countries && job.countries.length > 0) {
+                        if (job.countries.includes("US") && job.countries.length < 10) {
+                            region = "US only";
+                        } else if (job.countries.length < 5) {
+                            region = job.countries.join(", ");
+                        } else {
+                            region = "Multiple countries";
+                        }
+                    }
+
+                    // 3. Assigner la catégorie (par défaut "tech")
+                    const cat = categoryMap[job.category] || "tech";
+
+                    return {
+                        c: cat,
+                        p: "OpenTrain AI",
+                        t: job.title,
+                        d: job.summary || "Join OpenTrain AI's network of experts.",
+                        pay: payText,
+                        unit: job.pay && job.pay.paymentType === "PAY_PER_LABEL" ? "label" : "hr",
+                        r: region,
+                        tags: ["AI Training", ...(job.employmentTypes || [])],
+                        u: job.url
+                    };
+                });
+
+                // On ajoute les nouvelles offres à notre tableau existant
+                OFFERS.push(...formattedOffers);
+
+            } catch (error) {
+                console.error("Erreur lors du chargement des offres OpenTrain:", error);
+            }
+        }
+
         function offerRow(o) {
             const regionClass = /US/.test(o.r) ? "region-us" : "region-global";
             const cta = o.p === "Braintrust" ? "Join Braintrust" : "Apply via " + o.p;
-            const tags = [`<span class="tag ${regionClass}">${o.r}</span>`]
-                .concat(o.tags.map(t => `<span class="tag">${t}</span>`)).join("");
+            const tags = [`<span class="tag ${regionClass}">${esc(o.r)}</span>`]
+                .concat(o.tags.map(t => `<span class="tag">${esc(t)}</span>`)).join("");
             return `
                 <li class="listing">
                     <div class="listing-main">
-                        <span class="platform-tag">${o.p}</span>
-                        <h3 class="listing-title">${o.t}</h3>
-                        <p class="listing-desc">${o.d}</p>
+                        <span class="platform-tag">${esc(o.p)}</span>
+                        <h3 class="listing-title">${esc(o.t)}</h3>
+                        <p class="listing-desc">${esc(o.d)}</p>
                     </div>
                     <div class="listing-meta">
-                        <div class="pay">${o.pay} <small>/ ${o.unit}</small></div>
+                        <div class="pay">${esc(o.pay)} <small>/ ${esc(o.unit)}</small></div>
                         <div class="tags">${tags}</div>
                     </div>
-                    <a href="${o.u}" target="_blank" rel="noopener" class="apply">${cta}</a>
+                    <a href="${esc(o.u)}" target="_blank" rel="noopener" class="apply">${esc(cta)}</a>
                 </li>`;
         }
 
@@ -959,8 +1038,15 @@
             window.scrollTo(0, 0);
         }
 
-        window.addEventListener("hashchange", route);
-        route();
+        // Charge les offres OpenTrain AVANT d'afficher la page.
+        // Si l'API est lente ou indisponible, le site s'affiche quand même après 8 secondes.
+        Promise.race([
+            fetchOpenTrainJobs(),
+            new Promise(resolve => setTimeout(resolve, 8000))
+        ]).then(() => {
+            window.addEventListener("hashchange", route);
+            route();
+        });
     </script>
 
 </body>
