@@ -59,7 +59,7 @@
             -webkit-font-smoothing: antialiased;
         }
 
-        a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+        a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible, summary:focus-visible {
             outline: 3px solid var(--blue);
             outline-offset: 3px;
             border-radius: 4px;
@@ -408,6 +408,58 @@
         .apply:hover { background: var(--blue-deep); }
         .empty { padding: 40px 0; color: var(--muted); }
 
+        /* ---------- More opportunities ---------- */
+        .more-list { list-style: none; padding-bottom: 96px; }
+        .more-card {
+            border-bottom: 1px solid var(--hairline);
+            padding: 24px 0;
+        }
+        .more-card summary {
+            cursor: pointer;
+            list-style: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px 16px;
+        }
+        .more-card summary::-webkit-details-marker { display: none; }
+        .more-title {
+            font-family: var(--serif);
+            font-weight: 600;
+            font-size: 1.25rem;
+            color: var(--ink);
+            line-height: 1.25;
+        }
+        .more-pay {
+            font-family: var(--serif);
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: var(--blue);
+        }
+        .more-body {
+            margin-top: 18px;
+            display: grid;
+            gap: 16px;
+        }
+        .more-form {
+            display: grid;
+            gap: 18px;
+            padding: 28px;
+            background: var(--wash);
+            border: 1px solid var(--hairline);
+            border-radius: 16px;
+        }
+        .consent {
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+            font-size: 0.9rem;
+            color: var(--body);
+        }
+        .consent input { margin-top: 4px; width: auto; flex-shrink: 0; }
+        .more-form .btn { width: 100%; }
+
         /* ---------- Companies ---------- */
         .companies-steps {
             list-style: none;
@@ -519,6 +571,7 @@
             .page { padding: 0 18px; }
             .field-row { grid-template-columns: 1fr; }
             .contact-form { padding: 24px; }
+            .more-form { padding: 20px; }
             .cta-band { padding: 28px; }
             .hero { padding-top: 40px; }
             .block { padding: 52px 0; }
@@ -559,6 +612,7 @@
             <nav class="nav" aria-label="Main navigation">
                 <a href="#home" data-nav="home">Home</a>
                 <a href="#explore" data-nav="explore">Explore offers</a>
+                <a href="#more" data-nav="more">More opportunities</a>
                 <a href="#companies" data-nav="companies">For companies</a>
                 <a href="#contact" data-nav="contact">Contact</a>
             </nav>
@@ -735,6 +789,16 @@
             <p class="search-count" id="search-count" aria-live="polite"></p>
 
             <ul class="listings" id="explore-list"></ul>
+        </main>
+
+        <!-- ============ MORE OPPORTUNITIES ============ -->
+        <main id="page-more" hidden>
+            <section class="page-intro">
+                <h2 class="display">More opportunities</h2>
+                <p>Additional roles we are currently sourcing. Open an offer, send us your details through its form, and we will pass them on to the right team.</p>
+            </section>
+
+            <ul class="more-list" id="more-list"></ul>
         </main>
 
         <!-- ============ COMPANIES ============ -->
@@ -957,6 +1021,22 @@
             { c:"education", p:"Turing College", t:"Tech & Data Science Bootcamps", d:"Join a remote, flexible tech education program. Learn data science, analytics, or software engineering and get career support to land a job.", pay:"Free to apply", unit:"program", r:"Global", tags:["Education","Bootcamp"], u: "https://www.turingcollege.com/r/RBGJF2XK" }
         ];
 
+        /* ---------- More opportunities (apply via form) ----------
+           Add one object per role you post. Fields:
+           t = title, d = description, pay = pay text, unit = "hr" / "year" / etc.,
+           region = "Global" or "US only", tags = short labels.
+           Each role gets its own application form. */
+        const MORE_OFFERS = [
+            {
+                t: "Example Role – Replace Me",
+                d: "Short description of the role, the tasks, and the profile you are looking for.",
+                pay: "$50 – $80",
+                unit: "hr",
+                region: "Global",
+                tags: ["Remote", "Contractor"]
+            }
+        ];
+
         /* ---------- Helpers ---------- */
         const $ = (sel) => document.querySelector(sel);
         const countFor = (key) => OFFERS.filter(o => o.c === key).length;
@@ -1132,6 +1212,91 @@
 
         searchInput.addEventListener("input", renderList);
 
+        /* ---------- More opportunities : cards and forms ---------- */
+        function renderMore() {
+            $("#more-list").innerHTML = MORE_OFFERS.map((o, i) => {
+                const tags = [`<span class="tag ${/US/.test(o.region) ? "region-us" : "region-global"}">${esc(o.region)}</span>`]
+                    .concat((o.tags || []).map(t => `<span class="tag">${esc(t)}</span>`)).join("");
+                return `
+                <li>
+                    <details class="more-card">
+                        <summary>
+                            <span class="more-title">${esc(o.t)}</span>
+                            <span class="more-pay">${esc(o.pay)} <small>/ ${esc(o.unit)}</small></span>
+                        </summary>
+                        <div class="more-body">
+                            <p class="listing-desc">${esc(o.d)}</p>
+                            <div class="tags">${tags}</div>
+
+                            <form class="more-form" data-job="${esc(o.t)}">
+                                <div class="field-row">
+                                    <div class="field">
+                                        <label for="m${i}-name">Full name</label>
+                                        <input id="m${i}-name" name="name" type="text" autocomplete="name" required>
+                                    </div>
+                                    <div class="field">
+                                        <label for="m${i}-email">Email</label>
+                                        <input id="m${i}-email" name="email" type="email" autocomplete="email" required>
+                                    </div>
+                                </div>
+                                <div class="field">
+                                    <label for="m${i}-linkedin">LinkedIn profile</label>
+                                    <input id="m${i}-linkedin" name="linkedin" type="url" placeholder="https://www.linkedin.com/in/your-profile" required>
+                                </div>
+                                <div class="field">
+                                    <label for="m${i}-portfolio">Portfolio (optional)</label>
+                                    <input id="m${i}-portfolio" name="portfolio" type="url" placeholder="https://your-portfolio.com">
+                                </div>
+                                <div class="field">
+                                    <label for="m${i}-cv">CV link (Google Drive, Dropbox, or similar)</label>
+                                    <input id="m${i}-cv" name="cv" type="url" placeholder="https://..." required>
+                                </div>
+                                <div class="field">
+                                    <label for="m${i}-location">Country of residence (optional)</label>
+                                    <input id="m${i}-location" name="location" type="text" autocomplete="country-name">
+                                </div>
+                                <div class="field">
+                                    <label for="m${i}-message">Message (optional)</label>
+                                    <textarea id="m${i}-message" name="message"></textarea>
+                                </div>
+                                <label class="consent">
+                                    <input type="checkbox" name="consent" required>
+                                    <span>I agree that my details are sent to contact@growthdatareferral.com so they can be passed on for this opportunity only.</span>
+                                </label>
+                                <button type="submit" class="btn btn-primary">Send my application</button>
+                            </form>
+                        </div>
+                    </details>
+                </li>`;
+            }).join("") || `<li class="empty">No additional opportunities right now. Check back soon.</li>`;
+        }
+
+        // One submit handler for all application forms
+        $("#more-list").addEventListener("submit", (e) => {
+            if (!e.target.classList.contains("more-form")) return;
+            e.preventDefault();
+
+            const f = e.target;
+            const job = f.dataset.job;
+            const v = (name) => (f.elements[name] ? f.elements[name].value.trim() : "");
+
+            const subject = `Application - ${job}`;
+            const body = [
+                `Job: ${job}`,
+                `Name: ${v("name")}`,
+                `Email: ${v("email")}`,
+                `LinkedIn: ${v("linkedin")}`,
+                `Portfolio: ${v("portfolio") || "-"}`,
+                `CV: ${v("cv")}`,
+                `Country of residence: ${v("location") || "-"}`,
+                "",
+                "Message:",
+                v("message") || "-"
+            ].join("\n");
+
+            window.location.href = `mailto:contact@growthdatareferral.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        });
+
         /* ---------- Contact ---------- */
         $("#contact-form").addEventListener("submit", (e) => {
             e.preventDefault();
@@ -1146,7 +1311,7 @@
         });
 
         /* ---------- Router ---------- */
-        const PAGES = ["home", "explore", "companies", "contact"];
+        const PAGES = ["home", "explore", "more", "companies", "contact"];
 
         function route() {
             const [page, cat] = location.hash.replace("#", "").split("/");
@@ -1161,6 +1326,9 @@
                 const filter = cat && CATEGORIES[cat] ? cat : "all";
                 renderExplore(filter);
                 document.title = (filter === "all" ? "Explore offers" : CATEGORIES[filter].name) + " | AI Talent Network";
+            } else if (current === "more") {
+                renderMore();
+                document.title = "More opportunities | AI Talent Network";
             } else if (current === "companies") {
                 document.title = "For companies | AI Talent Network";
             } else if (current === "contact") {
