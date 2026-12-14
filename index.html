@@ -408,8 +408,7 @@
         .apply:hover { background: var(--blue-deep); }
         .empty { padding: 40px 0; color: var(--muted); }
 
-        /* ---------- More opportunities ---------- */
-        .more-list { list-style: none; padding-bottom: 96px; }
+        /* ---------- More opportunities (inside Explore) ---------- */
         .more-card {
             border-bottom: 1px solid var(--hairline);
             padding: 24px 0;
@@ -437,6 +436,7 @@
             font-size: 1.1rem;
             color: var(--blue);
         }
+        .more-pay small { font-family: var(--sans); font-size: 0.8rem; font-weight: 500; color: var(--muted); }
         .more-body {
             margin-top: 18px;
             display: grid;
@@ -612,7 +612,6 @@
             <nav class="nav" aria-label="Main navigation">
                 <a href="#home" data-nav="home">Home</a>
                 <a href="#explore" data-nav="explore">Explore offers</a>
-                <a href="#more" data-nav="more">More opportunities</a>
                 <a href="#companies" data-nav="companies">For companies</a>
                 <a href="#contact" data-nav="contact">Contact</a>
             </nav>
@@ -750,7 +749,7 @@
         <main id="page-explore" hidden>
             <section class="page-intro">
                 <h2 class="display">Explore offers</h2>
-                <p>Browse the open roles by field or by platform, then apply directly on the partner platform.</p>
+                <p>Browse the open roles by field or by platform, then apply directly on the partner platform. Roles we are still sourcing are under More opportunities.</p>
             </section>
 
             <div style="background-color: #f0f8ff; border-left: 4px solid #1e4fd8; padding: 15px; margin: 20px 0; border-radius: 4px;">
@@ -789,16 +788,6 @@
             <p class="search-count" id="search-count" aria-live="polite"></p>
 
             <ul class="listings" id="explore-list"></ul>
-        </main>
-
-        <!-- ============ MORE OPPORTUNITIES ============ -->
-        <main id="page-more" hidden>
-            <section class="page-intro">
-                <h2 class="display">More opportunities</h2>
-                <p>Additional roles we are currently sourcing. Open an offer, send us your details through its form, and we will pass them on to the right team.</p>
-            </section>
-
-            <ul class="more-list" id="more-list"></ul>
         </main>
 
         <!-- ============ COMPANIES ============ -->
@@ -1022,6 +1011,7 @@
         ];
 
         /* ---------- More opportunities (apply via form) ----------
+           Shown in Explore offers when the "More opportunities" platform is selected.
            Add one object per role you post. Fields:
            t = title, d = description, pay = pay text, unit = "hr" / "year" / etc.,
            region = "Global" or "US only", tags = short labels.
@@ -1132,92 +1122,11 @@
                 </li>`;
         }
 
-        /* ---------- Search ---------- */
-        // Every word typed must appear somewhere in the offer (title, description,
-        // platform, location, pay, badges, or category name).
-        function matchesSearch(o, term) {
-            if (!term) return true;
-            const haystack = [
-                o.t, o.d, o.p, o.r, o.pay, o.unit,
-                CATEGORIES[o.c].name,
-                ...o.tags
-            ].join(" ").toLowerCase();
-            return term.split(/\s+/).every(word => haystack.includes(word));
-        }
-
-        /* ---------- Explore : filters ---------- */
-        let activeCategory = "all";
-        let activePlatform = "all";
-        const searchInput = $("#offer-search");
-
-        // Offers of the current category only (used for platform counts)
-        function offersInCategory() {
-            return activeCategory === "all" ? OFFERS : OFFERS.filter(o => o.c === activeCategory);
-        }
-
-        function renderPlatforms() {
-            const base = offersInCategory();
-            const counts = {};
-            base.forEach(o => { counts[o.p] = (counts[o.p] || 0) + 1; });
-
-            const names = Object.keys(counts).sort((a, b) => a.localeCompare(b));
-
-            // If the selected platform does not exist in this category, reset it
-            if (activePlatform !== "all" && !counts[activePlatform]) activePlatform = "all";
-
-            $("#platform-chips").innerHTML = [
-                `<button type="button" class="chip" data-platform="all" aria-pressed="${activePlatform === "all"}">All platforms (${base.length})</button>`
-            ].concat(names.map(name =>
-                `<button type="button" class="chip" data-platform="${esc(name)}" aria-pressed="${activePlatform === name}">${esc(name)} (${counts[name]})</button>`
-            )).join("");
-        }
-
-        function renderList() {
-            const term = searchInput.value.trim().toLowerCase();
-            const list = offersInCategory()
-                .filter(o => activePlatform === "all" || o.p === activePlatform)
-                .filter(o => matchesSearch(o, term));
-
-            $("#search-count").textContent = list.length === 1
-                ? "1 role found"
-                : `${list.length} roles found`;
-
-            $("#explore-list").innerHTML = list.length
-                ? list.map(offerRow).join("")
-                : `<li class="empty">No roles match your search. Try a different keyword, or choose another category or platform.</li>`;
-        }
-
-        function renderExplore(filter) {
-            activeCategory = filter;
-            activePlatform = "all";
-
-            const chips = [`<a class="chip" href="#explore" aria-current="${filter === "all" ? "true" : "false"}">All (${OFFERS.length})</a>`]
-                .concat(Object.entries(CATEGORIES).map(([key, cat]) =>
-                    `<a class="chip" href="#explore/${key}" aria-current="${filter === key ? "true" : "false"}">${cat.name} (${countFor(key)})</a>`
-                ));
-            $("#chips").innerHTML = chips.join("");
-
-            renderPlatforms();
-            renderList();
-        }
-
-        // Platform buttons: clicking one filters the list without changing the page
-        $("#platform-chips").addEventListener("click", (e) => {
-            const button = e.target.closest("button[data-platform]");
-            if (!button) return;
-            activePlatform = button.dataset.platform;
-            renderPlatforms();
-            renderList();
-        });
-
-        searchInput.addEventListener("input", renderList);
-
-        /* ---------- More opportunities : cards and forms ---------- */
-        function renderMore() {
-            $("#more-list").innerHTML = MORE_OFFERS.map((o, i) => {
-                const tags = [`<span class="tag ${/US/.test(o.region) ? "region-us" : "region-global"}">${esc(o.region)}</span>`]
-                    .concat((o.tags || []).map(t => `<span class="tag">${esc(t)}</span>`)).join("");
-                return `
+        /* ---------- More opportunities : cards with application forms ---------- */
+        function moreCard(o, i) {
+            const tags = [`<span class="tag ${/US/.test(o.region) ? "region-us" : "region-global"}">${esc(o.region)}</span>`]
+                .concat((o.tags || []).map(t => `<span class="tag">${esc(t)}</span>`)).join("");
+            return `
                 <li>
                     <details class="more-card">
                         <summary>
@@ -1268,11 +1177,117 @@
                         </div>
                     </details>
                 </li>`;
-            }).join("") || `<li class="empty">No additional opportunities right now. Check back soon.</li>`;
         }
 
-        // One submit handler for all application forms
-        $("#more-list").addEventListener("submit", (e) => {
+        /* ---------- Search ---------- */
+        // Every word typed must appear somewhere in the offer (title, description,
+        // platform, location, pay, badges, or category name).
+        function matchesSearch(o, term) {
+            if (!term) return true;
+            const haystack = [
+                o.t, o.d, o.p, o.r, o.pay, o.unit,
+                CATEGORIES[o.c].name,
+                ...o.tags
+            ].join(" ").toLowerCase();
+            return term.split(/\s+/).every(word => haystack.includes(word));
+        }
+
+        function matchesMore(o, term) {
+            if (!term) return true;
+            const haystack = [o.t, o.d, o.pay, o.unit, o.region, ...(o.tags || [])].join(" ").toLowerCase();
+            return term.split(/\s+/).every(word => haystack.includes(word));
+        }
+
+        /* ---------- Explore : filters ---------- */
+        let activeCategory = "all";
+        let activePlatform = "all";
+        const searchInput = $("#offer-search");
+
+        // Offers of the current category only (used for platform counts)
+        function offersInCategory() {
+            return activeCategory === "all" ? OFFERS : OFFERS.filter(o => o.c === activeCategory);
+        }
+
+        function renderPlatforms() {
+            const base = offersInCategory();
+            const counts = {};
+            base.forEach(o => { counts[o.p] = (counts[o.p] || 0) + 1; });
+
+            const names = Object.keys(counts).sort((a, b) => a.localeCompare(b));
+
+            // If the selected platform does not exist in this category, reset it
+            if (activePlatform !== "all" && activePlatform !== "more" && !counts[activePlatform]) {
+                activePlatform = "all";
+            }
+
+            $("#platform-chips").innerHTML = [
+                `<button type="button" class="chip" data-platform="all" aria-pressed="${activePlatform === "all"}">All platforms (${base.length})</button>`
+            ].concat(names.map(name =>
+                `<button type="button" class="chip" data-platform="${esc(name)}" aria-pressed="${activePlatform === name}">${esc(name)} (${counts[name]})</button>`
+            )).concat([
+                `<button type="button" class="chip" data-platform="more" aria-pressed="${activePlatform === "more"}">More opportunities (${MORE_OFFERS.length})</button>`
+            ]).join("");
+        }
+
+        function renderList() {
+            const term = searchInput.value.trim().toLowerCase();
+
+            // "More opportunities" platform: show the application cards instead of listings
+            if (activePlatform === "more") {
+                const matches = MORE_OFFERS
+                    .map((o, i) => ({ o, i }))
+                    .filter(({ o }) => matchesMore(o, term));
+
+                $("#search-count").textContent = matches.length === 1
+                    ? "1 opportunity to apply for"
+                    : `${matches.length} opportunities to apply for`;
+
+                $("#explore-list").innerHTML = matches.length
+                    ? matches.map(({ o, i }) => moreCard(o, i)).join("")
+                    : `<li class="empty">No additional opportunities right now. Check back soon.</li>`;
+                return;
+            }
+
+            const list = offersInCategory()
+                .filter(o => activePlatform === "all" || o.p === activePlatform)
+                .filter(o => matchesSearch(o, term));
+
+            $("#search-count").textContent = list.length === 1
+                ? "1 role found"
+                : `${list.length} roles found`;
+
+            $("#explore-list").innerHTML = list.length
+                ? list.map(offerRow).join("")
+                : `<li class="empty">No roles match your search. Try a different keyword, or choose another category or platform.</li>`;
+        }
+
+        function renderExplore(filter) {
+            activeCategory = filter;
+            activePlatform = "all";
+
+            const chips = [`<a class="chip" href="#explore" aria-current="${filter === "all" ? "true" : "false"}">All (${OFFERS.length})</a>`]
+                .concat(Object.entries(CATEGORIES).map(([key, cat]) =>
+                    `<a class="chip" href="#explore/${key}" aria-current="${filter === key ? "true" : "false"}">${cat.name} (${countFor(key)})</a>`
+                ));
+            $("#chips").innerHTML = chips.join("");
+
+            renderPlatforms();
+            renderList();
+        }
+
+        // Platform buttons: clicking one filters the list without changing the page
+        $("#platform-chips").addEventListener("click", (e) => {
+            const button = e.target.closest("button[data-platform]");
+            if (!button) return;
+            activePlatform = button.dataset.platform;
+            renderPlatforms();
+            renderList();
+        });
+
+        searchInput.addEventListener("input", renderList);
+
+        // One submit handler for all "More opportunities" application forms
+        $("#explore-list").addEventListener("submit", (e) => {
             if (!e.target.classList.contains("more-form")) return;
             e.preventDefault();
 
@@ -1311,7 +1326,7 @@
         });
 
         /* ---------- Router ---------- */
-        const PAGES = ["home", "explore", "more", "companies", "contact"];
+        const PAGES = ["home", "explore", "companies", "contact"];
 
         function route() {
             const [page, cat] = location.hash.replace("#", "").split("/");
@@ -1326,9 +1341,6 @@
                 const filter = cat && CATEGORIES[cat] ? cat : "all";
                 renderExplore(filter);
                 document.title = (filter === "all" ? "Explore offers" : CATEGORIES[filter].name) + " | AI Talent Network";
-            } else if (current === "more") {
-                renderMore();
-                document.title = "More opportunities | AI Talent Network";
             } else if (current === "companies") {
                 document.title = "For companies | AI Talent Network";
             } else if (current === "contact") {
