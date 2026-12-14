@@ -1188,10 +1188,11 @@
                 </li>`;
         }
 
-        /* ---------- More opportunities : cards with application forms ---------- */
+                /* ---------- More opportunities : cards with application forms ---------- */
         function moreCard(o, i) {
             const tags = [`<span class="tag ${/US/.test(o.region) ? "region-us" : "region-global"}">${esc(o.region)}</span>`]
                 .concat((o.tags || []).map(t => `<span class="tag">${esc(t)}</span>`)).join("");
+            const portfolioRequired = o.portfolioRequired === true;
             return `
                 <li>
                     <details class="more-card">
@@ -1203,7 +1204,7 @@
                             <p class="listing-desc">${esc(o.d)}</p>
                             <div class="tags">${tags}</div>
 
-                            <form class="more-form" data-job="${esc(o.t)}">
+                            <form class="more-form" data-job="${esc(o.t)}" data-portfolio-required="${portfolioRequired}">
                                 <div class="field-row">
                                     <div class="field">
                                         <label for="m${i}-name">Full name</label>
@@ -1219,8 +1220,8 @@
                                     <input id="m${i}-linkedin" name="linkedin" type="url" placeholder="https://www.linkedin.com/in/your-profile" required>
                                 </div>
                                 <div class="field">
-                                    <label for="m${i}-portfolio">Portfolio${o.portfolioRequired ? "" : " (optional)"}</label>
-                                    <input id="m${i}-portfolio" name="portfolio" type="url" placeholder="https://your-portfolio.com" ${o.portfolioRequired ? "required" : ""}>
+                                    <label for="m${i}-portfolio">Portfolio${portfolioRequired ? "" : " (optional)"}</label>
+                                    <input id="m${i}-portfolio" name="portfolio" type="url" placeholder="https://your-portfolio.com" ${portfolioRequired ? "required" : ""}>
                                 </div>
                                 <div class="field">
                                     <label for="m${i}-cv">CV (PDF only)</label>
@@ -1240,7 +1241,6 @@
                     </details>
                 </li>`;
         }
-
         /* ---------- Search ---------- */
         // Every word typed must appear somewhere in the offer (title, description,
         // platform, location, pay, badges, or category name).
@@ -1348,7 +1348,7 @@
 
         searchInput.addEventListener("input", renderList);
 
-        // One submit handler for all "More opportunities" application forms
+                // One submit handler for all "More opportunities" application forms
         $("#explore-list").addEventListener("submit", async (e) => {
             if (!e.target.classList.contains("more-form")) return;
             e.preventDefault();
@@ -1364,29 +1364,56 @@
                 alert("Please upload your CV as a PDF file.");
                 return;
             }
-
             if (file.size > 10 * 1024 * 1024) {
                 alert("Your CV file is too large (max 10 MB).");
                 return;
             }
 
+            const portfolioRequired = f.dataset.portfolioRequired === "true";
+            if (portfolioRequired && !v("portfolio")) {
+                alert("Please provide your portfolio URL for this role.");
+                return;
+            }
+
             const formData = new FormData();
-            formData.append("_subject", `Application - ${job}`);
+            formData.append("access_key", "1a04a08b-86c2-439b-a607-c13c94d1ff32");
+            formData.append("subject", `Application - ${job}`);
+            formData.append("from_name", "AI Talent Network");
             formData.append("Job", job);
             formData.append("Name", v("name"));
             formData.append("Email", v("email"));
             formData.append("LinkedIn", v("linkedin"));
-            formData.append("Portfolio", v("portfolio"));
+            formData.append("Portfolio", v("portfolio") || "-");
             formData.append("Message", v("message") || "-");
             formData.append("CV", file, file.name);
 
-            try {
-                const response = await fetch("https://formsubmit.co/ajax/contact@growthdatareferral.com", {
-                    method: "POST",
-                    body: formData,
-                    headers: { Accept: "application/json" }
-                });
+            const btn = f.querySelector('button[type="submit"]');
+            const original = btn.textContent;
+            btn.disabled = true;
+            btn.textContent = "Sending…";
 
+            try {
+                const response = await fetch("https://api.web3forms.com/submit", {
+                    method: "POST",
+                    body: formData
+                });
+                const data = await response.json();
+
+                if (response.ok && data.success) {
+                    alert("Your application has been sent successfully!");
+                    f.reset();
+                } else {
+                    console.error("Web3Forms error:", data);
+                    alert("Sending failed: " + (data.message || "Unknown error") + "\nPlease try again or email contact@growthdatareferral.com.");
+                }
+            } catch (err) {
+                console.error(err);
+                alert("Network error. Please check your connection and try again.");
+            } finally {
+                btn.disabled = false;
+                btn.textContent = original;
+            }
+        });
                 if (response.ok) {
                     alert("Your application has been sent successfully!");
                     f.reset();
