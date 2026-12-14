@@ -1219,8 +1219,8 @@
                                     <input id="m${i}-linkedin" name="linkedin" type="url" placeholder="https://www.linkedin.com/in/your-profile" required>
                                 </div>
                                 <div class="field">
-                                    <label for="m${i}-portfolio">Portfolio</label>
-                                    <input id="m${i}-portfolio" name="portfolio" type="url" placeholder="https://your-portfolio.com" required>
+                                    <label for="m${i}-portfolio">Portfolio${o.portfolioRequired ? "" : " (optional)"}</label>
+                                    <input id="m${i}-portfolio" name="portfolio" type="url" placeholder="https://your-portfolio.com" ${o.portfolioRequired ? "required" : ""}>
                                 </div>
                                 <div class="field">
                                     <label for="m${i}-cv">CV (PDF only)</label>
