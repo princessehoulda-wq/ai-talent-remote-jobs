@@ -408,6 +408,22 @@
         .apply:hover { background: var(--blue-deep); }
         .empty { padding: 40px 0; color: var(--muted); }
 
+        /* ---------- Companies ---------- */
+        .companies-steps {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+        }
+        .companies-note {
+            margin-top: 40px;
+            padding: 24px 28px;
+            background: var(--wash);
+            border: 1px solid var(--hairline);
+            border-radius: 12px;
+            font-size: 0.98rem;
+        }
+
         /* ---------- Contact ---------- */
         .contact-grid {
             display: grid;
@@ -484,7 +500,7 @@
 
         @media (max-width: 860px) {
             .hero { grid-template-columns: 1fr; gap: 28px; padding: 56px 0 56px; }
-            .steps { grid-template-columns: 1fr; gap: 28px; }
+            .steps, .companies-steps { grid-template-columns: 1fr; gap: 28px; }
             .audience { grid-template-columns: 1fr; }
             .notes { grid-template-columns: 1fr; gap: 32px; }
             .contact-grid { grid-template-columns: 1fr; gap: 40px; }
@@ -510,6 +526,7 @@
             .masthead { padding: 20px 0; }
             .nav { gap: 18px; }
             .cta-actions .btn { width: 100%; }
+            .companies-note { padding: 20px; }
             footer { flex-direction: column; padding: 24px 18px; }
         }
 
@@ -542,6 +559,7 @@
             <nav class="nav" aria-label="Main navigation">
                 <a href="#home" data-nav="home">Home</a>
                 <a href="#explore" data-nav="explore">Explore offers</a>
+                <a href="#companies" data-nav="companies">For companies</a>
                 <a href="#contact" data-nav="contact">Contact</a>
             </nav>
         </header>
@@ -681,6 +699,14 @@
                 <p>Browse the open roles by field or by platform, then apply directly on the partner platform.</p>
             </section>
 
+            <div style="background-color: #f0f8ff; border-left: 4px solid #1e4fd8; padding: 15px; margin: 20px 0; border-radius: 4px;">
+                <p style="margin: 0; font-size: 1rem; color: #333;">
+                    <strong>📩 Note for Applicants:</strong> For certain roles, we require your <strong>CV and portfolio</strong> to ensure the best match. Please send them directly to
+                    <a href="mailto:contact@growthdatareferral.com" style="color: #1e4fd8; font-weight: bold;">contact@growthdatareferral.com</a>
+                    with the subject line "Application - [Job Title]".
+                </p>
+            </div>
+
             <div class="search-wrap" role="search">
                 <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <circle cx="11" cy="11" r="7"></circle>
@@ -709,6 +735,47 @@
             <p class="search-count" id="search-count" aria-live="polite"></p>
 
             <ul class="listings" id="explore-list"></ul>
+        </main>
+
+        <!-- ============ COMPANIES ============ -->
+        <main id="page-companies" hidden>
+            <section class="page-intro">
+                <h2 class="display">For companies</h2>
+                <p>Turn the data you already hold into a source of revenue by working with AI developers who need high-quality data to train their models.</p>
+            </section>
+
+            <section class="block" aria-labelledby="companies-how-title" style="border-top: none; padding-top: 24px;">
+                <div class="block-intro">
+                    <h2 class="heading" id="companies-how-title">How it works</h2>
+                    <p>We connect organizations that own relevant datasets with AI labs looking for them. Every agreement is discussed case by case.</p>
+                </div>
+                <ol class="companies-steps">
+                    <li class="step">
+                        <h3>1. Tell us about your data</h3>
+                        <p>Describe the type of data, its volume, how it was collected, and whether you hold the rights to share it.</p>
+                    </li>
+                    <li class="step">
+                        <h3>2. We assess the match</h3>
+                        <p>We check whether your data fits a current need and review the privacy and legal requirements that apply to it.</p>
+                    </li>
+                    <li class="step">
+                        <h3>3. Agree on terms</h3>
+                        <p>If there is a fit, we discuss licensing, usage limits, and compensation before any data is shared.</p>
+                    </li>
+                </ol>
+
+                <div class="companies-note">
+                    <p><strong>Before you contact us, please keep in mind:</strong> only share data you have the right to license. Personal data must be anonymized or handled under a lawful basis such as GDPR or your local privacy law. We do not accept data obtained without consent or in breach of a platform's terms.</p>
+                </div>
+            </section>
+
+            <section class="cta-band" style="margin-top: 0;">
+                <h2>Have a dataset you would like to monetize?</h2>
+                <div class="cta-actions">
+                    <a href="mailto:contact@growthdatareferral.com?subject=Data%20partnership%20request" class="btn btn-primary">Send us a request</a>
+                    <a href="#contact" class="btn btn-ghost">Use the contact form</a>
+                </div>
+            </section>
         </main>
 
         <!-- ============ CONTACT ============ -->
@@ -741,6 +808,7 @@
                             <option>General question</option>
                             <option>Application status</option>
                             <option>Partnership</option>
+                            <option>Data partnership (companies)</option>
                             <option>Technical issue</option>
                             <option>Other</option>
                         </select>
@@ -884,7 +952,7 @@
 
             /* ----- Referrals ----- */
             { c:"referrals", p:"Refer.me", t:"Tech Job Referral", d:"Get warm introductions to top tech companies through real employees. Skip the cold applications and increase your chances of getting hired.", pay:"Warm Intro", unit:"referral", r:"Global", tags:["Full-Time","Job Referral"], u: "https://refer.me/?via=princesse" },
-            
+
             /* ----- Education ----- */
             { c:"education", p:"Turing College", t:"Tech & Data Science Bootcamps", d:"Join a remote, flexible tech education program. Learn data science, analytics, or software engineering and get career support to land a job.", pay:"Free to apply", unit:"program", r:"Global", tags:["Education","Bootcamp"], u: "https://www.turingcollege.com/r/RBGJF2XK" }
         ];
@@ -1078,7 +1146,7 @@
         });
 
         /* ---------- Router ---------- */
-        const PAGES = ["home", "explore", "contact"];
+        const PAGES = ["home", "explore", "companies", "contact"];
 
         function route() {
             const [page, cat] = location.hash.replace("#", "").split("/");
@@ -1093,6 +1161,8 @@
                 const filter = cat && CATEGORIES[cat] ? cat : "all";
                 renderExplore(filter);
                 document.title = (filter === "all" ? "Explore offers" : CATEGORIES[filter].name) + " | AI Talent Network";
+            } else if (current === "companies") {
+                document.title = "For companies | AI Talent Network";
             } else if (current === "contact") {
                 document.title = "Contact | AI Talent Network";
             } else {
