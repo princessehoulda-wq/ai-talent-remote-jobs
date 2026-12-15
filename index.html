@@ -1349,7 +1349,7 @@
 
         searchInput.addEventListener("input", renderList);
 
-        // One submit handler for all "More opportunities" application forms
+                // One submit handler for all "More opportunities" application forms
         $("#explore-list").addEventListener("submit", async (e) => {
             if (!e.target.classList.contains("more-form")) return;
             e.preventDefault();
@@ -1377,9 +1377,6 @@
             }
 
             const formData = new FormData();
-            formData.append("access_key", "1a04a08b-86c2-439b-a607-c13c94d1ff32");
-            formData.append("subject", `Application - ${job}`);
-            formData.append("from_name", "AI Talent Network");
             formData.append("Job", job);
             formData.append("Name", v("name"));
             formData.append("Email", v("email"));
@@ -1395,18 +1392,18 @@
 
             try {
                 const response = await fetch("https://application-form.princessehoulda.workers.dev", {
-    method: "POST",
-    body: formData
-});
-const data = await response.json();
+                    method: "POST",
+                    body: formData
+                });
+                const data = await response.json();
 
-if (response.ok && data.success) {
-    alert("Your application has been sent successfully!");
-    f.reset();
-} else {
-    console.error("Worker error:", data);
-    alert("Sending failed: " + (data.message || "Unknown error") + "\nPlease try again or email contact@growthdatareferral.com.");
-}
+                if (response.ok && data.success) {
+                    alert("Your application has been sent successfully!");
+                    f.reset();
+                } else {
+                    console.error("Worker error:", data);
+                    alert("Sending failed: " + (data.error || "Unknown error") + "\nPlease try again or email contact@growthdatareferral.com.");
+                }
             } catch (err) {
                 console.error(err);
                 alert("Network error. Please check your connection and try again.");
