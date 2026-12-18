@@ -914,7 +914,9 @@
         const R  = "?referralCode=b5181a5a-6b38-4d69-b639-b568a494189d";
         const MC = "https://work.mercor.com/explore?domain=";
         const MR = "&referralCode=3e2596ad-46f7-c3fa-0f93-7f120fba205f&utm_campaign=platform&utm_medium=direct&utm_source=referral";
-        const N  = "https://neurailabs.ai/expert-network?ref=486df5fc508488955723aa6ee6b7f796&role="; // Neurai Labs: role slug is appended to this
+        const N  = "https://neurailabs.ai/expert-network?ref=486df5fc508488955723aa6ee6b7f796&role=";
+        const V  = "https://vettedlance.com/jobs/"; // VettedLance : slug is appended, then ?ref=
+        const VR = "?ref=DWQ5VIVH";
 
         /* ---------- Offers ---------- */
         const OFFERS = [
@@ -997,7 +999,9 @@
             { c:"creative", p:"micro1", t:"Arts & Humanities Education Specialist", d:"Review AI-generated explanations, discussion prompts, quizzes, and tutoring interactions. Master's degree in humanities/arts or Bachelor's + substantial teaching experience required. 10 openings.", pay:"$80 – $130", unit:"hr", r:"US only", tags:["Contractor","Education"], u: M+"9f808efd-d40b-40ba-a93c-dc84316fdfe4"+R+"&utm_source=referral&utm_medium=share&utm_campaign=job_referral" },
             { c:"creative", p:"Neurai Labs", t:"Film and Video Production Specialist", d:"Review camera work, editing, visual effects, and continuity in recorded scenes. Log continuity faults, assess pacing and cuts, and examine compositing and color grading. Requires experience in film/video editing, script supervision, directing, or post-production.", pay:"$70 – $100", unit:"hr", r:"Global", tags:["Contractor","Film & Video"], u: N+"intake-screen-production" },
             { c:"creative", p:"Neurai Labs", t:"Music Production Specialist", d:"Review recording, arrangement, and mixing decisions with attention to language and style. Compare alternate mixes, assess how instruments share register, and give time-coded feedback. Requires music production or audio engineering experience.", pay:"$70 – $120", unit:"hr", r:"Global", tags:["Contractor","Music Production"], u: N+"intake-music-production" },
-
+            { c:"creative", p:"VettedLance", t:"AI Image Quality Evaluator", d:"Label and check images, video clips, and audio-video pairs to train vision and multimodal models. Mark shot boundaries, match audio to video, draw boxes/polygons, and QA other annotators' labels. 20+ hrs/week. Paid weekly in USD.", pay:"$8 – $10", unit:"hr", r:"Global", tags:["Contractor","Flexible 10–40 hrs/week","Image Annotation"], u: V+"ai-image-quality-evaluator"+VR },
+            
+            
             /* ----- Defense ----- */
             { c:"defense", p:"micro1", t:"Military Intelligence & Surveillance Expert", d:"Apply intelligence and surveillance expertise to train AI models. 50 openings. No classified info required.", pay:"$90 – $170", unit:"hr", r:"US only", tags:["Intelligence"], u: M+"3db9fb39-3cb9-4111-bfee-d097e7c8c62d"+R },
             { c:"defense", p:"micro1", t:"Military Intelligence Expert - Spanish Speaking", d:"Evaluate AI-generated intelligence content in Spanish and English, develop evaluation rubrics, and provide structured feedback. 5–10+ years intelligence experience required. 50 openings.", pay:"$80 – $170", unit:"hr", r:"Global", tags:["Contractor","Spanish"], u: M+"22e84210-4cd9-483c-b4f2-03b9df26ad07"+R+"&utm_source=referral&utm_medium=share&utm_campaign=job_referral" },
