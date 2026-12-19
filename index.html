@@ -619,6 +619,21 @@
                 <a href="#companies" data-nav="companies">For companies</a>
                 <a href="#contact" data-nav="contact">Contact</a>
             </nav>
+                        <div class="auth-box" style="display:flex; align-items:center; gap:12px;">
+                <div id="auth-guest">
+                    <button type="button" onclick="googleSignIn()" class="btn btn-ghost" style="padding:8px 14px; font-size:0.9rem;">
+                        Sign in with Google
+                    </button>
+                </div>
+                <div id="auth-user" style="display:none; align-items:center; gap:10px;">
+                    <span style="font-size:0.85rem; color: var(--body);">
+                        <strong id="auth-name"></strong>
+                    </span>
+                    <button type="button" onclick="googleSignOut()" class="btn btn-ghost" style="padding:6px 12px; font-size:0.85rem;">
+                        Sign out
+                    </button>
+                </div>
+            </div>
         </header>
 
         <!-- ============ HOME : PRESENTATION ============ -->
@@ -1467,6 +1482,68 @@
             route();
         });
     </script>
+<!-- ===== Firebase Auth Google ===== -->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+  import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-analytics.js";
+  import {
+    getAuth,
+    GoogleAuthProvider,
+    signInWithPopup,
+    onAuthStateChanged,
+    signOut
+  } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 
+  const firebaseConfig = {
+    apiKey: "AIzaSyAYNL33Lu7LcsjAdCkfnUtBGZlpPF4PB-k",
+    authDomain: "ai-talent-network.firebaseapp.com",
+    projectId: "ai-talent-network",
+    storageBucket: "ai-talent-network.firebasestorage.app",
+    messagingSenderId: "1038950298681",
+    appId: "1:1038950298681:web:0cfbbfab8db86eda0dc9e8",
+    measurementId: "G-DMYL4JJPPV"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  getAnalytics(app);
+  const auth = getAuth(app);
+  const provider = new GoogleAuthProvider();
+
+  window.googleSignIn = async () => {
+    try {
+      await signInWithPopup(auth, provider);
+    } catch (e) {
+      console.error(e);
+      alert("Google sign-in failed: " + e.message);
+    }
+  };
+
+  window.googleSignOut = async () => {
+    await signOut(auth);
+  };
+
+  onAuthStateChanged(auth, (user) => {
+    const guestBox = document.getElementById("auth-guest");
+    const userBox = document.getElementById("auth-user");
+    const nameSpan = document.getElementById("auth-name");
+
+    if (user) {
+      if (guestBox) guestBox.style.display = "none";
+      if (userBox) userBox.style.display = "flex";
+      if (nameSpan) nameSpan.textContent = user.displayName || user.email;
+
+      // Pré-remplir les formulaires More opportunities
+      document.querySelectorAll("form.more-form").forEach((form) => {
+        const nameInput = form.querySelector('input[name="name"]');
+        const emailInput = form.querySelector('input[name="email"]');
+        if (nameInput && !nameInput.value) nameInput.value = user.displayName || "";
+        if (emailInput && !emailInput.value) emailInput.value = user.email || "";
+      });
+    } else {
+      if (guestBox) guestBox.style.display = "flex";
+      if (userBox) userBox.style.display = "none";
+    }
+  });
+</script>
 </body>
 </html>
