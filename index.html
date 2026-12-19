@@ -1,9 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6169639727086297"
-     crossorigin="anonymous"></script>
+    <meta charset="UTF-8">
     <meta name="google-adsense-account" content="ca-pub-6169639727086297">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6169639727086297"
+         crossorigin="anonymous"></script>
+
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-DZWQF0EQNC"></script>
     <script>
@@ -13,7 +15,6 @@
       gtag('config', 'G-DZWQF0EQNC');
     </script>
 
-    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="color-scheme" content="light">
     <title>AI Talent Network | Remote AI Training Work for Freelancers</title>
@@ -101,6 +102,7 @@
         }
         .nav a:hover { color: var(--ink); }
         .nav a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--blue); }
+        .auth-box { display: flex; align-items: center; gap: 12px; }
 
         /* ---------- Shared ---------- */
         .display {
@@ -411,6 +413,38 @@
         .apply:hover { background: var(--blue-deep); }
         .empty { padding: 40px 0; color: var(--muted); }
 
+        /* ---------- Favorites ---------- */
+        .fav-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 14px;
+            border: 1.5px solid var(--hairline);
+            border-radius: 8px;
+            background: var(--paper);
+            color: var(--body);
+            font-family: var(--sans);
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.2s ease;
+        }
+        .fav-btn:hover { border-color: var(--blue); color: var(--blue); }
+        .fav-btn.is-saved {
+            background: var(--blue-soft);
+            border-color: var(--blue);
+            color: var(--blue-deep);
+        }
+        .auth-prompt {
+            padding: 48px 0;
+            display: grid;
+            gap: 16px;
+            justify-items: start;
+            font-size: 1.05rem;
+        }
+        .auth-prompt .btn { min-width: 220px; }
+
         /* ---------- More opportunities (inside Explore) ---------- */
         .more-card {
             border-bottom: 1px solid var(--hairline);
@@ -444,6 +478,7 @@
             margin-top: 18px;
             display: grid;
             gap: 16px;
+            justify-items: start;
         }
         .more-form {
             display: grid;
@@ -452,6 +487,7 @@
             background: var(--wash);
             border: 1px solid var(--hairline);
             border-radius: 16px;
+            width: 100%;
         }
         .consent {
             display: flex;
@@ -619,10 +655,11 @@
             <nav class="nav" aria-label="Main navigation">
                 <a href="#home" data-nav="home">Home</a>
                 <a href="#explore" data-nav="explore">Explore offers</a>
+                <a href="#favorites" data-nav="favorites">Favorites</a>
                 <a href="#companies" data-nav="companies">For companies</a>
                 <a href="#contact" data-nav="contact">Contact</a>
             </nav>
-                        <div class="auth-box" style="display:flex; align-items:center; gap:12px;">
+            <div class="auth-box">
                 <div id="auth-guest">
                     <button type="button" onclick="googleSignIn()" class="btn btn-ghost" style="padding:8px 14px; font-size:0.9rem;">
                         Sign in with Google
@@ -810,6 +847,23 @@
             <p class="search-count" id="search-count" aria-live="polite"></p>
 
             <ul class="listings" id="explore-list"></ul>
+        </main>
+
+        <!-- ============ FAVORITES ============ -->
+        <main id="page-favorites" hidden>
+            <section class="page-intro">
+                <h2 class="display">Favorites</h2>
+                <p>The jobs you saved. Your favorites are kept in your Google account, so you find them again on any device.</p>
+            </section>
+
+            <div id="favorites-guest" class="auth-prompt">
+                <p>Sign in with Google to save jobs and see them here.</p>
+                <button type="button" class="btn btn-primary" onclick="googleSignIn()">Sign in with Google</button>
+            </div>
+
+            <p class="search-count" id="favorites-count" aria-live="polite"></p>
+
+            <ul class="listings" id="favorites-list"></ul>
         </main>
 
         <!-- ============ COMPANIES ============ -->
@@ -1005,7 +1059,7 @@
             { c:"business", p:"Mercor", t:"Business Operations", d:"Apply business operations expertise to optimize AI-driven workflows and management.", pay:"$60 – $120", unit:"hr", r:"Global", tags:["Operations"], u: MC+"business-operations"+MR },
             { c:"business", p:"micro1", t:"Sales Specialist", d:"Rebuild executive-level business slides in PowerPoint using data visualization and visual storytelling. Document every change and its rationale. Requires strong sales, marketing, and presentation design expertise. 10 openings.", pay:"$100 – $300", unit:"hr", r:"US / Canada", tags:["Contractor","Sales"], u: M+"e367f4bf-33f8-40ef-8674-223e8584ba20"+R+"&utm_source=referral&utm_medium=share&utm_campaign=job_referral" },
             { c:"business", p:"Neurai Labs", t:"Public Program Analyst", d:"Evaluate government service workflows, eligibility processes, and program outcomes. Test published claims against case data, map service workflows, and analyze who a program reaches. Requires experience in program evaluation, public administration, or municipal operations.", pay:"$60 – $90", unit:"hr", r:"Global", tags:["Contractor","Public Policy"], u: N+"intake-public-administration" },
-            { c:"business", p:"micro1", t:"Freight Damage Claims Examiner", d:"Adjudicate freight damage claims using Carmack Amendment and OS&D standards. Review bills of lading, freight bills, and palletized load photo evidence. 1 opening.", pay:"$40 – $60", unit:"hr", r:"US only", tags:["Logistics","Contractor"], u: M+"15583619-1c91-4492-9a18-3fc0f8d1d654"+R+"&utm_source=referral&utm_medium=share&utm_campaign=job_referral" },         
+            { c:"business", p:"micro1", t:"Freight Damage Claims Examiner", d:"Adjudicate freight damage claims using Carmack Amendment and OS&D standards. Review bills of lading, freight bills, and palletized load photo evidence. 1 opening.", pay:"$40 – $60", unit:"hr", r:"US only", tags:["Logistics","Contractor"], u: M+"15583619-1c91-4492-9a18-3fc0f8d1d654"+R+"&utm_source=referral&utm_medium=share&utm_campaign=job_referral" },
             { c:"business", p:"micro1", t:"Remote Business Analyst, Excel and Forecasting (US)", d:"Run realistic business tasks with AI agents (analysis, reporting, research, communications), check accuracy and completeness, and score results. Requires 5+ years in a business function, daily AI tool use, and access to Dots, Claude, and Grokbot. 100 openings.", pay:"$25 – $45", unit:"hr", r:"US only", tags:["Contractor","AI Evaluation"], u: M+"1acf4c88-0465-478a-9f26-5a1c6be1a6af"+R+"&utm_source=referral&utm_medium=share&utm_campaign=job_referral" },
 
             /* ----- Creative ----- */
@@ -1022,8 +1076,7 @@
             { c:"creative", p:"Neurai Labs", t:"Music Production Specialist", d:"Review recording, arrangement, and mixing decisions with attention to language and style. Compare alternate mixes, assess how instruments share register, and give time-coded feedback. Requires music production or audio engineering experience.", pay:"$70 – $120", unit:"hr", r:"Global", tags:["Contractor","Music Production"], u: N+"intake-music-production" },
             { c:"creative", p:"VettedLance", t:"AI Image Quality Evaluator", d:"Label and check images, video clips, and audio-video pairs to train vision and multimodal models. Mark shot boundaries, match audio to video, draw boxes/polygons, and QA other annotators' labels. 20+ hrs/week. Paid weekly in USD.", pay:"$8 – $10", unit:"hr", r:"Global", tags:["Contractor","Flexible 10–40 hrs/week","Image Annotation"], u: V+"ai-image-quality-evaluator"+VR },
             { c:"creative", p:"Axujobs", t:"Creative Strategist (m/f/d)", d:"Build the creative strategy function from scratch for an alternative streetwear brand (tattoo culture, heavy music, dark aesthetics). Turn psychological principles into creative concepts for drops every 3–4 days. Full-time, remote worldwide, English C1.", pay:"€50k – €100k", unit:"year", r:"Global", tags:["Full-time","Creative Strategy","Streetwear"], u: AX+"AXU-1135"+AXR },
-            
-            
+
             /* ----- Defense ----- */
             { c:"defense", p:"micro1", t:"Military Intelligence & Surveillance Expert", d:"Apply intelligence and surveillance expertise to train AI models. 50 openings. No classified info required.", pay:"$90 – $170", unit:"hr", r:"US only", tags:["Intelligence"], u: M+"3db9fb39-3cb9-4111-bfee-d097e7c8c62d"+R },
             { c:"defense", p:"micro1", t:"Military Intelligence Expert - Spanish Speaking", d:"Evaluate AI-generated intelligence content in Spanish and English, develop evaluation rubrics, and provide structured feedback. 5–10+ years intelligence experience required. 50 openings.", pay:"$80 – $170", unit:"hr", r:"Global", tags:["Contractor","Spanish"], u: M+"22e84210-4cd9-483c-b4f2-03b9df26ad07"+R+"&utm_source=referral&utm_medium=share&utm_campaign=job_referral" },
@@ -1129,6 +1182,66 @@
             "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
         }[ch]));
 
+        /* ---------- Favorites state ---------- */
+        // Set by the Firebase module below (signed-in user and their saved job IDs)
+        let currentUser = null;
+        let favoriteIds = new Set();
+        let currentPageName = "home";
+
+        // Stable ID for a job, used to save it as a favorite
+        function offerId(o) {
+            const base = [o.p, o.t, o.u || ""].join("|");
+            let h = 5381;
+            for (let i = 0; i < base.length; i++) h = ((h << 5) + h + base.charCodeAt(i)) | 0;
+            return "j" + (h >>> 0).toString(36);
+        }
+
+        function moreId(o) {
+            return offerId({ p: "More opportunities", t: o.t, u: "" });
+        }
+
+        function favButton(id) {
+            const saved = favoriteIds.has(id);
+            return `<button type="button" class="fav-btn${saved ? " is-saved" : ""}" data-fav="${esc(id)}" aria-pressed="${saved}">${saved ? "★ Saved" : "☆ Save"}</button>`;
+        }
+
+        async function toggleFavorite(id) {
+            if (!currentUser) {
+                // Open the Google sign-in popup directly from the click
+                if (window.googleSignIn) window.googleSignIn();
+                return;
+            }
+
+            const previous = new Set(favoriteIds);
+            if (favoriteIds.has(id)) favoriteIds.delete(id);
+            else favoriteIds.add(id);
+            refreshViews();
+
+            try {
+                await window.saveFavorites([...favoriteIds]);
+            } catch (err) {
+                console.error("Favorite save failed:", err);
+                favoriteIds = previous;
+                refreshViews();
+                alert("Could not save your favorite. Please try again.");
+            }
+        }
+
+        function refreshViews() {
+            if (currentPageName === "explore") renderList();
+            if (currentPageName === "favorites") renderFavorites();
+        }
+
+        // Called by the Firebase module
+        window.setCurrentUser = (user) => {
+            currentUser = user;
+            refreshViews();
+        };
+        window.setFavoritesFromCloud = (ids) => {
+            favoriteIds = new Set(ids);
+            refreshViews();
+        };
+
         /* ---------- OpenTrain AI offers ---------- */
         async function fetchOpenTrainJobs() {
             try {
@@ -1210,6 +1323,7 @@
                     <div class="listing-meta">
                         <div class="pay">${esc(o.pay)} <small>/ ${esc(o.unit)}</small></div>
                         <div class="tags">${tags}</div>
+                        ${favButton(offerId(o))}
                     </div>
                     <a href="${esc(o.u)}" target="_blank" rel="noopener" class="apply">${esc(cta)}</a>
                 </li>`;
@@ -1220,6 +1334,8 @@
             const tags = [`<span class="tag ${/US/.test(o.region) ? "region-us" : "region-global"}">${esc(o.region)}</span>`]
                 .concat((o.tags || []).map(t => `<span class="tag">${esc(t)}</span>`)).join("");
             const portfolioRequired = o.portfolioRequired === true;
+            const prefillName = currentUser && currentUser.displayName ? currentUser.displayName : "";
+            const prefillEmail = currentUser && currentUser.email ? currentUser.email : "";
             return `
                 <li>
                     <details class="more-card">
@@ -1230,16 +1346,17 @@
                         <div class="more-body">
                             <p class="listing-desc">${esc(o.d)}</p>
                             <div class="tags">${tags}</div>
+                            ${favButton(moreId(o))}
 
                             <form class="more-form" data-job="${esc(o.t)}" data-portfolio-required="${portfolioRequired}">
                                 <div class="field-row">
                                     <div class="field">
                                         <label for="m${i}-name">Full name</label>
-                                        <input id="m${i}-name" name="name" type="text" autocomplete="name" required>
+                                        <input id="m${i}-name" name="name" type="text" autocomplete="name" value="${esc(prefillName)}" required>
                                     </div>
                                     <div class="field">
                                         <label for="m${i}-email">Email</label>
-                                        <input id="m${i}-email" name="email" type="email" autocomplete="email" required>
+                                        <input id="m${i}-email" name="email" type="email" autocomplete="email" value="${esc(prefillEmail)}" required>
                                     </div>
                                 </div>
                                 <div class="field">
@@ -1267,6 +1384,48 @@
                         </div>
                     </details>
                 </li>`;
+        }
+
+        /* ---------- Favorites page ---------- */
+        function moreFavRow(o) {
+            return `
+                <li class="listing">
+                    <div class="listing-main">
+                        <span class="platform-tag">More opportunities</span>
+                        <h3 class="listing-title">${esc(o.t)}</h3>
+                        <p class="listing-desc">${esc(o.d)}</p>
+                    </div>
+                    <div class="listing-meta">
+                        <div class="pay">${esc(o.pay)} <small>/ ${esc(o.unit)}</small></div>
+                        ${favButton(moreId(o))}
+                    </div>
+                    <a href="#explore" class="apply">Apply in More opportunities</a>
+                </li>`;
+        }
+
+        function renderFavorites() {
+            const guest = $("#favorites-guest");
+            const list = $("#favorites-list");
+            const count = $("#favorites-count");
+
+            if (!currentUser) {
+                guest.hidden = false;
+                list.innerHTML = "";
+                count.textContent = "";
+                return;
+            }
+
+            guest.hidden = true;
+
+            const savedOffers = OFFERS.filter(o => favoriteIds.has(offerId(o)));
+            const savedMore = MORE_OFFERS.filter(o => favoriteIds.has(moreId(o)));
+            const total = savedOffers.length + savedMore.length;
+
+            count.textContent = total === 1 ? "1 saved job" : `${total} saved jobs`;
+
+            list.innerHTML = total
+                ? savedOffers.map(offerRow).join("") + savedMore.map(moreFavRow).join("")
+                : `<li class="empty">No saved jobs yet. Click "Save" on any offer in Explore offers.</li>`;
         }
 
         /* ---------- Search ---------- */
@@ -1376,7 +1535,14 @@
 
         searchInput.addEventListener("input", renderList);
 
-                // One submit handler for all "More opportunities" application forms
+        // One click handler for all "Save" buttons (Explore and Favorites)
+        document.addEventListener("click", (e) => {
+            const button = e.target.closest("button[data-fav]");
+            if (!button) return;
+            toggleFavorite(button.dataset.fav);
+        });
+
+        // One submit handler for all "More opportunities" application forms
         $("#explore-list").addEventListener("submit", async (e) => {
             if (!e.target.classList.contains("more-form")) return;
             e.preventDefault();
@@ -1454,11 +1620,12 @@
         });
 
         /* ---------- Router ---------- */
-        const PAGES = ["home", "explore", "companies", "contact"];
+        const PAGES = ["home", "explore", "favorites", "companies", "contact"];
 
         function route() {
             const [page, cat] = location.hash.replace("#", "").split("/");
             const current = PAGES.includes(page) ? page : "home";
+            currentPageName = current;
 
             PAGES.forEach(p => { $("#page-" + p).hidden = p !== current; });
             document.querySelectorAll(".nav a").forEach(a => {
@@ -1469,6 +1636,9 @@
                 const filter = cat && CATEGORIES[cat] ? cat : "all";
                 renderExplore(filter);
                 document.title = (filter === "all" ? "Explore offers" : CATEGORIES[filter].name) + " | AI Talent Network";
+            } else if (current === "favorites") {
+                renderFavorites();
+                document.title = "Favorites | AI Talent Network";
             } else if (current === "companies") {
                 document.title = "For companies | AI Talent Network";
             } else if (current === "contact") {
@@ -1489,68 +1659,96 @@
             route();
         });
     </script>
-<!-- ===== Firebase Auth Google ===== -->
-<script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-  import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-analytics.js";
-  import {
-    getAuth,
-    GoogleAuthProvider,
-    signInWithPopup,
-    onAuthStateChanged,
-    signOut
-  } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 
-  const firebaseConfig = {
-    apiKey: "AIzaSyAYNL33Lu7LcsjAdCkfnUtBGZlpPF4PB-k",
-    authDomain: "ai-talent-network.firebaseapp.com",
-    projectId: "ai-talent-network",
-    storageBucket: "ai-talent-network.firebasestorage.app",
-    messagingSenderId: "1038950298681",
-    appId: "1:1038950298681:web:0cfbbfab8db86eda0dc9e8",
-    measurementId: "G-DMYL4JJPPV"
-  };
+    <!-- ===== Firebase : Google sign-in + favorites in Firestore ===== -->
+    <script type="module">
+      import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+      import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-analytics.js";
+      import {
+        getAuth,
+        GoogleAuthProvider,
+        signInWithPopup,
+        onAuthStateChanged,
+        signOut
+      } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+      import {
+        getFirestore,
+        doc,
+        getDoc,
+        setDoc,
+        serverTimestamp
+      } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
-  const app = initializeApp(firebaseConfig);
-  getAnalytics(app);
-  const auth = getAuth(app);
-  const provider = new GoogleAuthProvider();
+      const firebaseConfig = {
+        apiKey: "AIzaSyAYNL33Lu7LcsjAdCkfnUtBGZlpPF4PB-k",
+        authDomain: "ai-talent-network.firebaseapp.com",
+        projectId: "ai-talent-network",
+        storageBucket: "ai-talent-network.firebasestorage.app",
+        messagingSenderId: "1038950298681",
+        appId: "1:1038950298681:web:0cfbbfab8db86eda0dc9e8",
+        measurementId: "G-DMYL4JJPPV"
+      };
 
-  window.googleSignIn = async () => {
-    try {
-      await signInWithPopup(auth, provider);
-    } catch (e) {
-      console.error(e);
-      alert("Google sign-in failed: " + e.message);
-    }
-  };
+      const app = initializeApp(firebaseConfig);
+      getAnalytics(app);
+      const auth = getAuth(app);
+      const db = getFirestore(app);
+      const provider = new GoogleAuthProvider();
 
-  window.googleSignOut = async () => {
-    await signOut(auth);
-  };
+      window.googleSignIn = async () => {
+        try {
+          await signInWithPopup(auth, provider);
+        } catch (e) {
+          console.error(e);
+          alert("Google sign-in failed: " + e.message);
+        }
+      };
 
-  onAuthStateChanged(auth, (user) => {
-    const guestBox = document.getElementById("auth-guest");
-    const userBox = document.getElementById("auth-user");
-    const nameSpan = document.getElementById("auth-name");
+      window.googleSignOut = async () => {
+        await signOut(auth);
+      };
 
-    if (user) {
-      if (guestBox) guestBox.style.display = "none";
-      if (userBox) userBox.style.display = "flex";
-      if (nameSpan) nameSpan.textContent = user.displayName || user.email;
+      // Saves the current user's favorite job IDs in Firestore: users/{uid}
+      window.saveFavorites = async (ids) => {
+        const user = auth.currentUser;
+        if (!user) throw new Error("Not signed in");
+        await setDoc(
+          doc(db, "users", user.uid),
+          { favorites: ids, updatedAt: serverTimestamp() },
+          { merge: true }
+        );
+      };
 
-      // Pré-remplir les formulaires More opportunities
-      document.querySelectorAll("form.more-form").forEach((form) => {
-        const nameInput = form.querySelector('input[name="name"]');
-        const emailInput = form.querySelector('input[name="email"]');
-        if (nameInput && !nameInput.value) nameInput.value = user.displayName || "";
-        if (emailInput && !emailInput.value) emailInput.value = user.email || "";
+      async function loadFavorites(uid) {
+        const snap = await getDoc(doc(db, "users", uid));
+        const data = snap.exists() ? snap.data() : null;
+        return data && Array.isArray(data.favorites) ? data.favorites : [];
+      }
+
+      onAuthStateChanged(auth, async (user) => {
+        const guestBox = document.getElementById("auth-guest");
+        const userBox = document.getElementById("auth-user");
+        const nameSpan = document.getElementById("auth-name");
+
+        if (user) {
+          if (guestBox) guestBox.style.display = "none";
+          if (userBox) userBox.style.display = "flex";
+          if (nameSpan) nameSpan.textContent = user.displayName || user.email;
+
+          window.setCurrentUser(user);
+          try {
+            window.setFavoritesFromCloud(await loadFavorites(user.uid));
+          } catch (err) {
+            console.error("Could not load favorites:", err);
+          }
+        } else {
+          if (guestBox) guestBox.style.display = "flex";
+          if (userBox) userBox.style.display = "none";
+
+          window.setCurrentUser(null);
+          window.setFavoritesFromCloud([]);
+        }
       });
-    } else {
-      if (guestBox) guestBox.style.display = "flex";
-      if (userBox) userBox.style.display = "none";
-    }
-  });
-</script>
+    </script>
 </body>
 </html>
