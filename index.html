@@ -3,8 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="google-adsense-account" content="ca-pub-6169639727086297">
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6169639727086297"
-         crossorigin="anonymous"></script>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6169639727086297" crossorigin="anonymous"></script>
 
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-DZWQF0EQNC"></script>
@@ -20,6 +19,7 @@
     <title>AI Talent Network | Remote AI Training Work for Freelancers</title>
     <link rel="icon" type="image/png" href="logo.png">
     <meta name="description" content="AI Talent Network lists remote freelance opportunities training AI models, from software, law, healthcare and more.">
+
     <!-- OpenGraph & Twitter Cards -->
     <meta property="og:title" content="AI Talent Network | Remote AI Training Work">
     <meta property="og:description" content="Connect with top remote AI training projects. High-paying opportunities for tech, data, and military experts.">
@@ -28,260 +28,311 @@
     <meta name="twitter:title" content="AI Talent Network | Remote AI Training Work">
     <meta name="twitter:description" content="Connect with top remote AI training projects. High-paying opportunities for tech, data, and military experts.">
 
-    <!-- Canonical Tag -->
     <link rel="canonical" href="https://growthdatareferral.com/">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+
     <style>
         :root {
-            --paper: #ffffff;
-            --wash: #f3f7fd;
-            --ink: #0a1f44;
-            --body: #3a4a66;
-            --muted: #6b7a93;
-            --hairline: #dce4f2;
-            --blue: #1e4fd8;
-            --blue-deep: #163cae;
-            --blue-soft: #e6eefc;
-            --serif: 'Fraunces', Georgia, 'Times New Roman', serif;
-            --sans: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+            --blue: #1d4ed8;
+            --blue-hover: #1e40af;
+            --blue-50: #eff6ff;
+            --blue-100: #dbeafe;
+            --navy: #0b1d4a;
+            --ink: #0f172a;
+            --body: #334155;
+            --muted: #64748b;
+            --line: #e2e8f0;
+            --soft: #f5f8ff;
+            --white: #ffffff;
+            --display: 'Bricolage Grotesque', system-ui, -apple-system, 'Segoe UI', sans-serif;
+            --sans: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+            --radius: 16px;
         }
 
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
         html { scroll-behavior: smooth; }
         [hidden] { display: none !important; }
-
         body {
             font-family: var(--sans);
-            background: var(--paper);
             color: var(--body);
+            background: var(--white);
             line-height: 1.6;
             min-height: 100vh;
             display: flex;
             flex-direction: column;
             -webkit-font-smoothing: antialiased;
         }
+        img { max-width: 100%; display: block; }
+        a { color: inherit; }
+        :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; border-radius: 6px; }
+        .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
 
-        a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible, summary:focus-visible {
-            outline: 3px solid var(--blue);
-            outline-offset: 3px;
-            border-radius: 4px;
+        .wrap { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+        .site-main { flex: 1; }
+        .view { width: 100%; }
+
+        /* ---------- Header ---------- */
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: rgba(255,255,255,0.92);
+            backdrop-filter: saturate(1.4) blur(10px);
+            border-bottom: 1px solid var(--line);
         }
-
-        .page { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 24px; flex: 1; }
-
-        /* ---------- Header / nav ---------- */
-        .masthead {
+        .topbar-inner {
             display: flex;
-            justify-content: space-between;
             align-items: center;
+            justify-content: space-between;
+            gap: 14px 28px;
             flex-wrap: wrap;
-            gap: 12px 24px;
-            padding: 24px 0;
-            border-bottom: 1px solid var(--hairline);
+            min-height: 74px;
+            padding-top: 12px;
+            padding-bottom: 12px;
         }
-        .brand {
-            font-family: var(--serif);
-            font-weight: 700;
-            font-size: 1.1rem;
-            color: var(--ink);
-            text-decoration: none;
-            letter-spacing: -0.01em;
-        }
-        .brand span { color: var(--blue); }
-        .nav { display: flex; gap: 24px; flex-wrap: wrap; }
+        .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
+        .brand-logo { height: 40px; width: auto; }
+        .brand-name { font-family: var(--display); font-weight: 700; font-size: 1.15rem; letter-spacing: -0.01em; }
+        .brand-name b { color: var(--blue); font-weight: 700; }
+
+        .nav { display: flex; gap: 6px; flex-wrap: wrap; }
         .nav a {
+            padding: 8px 14px;
+            border-radius: 999px;
             color: var(--muted);
             text-decoration: none;
             font-weight: 600;
             font-size: 0.95rem;
-            padding: 6px 0;
-            border-bottom: 2px solid transparent;
-            transition: color 0.2s ease, border-color 0.2s ease;
+            transition: background 0.2s, color 0.2s;
         }
-        .nav a:hover { color: var(--ink); }
-        .nav a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--blue); }
-        .auth-box { display: flex; align-items: center; gap: 12px; }
+        .nav a:hover { color: var(--ink); background: var(--soft); }
+        .nav a[aria-current="page"] { color: var(--blue); background: var(--blue-50); }
 
-        /* ---------- Shared ---------- */
-        .display {
-            font-family: var(--serif);
-            font-weight: 700;
-            font-size: clamp(2.4rem, 5vw, 4rem);
-            line-height: 1.05;
-            letter-spacing: -0.025em;
-            color: var(--ink);
-            font-variation-settings: "opsz" 144;
-        }
-        h2.heading {
-            font-family: var(--serif);
-            font-weight: 600;
-            font-size: clamp(1.6rem, 3vw, 2.1rem);
-            letter-spacing: -0.015em;
-            color: var(--ink);
-            line-height: 1.15;
-        }
+        .auth-box { display: flex; align-items: center; gap: 10px; }
+        .user-name { font-size: 0.88rem; color: var(--body); }
+
+        /* ---------- Buttons ---------- */
         .btn {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            padding: 13px 24px;
-            border-radius: 8px;
-            font-size: 0.95rem;
-            font-weight: 600;
-            text-decoration: none;
-            border: 1.5px solid var(--blue);
-            transition: background-color 0.2s ease, color 0.2s ease;
-            cursor: pointer;
+            gap: 8px;
+            padding: 12px 22px;
+            border-radius: 999px;
+            border: 1.5px solid transparent;
             font-family: var(--sans);
+            font-weight: 600;
+            font-size: 0.95rem;
+            line-height: 1;
+            text-decoration: none;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.2s;
         }
+        .btn:active { transform: translateY(1px); }
         .btn-primary { background: var(--blue); color: #fff; }
-        .btn-primary:hover { background: var(--blue-deep); border-color: var(--blue-deep); }
-        .btn-ghost { background: transparent; color: var(--blue); }
-        .btn-ghost:hover { background: var(--blue-soft); }
+        .btn-primary:hover { background: var(--blue-hover); }
+        .btn-outline { background: transparent; border-color: var(--blue); color: var(--blue); }
+        .btn-outline:hover { background: var(--blue-50); }
+        .btn-light { background: #fff; color: var(--navy); }
+        .btn-light:hover { background: var(--blue-50); }
+        .btn-sm { padding: 9px 16px; font-size: 0.88rem; }
+        .btn-block { width: 100%; }
 
-        /* ---------- Home: intro ---------- */
+        /* ---------- Home ---------- */
         .hero {
-            padding: 80px 0 72px;
+            background: linear-gradient(135deg, var(--navy) 0%, #1338a8 55%, var(--blue) 100%);
+            color: #fff;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::after {
+            content: "";
+            position: absolute;
+            right: -140px;
+            top: -140px;
+            width: 460px;
+            height: 460px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255,255,255,0.16), transparent 70%);
+            pointer-events: none;
+        }
+        .hero-grid {
             display: grid;
-            grid-template-columns: 1.2fr 1fr;
+            grid-template-columns: 1.25fr 1fr;
             gap: 56px;
-            align-items: end;
+            align-items: center;
+            position: relative;
+            padding-top: 88px;
+            padding-bottom: 88px;
         }
-        .hero-copy { font-size: 1.1rem; max-width: 440px; }
-        .hero-copy p + p { margin-top: 16px; }
-        .hero-copy .lede { color: var(--ink); font-weight: 500; }
-        .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+        .kicker {
+            display: inline-block;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #bfdbfe;
+            background: rgba(255,255,255,0.1);
+            padding: 6px 12px;
+            border-radius: 999px;
+            margin-bottom: 20px;
+        }
+        .hero-title {
+            font-family: var(--display);
+            font-weight: 800;
+            font-size: clamp(2.4rem, 5vw, 3.9rem);
+            line-height: 1.04;
+            letter-spacing: -0.03em;
+        }
+        .lede { font-size: 1.1rem; margin-top: 20px; max-width: 560px; }
+        .hero .lede { color: rgba(255,255,255,0.86); }
+        .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+        .hero .btn-outline { border-color: rgba(255,255,255,0.6); color: #fff; }
+        .hero .btn-outline:hover { background: rgba(255,255,255,0.12); }
 
-        .block {
-            padding: 72px 0;
-            border-top: 1px solid var(--hairline);
-        }
-        .block-intro { max-width: 620px; margin-bottom: 40px; }
-        .block-intro p { margin-top: 14px; font-size: 1.05rem; }
-
-        .steps {
-            list-style: none;
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 32px;
-        }
-        .step h3 {
-            font-family: var(--serif);
-            font-size: 1.35rem;
-            color: var(--ink);
-            margin-bottom: 10px;
-            line-height: 1.2;
-        }
-        .step p { font-size: 0.98rem; }
-
-        .audience {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 20px;
-        }
-        .audience-card {
+        .hero-panel {
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.18);
+            border-radius: 20px;
             padding: 28px;
-            background: var(--wash);
-            border: 1px solid var(--hairline);
-            border-radius: 12px;
+            backdrop-filter: blur(6px);
         }
-        .audience-card h3 {
-            font-family: var(--serif);
+        .hero-panel h2 {
+            font-family: var(--display);
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+        .field-list { list-style: none; display: grid; gap: 12px; }
+        .field-list li { display: flex; align-items: center; gap: 10px; font-weight: 500; color: rgba(255,255,255,0.92); }
+        .field-list li::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #93c5fd; flex-shrink: 0; }
+
+        .section { padding: 88px 0; }
+        .section-soft { background: var(--soft); }
+        .section-head { max-width: 640px; margin-bottom: 44px; }
+        .section-head h2,
+        .cta-band h2,
+        .band h2 {
+            font-family: var(--display);
+            font-weight: 700;
+            color: var(--ink);
+            letter-spacing: -0.02em;
+            line-height: 1.15;
+        }
+        .section-head h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); }
+        .section-head p { margin-top: 12px; font-size: 1.05rem; }
+
+        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+        .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+        .card {
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            padding: 28px;
+        }
+        .card h3 {
+            font-family: var(--display);
             font-size: 1.2rem;
+            font-weight: 700;
             color: var(--ink);
             margin-bottom: 8px;
         }
-        .audience-card p { font-size: 0.97rem; }
-
-        .notes {
+        .card p { font-size: 0.98rem; }
+        .steps-list { list-style: none; }
+        .step-num {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background: var(--blue-50);
+            color: var(--blue);
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 48px;
-            align-items: start;
-        }
-        .notes ul { list-style: none; display: grid; gap: 16px; }
-        .notes li {
-            padding-left: 22px;
-            position: relative;
-            font-size: 1rem;
-        }
-        .notes li::before {
-            content: "";
-            position: absolute;
-            left: 0;
-            top: 0.62em;
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: var(--blue);
+            place-items: center;
+            font-family: var(--display);
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 18px;
         }
 
-        .faq { display: grid; gap: 0; border-top: 1px solid var(--hairline); }
-        .faq details {
-            border-bottom: 1px solid var(--hairline);
-            padding: 20px 0;
+        .band {
+            background: var(--blue);
+            color: #fff;
+            border-radius: 24px;
+            padding: 44px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 24px;
+            flex-wrap: wrap;
         }
+        .band h2 { color: #fff; font-size: clamp(1.5rem, 3vw, 2rem); }
+        .band p { color: rgba(255,255,255,0.86); margin-top: 8px; }
+        .band-navy { background: var(--navy); }
+        .band-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+        .band .btn-outline { border-color: rgba(255,255,255,0.6); color: #fff; }
+        .band .btn-outline:hover { background: rgba(255,255,255,0.12); }
+
+        .check-list { list-style: none; display: grid; gap: 14px; }
+        .check-list li { position: relative; padding-left: 30px; }
+        .check-list li::before { content: "✓"; position: absolute; left: 0; top: 0; color: var(--blue); font-weight: 700; }
+
+        .faq { border-top: 1px solid var(--line); }
+        .faq details { border-bottom: 1px solid var(--line); padding: 20px 0; }
         .faq summary {
             cursor: pointer;
-            font-family: var(--serif);
-            font-size: 1.15rem;
-            font-weight: 600;
-            color: var(--ink);
             list-style: none;
             display: flex;
             justify-content: space-between;
             align-items: center;
             gap: 16px;
+            font-family: var(--display);
+            font-weight: 700;
+            font-size: 1.12rem;
+            color: var(--ink);
         }
         .faq summary::-webkit-details-marker { display: none; }
-        .faq summary::after {
-            content: "+";
-            font-family: var(--sans);
-            font-size: 1.4rem;
-            color: var(--blue);
-            line-height: 1;
-        }
+        .faq summary::after { content: "+"; font-family: var(--sans); font-size: 1.5rem; color: var(--blue); line-height: 1; }
         .faq details[open] summary::after { content: "–"; }
-        .faq details p { margin-top: 12px; font-size: 1rem; max-width: 720px; }
+        .faq details p { margin-top: 12px; max-width: 760px; }
 
-        .cta-band {
-            margin: 24px 0 96px;
-            padding: 48px;
-            border-radius: 16px;
-            background: var(--blue-soft);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 24px;
-        }
-        .cta-band h2 {
-            font-family: var(--serif);
-            font-size: clamp(1.6rem, 3vw, 2.1rem);
+        .cta-wrap { padding-bottom: 96px; }
+
+        /* ---------- Page heads ---------- */
+        .page-head { padding: 64px 0 28px; background: linear-gradient(180deg, var(--soft), #fff); }
+        .page-title {
+            font-family: var(--display);
+            font-weight: 800;
+            font-size: clamp(2.2rem, 4.5vw, 3.2rem);
+            line-height: 1.08;
+            letter-spacing: -0.03em;
             color: var(--ink);
-            letter-spacing: -0.015em;
-            max-width: 480px;
-            line-height: 1.15;
         }
-        .cta-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+        .page-head p { margin-top: 14px; font-size: 1.05rem; max-width: 640px; }
 
         /* ---------- Explore ---------- */
-        .page-intro { padding: 64px 0 32px; }
-        .page-intro p { margin-top: 14px; font-size: 1.05rem; max-width: 560px; }
-
-        .search-wrap {
-            position: relative;
-            margin-bottom: 24px;
+        .explore { padding-top: 28px; }
+        .notice {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            background: var(--blue-50);
+            border: 1px solid var(--blue-100);
+            border-left: 4px solid var(--blue);
+            border-radius: 12px;
+            padding: 16px 18px;
+            margin-bottom: 26px;
+            color: var(--body);
         }
+        .notice a { color: var(--blue); font-weight: 700; }
+
+        .search-wrap { position: relative; margin-bottom: 22px; }
         .search-icon {
             position: absolute;
-            left: 16px;
+            left: 18px;
             top: 50%;
             transform: translateY(-50%);
-            width: 18px;
-            height: 18px;
+            width: 20px;
+            height: 20px;
             color: var(--muted);
             pointer-events: none;
         }
@@ -289,166 +340,162 @@
             width: 100%;
             font-family: var(--sans);
             font-size: 1rem;
+            font-weight: 500;
             color: var(--ink);
-            background: var(--paper);
-            border: 1px solid var(--hairline);
-            border-radius: 10px;
-            padding: 14px 16px 14px 46px;
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 16px 18px 16px 50px;
+            box-shadow: 0 1px 2px rgba(15,23,42,0.04);
         }
         .search-input::placeholder { color: var(--muted); }
-        .search-input:focus {
-            outline: none;
-            border-color: var(--blue);
-            box-shadow: 0 0 0 3px var(--blue-soft);
-        }
-        .search-count {
-            font-size: 0.9rem;
-            color: var(--muted);
-            margin-bottom: 8px;
-        }
+        .search-input:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 4px var(--blue-100); }
+        .search-count { font-size: 0.92rem; color: var(--muted); font-weight: 500; margin-bottom: 14px; }
 
-        .filter-group { margin-bottom: 20px; }
-        .filter-label {
-            font-size: 0.85rem;
-            font-weight: 600;
-            color: var(--muted);
-            margin-bottom: 10px;
-        }
-
-        .chips {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
+        .filter-group { margin-bottom: 18px; }
+        .filter-label { font-size: 0.85rem; font-weight: 700; color: var(--muted); margin-bottom: 10px; }
+        .chips { display: flex; flex-wrap: wrap; gap: 8px; }
         .chip {
             font-family: var(--sans);
-            font-size: 0.9rem;
+            font-size: 0.88rem;
             font-weight: 600;
-            padding: 8px 16px;
+            line-height: 1.2;
+            padding: 9px 15px;
             border-radius: 999px;
-            border: 1px solid var(--hairline);
+            border: 1px solid var(--line);
+            background: #fff;
             color: var(--body);
             text-decoration: none;
-            background: var(--paper);
-            transition: all 0.2s ease;
             cursor: pointer;
-            line-height: 1.4;
+            transition: all 0.2s;
         }
         .chip:hover { border-color: var(--blue); color: var(--blue); }
         .chip[aria-current="true"],
-        .chip[aria-pressed="true"] {
-            background: var(--ink);
-            border-color: var(--ink);
-            color: #fff;
-        }
+        .chip[aria-pressed="true"] { background: var(--blue); border-color: var(--blue); color: #fff; }
 
-        .listings { list-style: none; padding-bottom: 96px; }
-        .listing {
+        /* Offer cards */
+        .listings {
+            list-style: none;
             display: grid;
-            grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) auto;
-            gap: 32px;
-            align-items: center;
-            padding: 24px 0;
-            border-bottom: 1px solid var(--hairline);
-            transition: background-color 0.25s ease;
+            grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+            gap: 20px;
+            padding-bottom: 88px;
         }
-        .listing:hover { background-color: var(--wash); }
-        .listing-main { padding: 0 4px; }
+        .listing {
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            transition: box-shadow 0.2s, transform 0.2s, border-color 0.2s;
+        }
+        .listing:hover {
+            border-color: #bfd0f7;
+            box-shadow: 0 14px 30px -14px rgba(29,78,216,0.28);
+            transform: translateY(-2px);
+        }
+        .listing-main { flex: 1; }
         .platform-tag {
             display: inline-block;
-            font-size: 0.75rem;
-            font-weight: 600;
+            font-size: 0.72rem;
+            font-weight: 700;
             padding: 4px 10px;
-            border-radius: 4px;
-            background: var(--blue-soft);
-            color: var(--blue-deep);
-            margin-bottom: 8px;
+            border-radius: 6px;
+            background: var(--blue-50);
+            color: var(--blue-hover);
+            margin-bottom: 12px;
         }
         .listing-title {
-            font-family: var(--serif);
-            font-weight: 600;
-            font-size: 1.25rem;
-            color: var(--ink);
+            font-family: var(--display);
+            font-weight: 700;
+            font-size: 1.18rem;
             line-height: 1.25;
-            margin-bottom: 6px;
+            color: var(--ink);
+            margin-bottom: 8px;
         }
-        .listing-desc { font-size: 0.95rem; }
+        .listing-desc {
+            font-size: 0.92rem;
+            color: var(--body);
+            display: -webkit-box;
+            -webkit-line-clamp: 4;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
         .listing-meta { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
         .pay {
-            font-family: var(--serif);
+            font-family: var(--display);
+            font-weight: 700;
             font-size: 1.2rem;
-            font-weight: 600;
             color: var(--blue);
             font-variant-numeric: lining-nums tabular-nums;
         }
-        .pay small { font-family: var(--sans); font-size: 0.8rem; font-weight: 500; color: var(--muted); }
+        .pay small, .more-pay small { font-family: var(--sans); font-size: 0.8rem; font-weight: 500; color: var(--muted); }
         .tags { display: flex; flex-wrap: wrap; gap: 6px; }
         .tag {
             font-size: 0.75rem;
-            font-weight: 500;
-            padding: 3px 10px;
+            font-weight: 600;
+            padding: 4px 10px;
             border-radius: 999px;
-            border: 1px solid var(--hairline);
+            border: 1px solid var(--line);
             color: var(--body);
-            background: var(--paper);
+            background: #fff;
             white-space: nowrap;
         }
-        .tag.region-us { border-color: var(--ink); color: var(--ink); }
-        .tag.region-global { background: var(--blue-soft); border-color: transparent; color: var(--blue-deep); }
+        .tag.region-us { background: #f8fafc; border-color: #cbd5e1; color: var(--ink); }
+        .tag.region-global { background: var(--blue-50); border-color: transparent; color: var(--blue-hover); }
         .apply {
+            margin-top: auto;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            min-width: 170px;
-            padding: 12px 20px;
-            border-radius: 8px;
+            padding: 12px 18px;
+            border-radius: 12px;
             background: var(--blue);
             color: #fff;
-            font-size: 0.9rem;
-            font-weight: 600;
+            font-weight: 700;
+            font-size: 0.92rem;
             text-decoration: none;
-            white-space: nowrap;
-            transition: background-color 0.2s ease;
+            transition: background 0.2s;
         }
-        .apply:hover { background: var(--blue-deep); }
-        .empty { padding: 40px 0; color: var(--muted); }
+        .apply:hover { background: var(--blue-hover); }
+        .empty {
+            grid-column: 1 / -1;
+            padding: 40px;
+            text-align: center;
+            color: var(--muted);
+            background: var(--soft);
+            border-radius: var(--radius);
+        }
 
-        /* ---------- Favorites ---------- */
+        /* Favorite button */
         .fav-btn {
+            align-self: flex-start;
             display: inline-flex;
             align-items: center;
             gap: 6px;
             padding: 8px 14px;
-            border: 1.5px solid var(--hairline);
-            border-radius: 8px;
-            background: var(--paper);
+            border-radius: 999px;
+            border: 1px solid var(--line);
+            background: #fff;
             color: var(--body);
             font-family: var(--sans);
             font-size: 0.85rem;
             font-weight: 600;
             cursor: pointer;
-            white-space: nowrap;
-            transition: all 0.2s ease;
+            transition: all 0.2s;
         }
         .fav-btn:hover { border-color: var(--blue); color: var(--blue); }
-        .fav-btn.is-saved {
-            background: var(--blue-soft);
-            border-color: var(--blue);
-            color: var(--blue-deep);
-        }
-        .auth-prompt {
-            padding: 48px 0;
-            display: grid;
-            gap: 16px;
-            justify-items: start;
-            font-size: 1.05rem;
-        }
-        .auth-prompt .btn { min-width: 220px; }
+        .fav-btn.is-saved { background: var(--blue-50); border-color: var(--blue); color: var(--blue-hover); }
 
-        /* ---------- More opportunities (inside Explore) ---------- */
+        /* More opportunities */
+        .listings > li:has(> .more-card) { grid-column: 1 / -1; }
         .more-card {
-            border-bottom: 1px solid var(--hairline);
-            padding: 24px 0;
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            padding: 24px;
         }
         .more-card summary {
             cursor: pointer;
@@ -457,189 +504,138 @@
             justify-content: space-between;
             align-items: center;
             flex-wrap: wrap;
-            gap: 8px 16px;
+            gap: 10px 16px;
         }
         .more-card summary::-webkit-details-marker { display: none; }
-        .more-title {
-            font-family: var(--serif);
-            font-weight: 600;
-            font-size: 1.25rem;
-            color: var(--ink);
-            line-height: 1.25;
-        }
-        .more-pay {
-            font-family: var(--serif);
-            font-weight: 600;
-            font-size: 1.1rem;
-            color: var(--blue);
-        }
-        .more-pay small { font-family: var(--sans); font-size: 0.8rem; font-weight: 500; color: var(--muted); }
-        .more-body {
-            margin-top: 18px;
-            display: grid;
-            gap: 16px;
-            justify-items: start;
-        }
+        .more-card summary::after { content: "+"; font-size: 1.5rem; color: var(--blue); line-height: 1; margin-left: 8px; }
+        .more-card[open] summary::after { content: "–"; }
+        .more-title { font-family: var(--display); font-weight: 700; font-size: 1.2rem; color: var(--ink); }
+        .more-pay { font-family: var(--display); font-weight: 700; font-size: 1.1rem; color: var(--blue); }
+        .more-body { margin-top: 18px; display: grid; gap: 16px; justify-items: start; }
+        .more-body > p { max-width: 820px; }
         .more-form {
             display: grid;
             gap: 18px;
-            padding: 28px;
-            background: var(--wash);
-            border: 1px solid var(--hairline);
-            border-radius: 16px;
+            padding: 26px;
+            background: var(--soft);
+            border: 1px solid var(--line);
+            border-radius: 14px;
             width: 100%;
         }
-        .consent {
-            display: flex;
-            gap: 10px;
-            align-items: flex-start;
-            font-size: 0.9rem;
-            color: var(--body);
-        }
-        .consent input { margin-top: 4px; width: auto; flex-shrink: 0; }
         .more-form .btn { width: 100%; }
 
-        /* ---------- Companies ---------- */
-        .companies-steps {
-            list-style: none;
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 32px;
-        }
-        .companies-note {
-            margin-top: 40px;
-            padding: 24px 28px;
-            background: var(--wash);
-            border: 1px solid var(--hairline);
-            border-radius: 12px;
-            font-size: 0.98rem;
-        }
-
-        /* ---------- Contact ---------- */
-        .contact-grid {
-            display: grid;
-            grid-template-columns: 1fr 1.2fr;
-            gap: 64px;
-            padding-bottom: 96px;
-            align-items: start;
-        }
-        .contact-info p { margin-top: 16px; font-size: 1.05rem; }
-        .contact-email {
-            display: inline-block;
-            margin-top: 28px;
-            font-family: var(--serif);
-            font-size: clamp(1.25rem, 2.6vw, 1.6rem);
-            font-weight: 600;
-            color: var(--blue);
-            text-decoration: none;
-            word-break: break-word;
-            border-bottom: 2px solid var(--blue-soft);
-        }
-        .contact-email:hover { border-bottom-color: var(--blue); }
-        .contact-form {
-            display: grid;
-            gap: 18px;
-            padding: 36px;
-            background: var(--wash);
-            border: 1px solid var(--hairline);
-            border-radius: 16px;
-        }
-        .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+        /* Forms */
+        .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
         .field { display: flex; flex-direction: column; gap: 6px; }
-        .field label { font-size: 0.9rem; font-weight: 600; color: var(--ink); }
+        .field label { font-size: 0.88rem; font-weight: 700; color: var(--ink); }
         .field input, .field select, .field textarea {
             font-family: var(--sans);
             font-size: 1rem;
             color: var(--ink);
-            background: var(--paper);
-            border: 1px solid var(--hairline);
-            border-radius: 8px;
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 10px;
             padding: 12px 14px;
             width: 100%;
         }
-        .field input[type="file"] {
-            padding: 10px 14px;
-            cursor: pointer;
-        }
-        .field textarea { min-height: 150px; resize: vertical; }
+        .field input[type="file"] { padding: 10px 12px; cursor: pointer; }
+        .field textarea { min-height: 130px; resize: vertical; }
         .field input:focus, .field select:focus, .field textarea:focus {
             outline: none;
             border-color: var(--blue);
-            box-shadow: 0 0 0 3px var(--blue-soft);
+            box-shadow: 0 0 0 4px var(--blue-100);
         }
-        .form-note { font-size: 0.85rem; color: var(--muted); }
+        .consent { display: flex; gap: 10px; align-items: flex-start; font-size: 0.9rem; color: var(--body); }
+        .consent input { margin-top: 4px; flex-shrink: 0; width: auto; }
+
+        /* Favorites */
+        .auth-prompt { display: grid; gap: 16px; justify-items: start; padding: 32px; margin-bottom: 26px; }
+
+        /* Companies & notes */
+        .companies-steps { list-style: none; }
+        .note-box {
+            margin-top: 32px;
+            padding: 24px 28px;
+            background: var(--soft);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+        }
+
+        /* Contact */
+        .contact-section { padding-top: 56px; }
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 56px;
+            align-items: start;
+            padding-bottom: 96px;
+        }
+        .contact-info p { font-size: 1.05rem; }
+        .contact-email {
+            display: inline-block;
+            margin-top: 20px;
+            font-family: var(--display);
+            font-weight: 700;
+            font-size: clamp(1.2rem, 2.6vw, 1.5rem);
+            color: var(--blue);
+            text-decoration: none;
+            word-break: break-word;
+        }
+        .contact-email:hover { text-decoration: underline; }
+        .contact-form {
+            display: grid;
+            gap: 18px;
+            padding: 32px;
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px -28px rgba(15,23,42,0.25);
+        }
         .contact-form .btn { width: 100%; }
+        .form-note { font-size: 0.85rem; color: var(--muted); }
 
         /* ---------- Footer ---------- */
-        footer {
-            width: 100%;
-            max-width: 1080px;
-            margin: 0 auto;
-            border-top: 1px solid var(--hairline);
-            padding: 28px 24px;
-            font-size: 0.875rem;
-            color: var(--muted);
+        .site-footer { border-top: 1px solid var(--line); background: var(--soft); }
+        .footer-inner {
             display: flex;
-            justify-content: space-between;
             flex-wrap: wrap;
-            gap: 12px;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px 24px;
+            padding-top: 28px;
+            padding-bottom: 28px;
+            font-size: 0.88rem;
+            color: var(--muted);
         }
-        footer a { color: var(--blue); text-decoration: none; }
-        footer a:hover { text-decoration: underline; }
+        .site-footer a { color: var(--blue); text-decoration: none; }
+        .site-footer a:hover { text-decoration: underline; }
 
         /* ---------- Responsive ---------- */
-        @media (max-width: 1024px) {
-            .listing { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
-            .listing .apply { grid-column: 1 / -1; width: 100%; }
-        }
-
-        @media (max-width: 860px) {
-            .hero { grid-template-columns: 1fr; gap: 28px; padding: 56px 0 56px; }
-            .steps, .companies-steps { grid-template-columns: 1fr; gap: 28px; }
-            .audience { grid-template-columns: 1fr; }
-            .notes { grid-template-columns: 1fr; gap: 32px; }
+        @media (max-width: 980px) {
+            .hero-grid { grid-template-columns: 1fr; gap: 40px; padding-top: 56px; padding-bottom: 56px; }
+            .grid-3 { grid-template-columns: 1fr 1fr; }
             .contact-grid { grid-template-columns: 1fr; gap: 40px; }
-            .listing { grid-template-columns: 1fr; gap: 16px; padding: 22px 0; }
-            .listing-meta {
-                flex-direction: row;
-                flex-wrap: wrap;
-                align-items: center;
-                justify-content: space-between;
-            }
-            .listing .apply { width: 100%; min-width: 0; }
-            .cta-band { padding: 36px; }
+            .section { padding: 64px 0; }
         }
 
-        @media (max-width: 600px) {
-            .page { padding: 0 18px; }
+        @media (max-width: 640px) {
+            .wrap { padding: 0 18px; }
+            .grid-3, .grid-2 { grid-template-columns: 1fr; }
             .field-row { grid-template-columns: 1fr; }
-            .contact-form { padding: 24px; }
-            .more-form { padding: 20px; }
-            .cta-band { padding: 28px; }
-            .hero { padding-top: 40px; }
-            .block { padding: 52px 0; }
-            .page-intro { padding-top: 44px; }
-            .masthead { padding: 20px 0; }
-            .nav { gap: 18px; }
-            .cta-actions .btn { width: 100%; }
-            .companies-note { padding: 20px; }
-            footer { flex-direction: column; padding: 24px 18px; }
-        }
-
-        @media (max-width: 380px) {
-            .nav a { font-size: 0.88rem; }
+            .topbar-inner { gap: 12px; }
+            .nav { width: 100%; justify-content: center; order: 3; }
+            .nav a { padding: 6px 10px; font-size: 0.88rem; }
             .hero-actions .btn { width: 100%; }
+            .band { padding: 28px; }
+            .band-actions .btn { width: 100%; }
+            .cta-wrap { padding-bottom: 64px; }
+            .listings { grid-template-columns: 1fr; }
+            .more-form { padding: 18px; }
+            .contact-form { padding: 22px; }
+            .note-box { padding: 20px; }
+            .page-head { padding-top: 44px; }
         }
 
-        /* ---------- Motion ---------- */
-        @media (prefers-reduced-motion: no-preference) {
-            .hero > * { animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
-            .hero > .hero-copy { animation-delay: 0.12s; }
-            @keyframes rise {
-                from { opacity: 0; transform: translateY(12px); }
-                to   { opacity: 1; transform: none; }
-            }
-        }
         @media (prefers-reduced-motion: reduce) {
             html { scroll-behavior: auto; }
             *, *::before, *::after { transition: none !important; animation: none !important; }
@@ -648,10 +644,13 @@
 </head>
 <body>
 
-    <div class="page">
+    <header class="topbar">
+        <div class="wrap topbar-inner">
+            <a href="#home" class="brand">
+                <img src="logo.png" alt="AI Talent Network logo" class="brand-logo">
+                <span class="brand-name">AI Talent <b>Network</b></span>
+            </a>
 
-        <header class="masthead">
-            <a href="#home" class="brand"><img src="logo.png" alt="AI Talent Network Logo" style="height: 40px; margin-right: 8px; vertical-align: middle;">AI Talent <span>Network</span></a>
             <nav class="nav" aria-label="Main navigation">
                 <a href="#home" data-nav="home">Home</a>
                 <a href="#explore" data-nav="explore">Explore offers</a>
@@ -659,106 +658,121 @@
                 <a href="#companies" data-nav="companies">For companies</a>
                 <a href="#contact" data-nav="contact">Contact</a>
             </nav>
+
             <div class="auth-box">
                 <div id="auth-guest">
-                    <button type="button" onclick="googleSignIn()" class="btn btn-ghost" style="padding:8px 14px; font-size:0.9rem;">
-                        Sign in with Google
-                    </button>
+                    <button type="button" onclick="googleSignIn()" class="btn btn-outline btn-sm">Sign in with Google</button>
                 </div>
-                <div id="auth-user" style="display:none; align-items:center; gap:10px;">
-                    <span style="font-size:0.85rem; color: var(--body);">
-                        <strong id="auth-name"></strong>
-                    </span>
-                    <button type="button" onclick="googleSignOut()" class="btn btn-ghost" style="padding:6px 12px; font-size:0.85rem;">
-                        Sign out
-                    </button>
+                <div id="auth-user" style="display:none;">
+                    <span class="user-name"><strong id="auth-name"></strong></span>
+                    <button type="button" onclick="googleSignOut()" class="btn btn-outline btn-sm">Sign out</button>
                 </div>
             </div>
-        </header>
+        </div>
+    </header>
 
-        <!-- ============ HOME : PRESENTATION ============ -->
-        <main id="page-home">
+    <main class="site-main">
 
-            <section class="hero" aria-labelledby="hero-title">
-                <div>
-                    <h1 class="display" id="hero-title">Connect with Top Remote AI Training Projects</h1>
-                    <div class="hero-actions">
-                        <a href="#explore" class="btn btn-primary">Explore offers</a>
-                        <a href="#contact" class="btn btn-ghost">Ask a question</a>
-                    </div>
-                </div>
-                <div class="hero-copy">
-                    <p class="lede">AI Talent Network is an independent listing of freelance projects offered by AI companies.</p>
-                    <p>Companies need experts to check, correct, and improve the answers their AI gives. We gather these opportunities in one place so you can find the ones that match your skills.</p>
-                </div>
-            </section>
+        <!-- ============ HOME ============ -->
+        <div class="view" id="page-home">
 
-            <section class="block" aria-labelledby="how-title">
-                <div class="block-intro">
-                    <h2 class="heading" id="how-title">How it works</h2>
-                    <p>You don't need to be an AI specialist. If you have a professional skill, there is probably a project for it.</p>
-                </div>
-                <ol class="steps">
-                    <li class="step">
-                        <h3>1. Browse by field</h3>
-                        <p>Go to Explore offers and pick your area, such as tech, law, healthcare, or design.</p>
-                    </li>
-                    <li class="step">
-                        <h3>2. Check the details</h3>
-                        <p>Each offer shows the hourly rate, the expected time per week, and whether it is open worldwide or only in the US.</p>
-                    </li>
-                    <li class="step">
-                        <h3>3. Apply on the platform</h3>
-                        <p>Click the button to go to the company's platform. The application and the work happen there, not on our site.</p>
-                    </li>
-                </ol>
-            </section>
-
-            <section class="block" aria-labelledby="who-title">
-                <div class="block-intro">
-                    <h2 class="heading" id="who-title">Who it is for</h2>
-                    <p>The projects cover many professions. Here are a few examples.</p>
-                </div>
-                <div class="audience">
-                    <article class="audience-card">
-                        <h3>Engineers and developers</h3>
-                        <p>Review code, test AI-written programs, and check technical answers.</p>
-                    </article>
-                    <article class="audience-card">
-                        <h3>Lawyers and legal students</h3>
-                        <p>Check legal documents, citations, and the quality of legal writing.</p>
-                    </article>
-                    <article class="audience-card">
-                        <h3>Health and science professionals</h3>
-                        <p>Review medical cases and scientific answers produced by AI.</p>
-                    </article>
-                    <article class="audience-card">
-                        <h3>Creatives, teachers, and others</h3>
-                        <p>Evaluate designs, lesson plans, and written content for accuracy and quality.</p>
-                    </article>
-                </div>
-            </section>
-
-            <section class="block" aria-labelledby="fulltime-title">
-                <div class="block-intro">
-                    <h2 class="heading" id="fulltime-title">Looking for a full-time tech job?</h2>
-                    <p>In addition to freelance AI missions, we also help tech professionals get referred to top companies.</p>
-                </div>
-                <div class="cta-band" style="margin: 0; background: var(--paper); border: 2px solid var(--blue);">
+            <section class="hero">
+                <div class="wrap hero-grid">
                     <div>
-                        <h3 style="font-family: var(--serif); font-size: 1.4rem; color: var(--ink); margin-bottom: 8px;">Refer.me — Warm Job Referrals</h3>
-                        <p style="color: var(--body); font-size: 0.95rem;">Get referred by real employees at top tech companies.</p>
+                        <p class="kicker">Independent listing for freelancers</p>
+                        <h1 class="hero-title">Connect with Top Remote AI Training Projects</h1>
+                        <p class="lede">AI Talent Network is an independent listing of freelance projects offered by AI companies. Companies need experts to check, correct, and improve the answers their AI gives.</p>
+                        <div class="hero-actions">
+                            <a href="#explore" class="btn btn-light">Explore offers</a>
+                            <a href="#contact" class="btn btn-outline">Ask a question</a>
+                        </div>
                     </div>
-                    <a href="https://refer.me/?via=princesse" target="_blank" rel="noopener" class="btn btn-primary">Find a Job Referral</a>
+                    <aside class="hero-panel" aria-labelledby="fields-title">
+                        <h2 id="fields-title">Fields covered</h2>
+                        <ul class="field-list">
+                            <li>Tech &amp; Engineering</li>
+                            <li>Legal &amp; Compliance</li>
+                            <li>Healthcare &amp; Science</li>
+                            <li>Business &amp; Finance</li>
+                            <li>Creative &amp; Education</li>
+                            <li>Defense &amp; Security</li>
+                            <li>Game Development</li>
+                        </ul>
+                    </aside>
                 </div>
             </section>
 
-            <section class="block" aria-labelledby="about-title">
-                <div class="notes">
-                    <div>
-                        <h2 class="heading" id="about-title">Good to know</h2>
+            <section class="section" aria-labelledby="how-title">
+                <div class="wrap">
+                    <div class="section-head">
+                        <h2 id="how-title">How it works</h2>
+                        <p>You don't need to be an AI specialist. If you have a professional skill, there is probably a project for it.</p>
                     </div>
-                    <ul>
+                    <ol class="grid-3 steps-list">
+                        <li class="card">
+                            <div class="step-num">1</div>
+                            <h3>Browse by field</h3>
+                            <p>Go to Explore offers and pick your area, such as tech, law, healthcare, or design.</p>
+                        </li>
+                        <li class="card">
+                            <div class="step-num">2</div>
+                            <h3>Check the details</h3>
+                            <p>Each offer shows the hourly rate, the expected time per week, and whether it is open worldwide or only in the US.</p>
+                        </li>
+                        <li class="card">
+                            <div class="step-num">3</div>
+                            <h3>Apply on the platform</h3>
+                            <p>Click the button to go to the company's platform. The application and the work happen there, not on our site.</p>
+                        </li>
+                    </ol>
+                </div>
+            </section>
+
+            <section class="section section-soft" aria-labelledby="who-title">
+                <div class="wrap">
+                    <div class="section-head">
+                        <h2 id="who-title">Who it is for</h2>
+                        <p>The projects cover many professions. Here are a few examples.</p>
+                    </div>
+                    <div class="grid-2">
+                        <article class="card">
+                            <h3>Engineers and developers</h3>
+                            <p>Review code, test AI-written programs, and check technical answers.</p>
+                        </article>
+                        <article class="card">
+                            <h3>Lawyers and legal students</h3>
+                            <p>Check legal documents, citations, and the quality of legal writing.</p>
+                        </article>
+                        <article class="card">
+                            <h3>Health and science professionals</h3>
+                            <p>Review medical cases and scientific answers produced by AI.</p>
+                        </article>
+                        <article class="card">
+                            <h3>Creatives, teachers, and others</h3>
+                            <p>Evaluate designs, lesson plans, and written content for accuracy and quality.</p>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section" aria-labelledby="fulltime-title">
+                <div class="wrap">
+                    <div class="band">
+                        <div>
+                            <h2 id="fulltime-title">Looking for a full-time tech job?</h2>
+                            <p>In addition to freelance AI missions, we also help tech professionals get referred to top companies. Get referred by real employees at top tech companies.</p>
+                        </div>
+                        <a href="https://refer.me/?via=princesse" target="_blank" rel="noopener" class="btn btn-light">Find a Job Referral</a>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section section-soft" aria-labelledby="about-title">
+                <div class="wrap grid-2" style="align-items:start;">
+                    <div>
+                        <h2 class="section-head" id="about-title" style="margin-bottom:0;font-family:var(--display);font-weight:700;font-size:clamp(1.7rem,3vw,2.3rem);color:var(--ink);letter-spacing:-0.02em;">Good to know</h2>
+                    </div>
+                    <ul class="check-list">
                         <li>We are an independent site. We do not employ you and we are not the company that pays you.</li>
                         <li>Rates shown are indicative. The final pay and conditions are set by each platform.</li>
                         <li>Some links are referral links. They help us keep this listing free for you.</li>
@@ -767,201 +781,217 @@
                 </div>
             </section>
 
-            <section class="block" aria-labelledby="faq-title">
-                <div class="block-intro">
-                    <h2 class="heading" id="faq-title">Common questions</h2>
-                </div>
-                <div class="faq">
-                    <details>
-                        <summary>Do I need experience in AI?</summary>
-                        <p>Not always. Some projects ask for a specific professional background, while others, such as image annotation, require no prior AI experience. Each offer lists its requirements.</p>
-                    </details>
-                    <details>
-                        <summary>Is this a full-time job?</summary>
-                        <p>Usually not. Most projects are freelance and flexible, often a set number of hours per week. Some offers are full-time and are labeled as such.</p>
-                    </details>
-                    <details>
-                        <summary>Who pays me?</summary>
-                        <p>You are paid by the platform that runs the project, such as micro1, Mercor, or Braintrust. Payment terms are on their side.</p>
-                    </details>
-                    <details>
-                        <summary>Do you charge a fee?</summary>
-                        <p>No. Browsing and applying through this site is free.</p>
-                    </details>
-                    <details>
-                        <summary>Something is missing or wrong in a listing. What do I do?</summary>
-                        <p>Write to us through the Contact page and we will look into it.</p>
-                    </details>
+            <section class="section" aria-labelledby="faq-title">
+                <div class="wrap">
+                    <div class="section-head">
+                        <h2 id="faq-title">Common questions</h2>
+                    </div>
+                    <div class="faq">
+                        <details>
+                            <summary>Do I need experience in AI?</summary>
+                            <p>Not always. Some projects ask for a specific professional background, while others, such as image annotation, require no prior AI experience. Each offer lists its requirements.</p>
+                        </details>
+                        <details>
+                            <summary>Is this a full-time job?</summary>
+                            <p>Usually not. Most projects are freelance and flexible, often a set number of hours per week. Some offers are full-time and are labeled as such.</p>
+                        </details>
+                        <details>
+                            <summary>Who pays me?</summary>
+                            <p>You are paid by the platform that runs the project, such as micro1, Mercor, or Braintrust. Payment terms are on their side.</p>
+                        </details>
+                        <details>
+                            <summary>Do you charge a fee?</summary>
+                            <p>No. Browsing and applying through this site is free.</p>
+                        </details>
+                        <details>
+                            <summary>Something is missing or wrong in a listing. What do I do?</summary>
+                            <p>Write to us through the Contact page and we will look into it.</p>
+                        </details>
+                    </div>
                 </div>
             </section>
 
-            <section class="cta-band">
-                <h2>Ready to see what is open?</h2>
-                <div class="cta-actions">
-                    <a href="#explore" class="btn btn-primary">Explore offers</a>
-                    <a href="#contact" class="btn btn-ghost">Contact us</a>
+            <section class="wrap cta-wrap">
+                <div class="band band-navy">
+                    <h2>Ready to see what is open?</h2>
+                    <div class="band-actions">
+                        <a href="#explore" class="btn btn-light">Explore offers</a>
+                        <a href="#contact" class="btn btn-outline">Contact us</a>
+                    </div>
                 </div>
             </section>
-        </main>
+        </div>
 
         <!-- ============ EXPLORE ============ -->
-        <main id="page-explore" hidden>
-            <section class="page-intro">
-                <h2 class="display">Explore offers</h2>
-                <p>Browse the open roles by field or by platform, then apply directly on the partner platform. Roles we are still sourcing are under More opportunities.</p>
+        <div class="view" id="page-explore" hidden>
+            <section class="page-head">
+                <div class="wrap">
+                    <h2 class="page-title">Explore offers</h2>
+                    <p>Browse the open roles by field or by platform, then apply directly on the partner platform. Roles we are still sourcing are under More opportunities.</p>
+                </div>
             </section>
 
-            <div style="background-color: #f0f8ff; border-left: 4px solid #1e4fd8; padding: 15px; margin: 20px 0; border-radius: 4px;">
-                <p style="margin: 0; font-size: 1rem; color: #333;">
-                    <strong>📩 Note for Applicants:</strong> For certain roles, we require your <strong>CV and portfolio</strong> to ensure the best match. Please send them directly to
-                    <a href="mailto:contact@growthdatareferral.com" style="color: #1e4fd8; font-weight: bold;">contact@growthdatareferral.com</a>
-                    with the subject line "Application - [Job Title]".
-                </p>
-            </div>
+            <section class="wrap explore">
+                <div class="notice">
+                    <span aria-hidden="true">📩</span>
+                    <p><strong>Note for Applicants:</strong> For certain roles, we require your <strong>CV and portfolio</strong> to ensure the best match. Please send them directly to <a href="mailto:contact@growthdatareferral.com">contact@growthdatareferral.com</a> with the subject line "Application - [Job Title]".</p>
+                </div>
 
-            <div class="search-wrap" role="search">
-                <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <circle cx="11" cy="11" r="7"></circle>
-                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                </svg>
-                <label for="offer-search" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">Search offers</label>
-                <input
-                    type="search"
-                    id="offer-search"
-                    class="search-input"
-                    placeholder="Search by role, skill, platform, or pay"
-                    autocomplete="off"
-                >
-            </div>
+                <div class="search-wrap" role="search">
+                    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="11" cy="11" r="7"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                    <label for="offer-search" class="sr-only">Search offers</label>
+                    <input type="search" id="offer-search" class="search-input" placeholder="Search by role, skill, platform, or pay" autocomplete="off">
+                </div>
 
-            <div class="filter-group">
-                <p class="filter-label" id="category-label">Field</p>
-                <nav class="chips" id="chips" aria-labelledby="category-label"></nav>
-            </div>
+                <div class="filter-group">
+                    <p class="filter-label" id="category-label">Field</p>
+                    <nav class="chips" id="chips" aria-labelledby="category-label"></nav>
+                </div>
 
-            <div class="filter-group">
-                <p class="filter-label" id="platform-label">Platform</p>
-                <div class="chips" id="platform-chips" role="group" aria-labelledby="platform-label"></div>
-            </div>
+                <div class="filter-group">
+                    <p class="filter-label" id="platform-label">Platform</p>
+                    <div class="chips" id="platform-chips" role="group" aria-labelledby="platform-label"></div>
+                </div>
 
-            <p class="search-count" id="search-count" aria-live="polite"></p>
+                <p class="search-count" id="search-count" aria-live="polite"></p>
 
-            <ul class="listings" id="explore-list"></ul>
-        </main>
+                <ul class="listings" id="explore-list"></ul>
+            </section>
+        </div>
 
         <!-- ============ FAVORITES ============ -->
-        <main id="page-favorites" hidden>
-            <section class="page-intro">
-                <h2 class="display">Favorites</h2>
-                <p>The jobs you saved. Your favorites are kept in your Google account, so you find them again on any device.</p>
+        <div class="view" id="page-favorites" hidden>
+            <section class="page-head">
+                <div class="wrap">
+                    <h2 class="page-title">Favorites</h2>
+                    <p>The jobs you saved. Your favorites are kept in your Google account, so you find them again on any device.</p>
+                </div>
             </section>
 
-            <div id="favorites-guest" class="auth-prompt">
-                <p>Sign in with Google to save jobs and see them here.</p>
-                <button type="button" class="btn btn-primary" onclick="googleSignIn()">Sign in with Google</button>
-            </div>
+            <section class="wrap explore">
+                <div id="favorites-guest" class="card auth-prompt">
+                    <p>Sign in with Google to save jobs and see them here.</p>
+                    <button type="button" class="btn btn-primary" onclick="googleSignIn()">Sign in with Google</button>
+                </div>
 
-            <p class="search-count" id="favorites-count" aria-live="polite"></p>
+                <p class="search-count" id="favorites-count" aria-live="polite"></p>
 
-            <ul class="listings" id="favorites-list"></ul>
-        </main>
+                <ul class="listings" id="favorites-list"></ul>
+            </section>
+        </div>
 
         <!-- ============ COMPANIES ============ -->
-        <main id="page-companies" hidden>
-            <section class="page-intro">
-                <h2 class="display">For companies</h2>
-                <p>Turn the data you already hold into revenue. We put you in touch with buyers who pay for high-quality datasets to train their AI models.</p>
-            </section>
-
-            <section class="block" aria-labelledby="companies-how-title" style="border-top: none; padding-top: 24px;">
-                <div class="block-intro">
-                    <h2 class="heading" id="companies-how-title">How it works</h2>
-                    <p>Growth Data Referral is an independent sourcing partner. We connect companies with data buyers.</p>
-                </div>
-                <ol class="companies-steps">
-                    <li class="step">
-                        <h3>1. Tell us about your data</h3>
-                        <p>Describe the type of data you have. We will review your profile and forward it to the right platform.</p>
-                    </li>
-                    <li class="step">
-                        <h3>2. We connect you with a buyer</h3>
-                        <p>We share a referral link that directs you to the official application page of our partner (e.g., Micro1). The platform will then evaluate your data and contact you directly.</p>
-                    </li>
-                    <li class="step">
-                        <h3>3. You agree on terms directly with the platform</h3>
-                        <p>All pricing, licensing, privacy requirements, and payments are handled directly between you and the AI company. We do not negotiate or handle the transaction.</p>
-                    </li>
-                </ol>
-
-                <div class="companies-note">
-                    <p><strong>Important Note:</strong> We are a referral partner, not a data broker. We do not collect, store, or sell your data. All data transactions are conducted directly with the AI companies. Only share data you have the legal right to license.</p>
+        <div class="view" id="page-companies" hidden>
+            <section class="page-head">
+                <div class="wrap">
+                    <h2 class="page-title">For companies</h2>
+                    <p>Turn the data you already hold into revenue. We put you in touch with buyers who pay for high-quality datasets to train their AI models.</p>
                 </div>
             </section>
 
-            <section class="cta-band" style="margin-top: 0;">
-                <h2>Have a dataset you would like to monetize?</h2>
-                <div class="cta-actions">
-                    <a href="mailto:contact@growthdatareferral.com?subject=Data%20partnership%20request" class="btn btn-primary">Send us a request</a>
-                    <a href="#contact" class="btn btn-ghost">Use the contact form</a>
+            <section class="section" aria-labelledby="companies-how-title" style="padding-top:48px;">
+                <div class="wrap">
+                    <div class="section-head">
+                        <h2 id="companies-how-title">How it works</h2>
+                        <p>Growth Data Referral is an independent sourcing partner. We connect companies with data buyers.</p>
+                    </div>
+                    <ol class="grid-3 companies-steps">
+                        <li class="card">
+                            <div class="step-num">1</div>
+                            <h3>Tell us about your data</h3>
+                            <p>Describe the type of data you have. We will review your profile and forward it to the right platform.</p>
+                        </li>
+                        <li class="card">
+                            <div class="step-num">2</div>
+                            <h3>We connect you with a buyer</h3>
+                            <p>We share a referral link that directs you to the official application page of our partner (e.g., Micro1). The platform will then evaluate your data and contact you directly.</p>
+                        </li>
+                        <li class="card">
+                            <div class="step-num">3</div>
+                            <h3>You agree on terms directly with the platform</h3>
+                            <p>All pricing, licensing, privacy requirements, and payments are handled directly between you and the AI company. We do not negotiate or handle the transaction.</p>
+                        </li>
+                    </ol>
+
+                    <div class="note-box">
+                        <p><strong>Important Note:</strong> We are a referral partner, not a data broker. We do not collect, store, or sell your data. All data transactions are conducted directly with the AI companies. Only share data you have the legal right to license.</p>
+                    </div>
                 </div>
             </section>
-        </main>
+
+            <section class="wrap cta-wrap">
+                <div class="band">
+                    <h2>Have a dataset you would like to monetize?</h2>
+                    <div class="band-actions">
+                        <a href="mailto:contact@growthdatareferral.com?subject=Data%20partnership%20request" class="btn btn-light">Send us a request</a>
+                        <a href="#contact" class="btn btn-outline">Use the contact form</a>
+                    </div>
+                </div>
+            </section>
+        </div>
 
         <!-- ============ CONTACT ============ -->
-        <main id="page-contact" hidden>
-            <section class="page-intro">
-                <h2 class="display">Contact</h2>
-                <p>Questions about an opportunity or about this site? Send us a message.</p>
+        <div class="view" id="page-contact" hidden>
+            <section class="page-head">
+                <div class="wrap">
+                    <h2 class="page-title">Contact</h2>
+                    <p>Questions about an opportunity or about this site? Send us a message.</p>
+                </div>
             </section>
 
-            <div class="contact-grid">
-                <div class="contact-info">
-                    <p>We usually reply within two business days.</p>
-                    <a class="contact-email" href="mailto:contact@growthdatareferral.com">contact@growthdatareferral.com</a>
+            <section class="wrap contact-section">
+                <div class="contact-grid">
+                    <div class="contact-info">
+                        <p>We usually reply within two business days.</p>
+                        <a class="contact-email" href="mailto:contact@growthdatareferral.com">contact@growthdatareferral.com</a>
+                    </div>
+
+                    <form class="contact-form" id="contact-form">
+                        <div class="field-row">
+                            <div class="field">
+                                <label for="c-name">Full name</label>
+                                <input id="c-name" name="name" type="text" autocomplete="name" required>
+                            </div>
+                            <div class="field">
+                                <label for="c-email">Email</label>
+                                <input id="c-email" name="email" type="email" autocomplete="email" required>
+                            </div>
+                        </div>
+                        <div class="field">
+                            <label for="c-topic">Topic</label>
+                            <select id="c-topic" name="topic">
+                                <option>General question</option>
+                                <option>Application status</option>
+                                <option>Partnership</option>
+                                <option>Data partnership (companies)</option>
+                                <option>Technical issue</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label for="c-message">Message</label>
+                            <textarea id="c-message" name="message" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Send message</button>
+                        <p class="form-note">This opens your email app with your message ready to send to contact@growthdatareferral.com.</p>
+                    </form>
                 </div>
+            </section>
+        </div>
 
-                <form class="contact-form" id="contact-form">
-                    <div class="field-row">
-                        <div class="field">
-                            <label for="c-name">Full name</label>
-                            <input id="c-name" name="name" type="text" autocomplete="name" required>
-                        </div>
-                        <div class="field">
-                            <label for="c-email">Email</label>
-                            <input id="c-email" name="email" type="email" autocomplete="email" required>
-                        </div>
-                    </div>
-                    <div class="field">
-                        <label for="c-topic">Topic</label>
-                        <select id="c-topic" name="topic">
-                            <option>General question</option>
-                            <option>Application status</option>
-                            <option>Partnership</option>
-                            <option>Data partnership (companies)</option>
-                            <option>Technical issue</option>
-                            <option>Other</option>
-                        </select>
-                    </div>
-                    <div class="field">
-                        <label for="c-message">Message</label>
-                        <textarea id="c-message" name="message" required></textarea>
-                    </div>
-                    <button type="submit" class="btn btn-primary">Send message</button>
-                    <p class="form-note">This opens your email app with your message ready to send to contact@growthdatareferral.com.</p>
-                </form>
-            </div>
-        </main>
+    </main>
 
-    </div>
-
-    <footer>
-        <span>&copy; 2026 AI Talent Network. All rights reserved.</span>
-        <span>Rates are indicative and set by each platform. <a href="mailto:contact@growthdatareferral.com">contact@growthdatareferral.com</a></span>
-
-        <!-- Code du badge Website Launches -->
-        <a href="https://websitelaunches.com/site/growthdatareferral.com" target="_blank" rel="noopener">
-            <img src="https://websitelaunches.com/assets/badge.svg" alt="Featured on Website Launches" style="height: 30px; margin-top: 10px;">
-        </a>
+    <footer class="site-footer">
+        <div class="wrap footer-inner">
+            <span>&copy; 2026 AI Talent Network. All rights reserved. Rates are indicative and set by each platform.</span>
+            <a href="mailto:contact@growthdatareferral.com">contact@growthdatareferral.com</a>
+            <a href="https://websitelaunches.com/site/growthdatareferral.com" target="_blank" rel="noopener">
+                <img src="https://websitelaunches.com/assets/badge.svg" alt="Featured on Website Launches" style="height:30px;">
+            </a>
+        </div>
     </footer>
 
     <script>
