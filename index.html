@@ -71,6 +71,18 @@
 
         .page { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 24px; flex: 1; }
 
+        /* ---------- AdSense container ---------- */
+        .ad-slot {
+            margin: 36px 0;
+            padding: 12px;
+            border: 1px dashed var(--hairline);
+            border-radius: 10px;
+            background: var(--wash);
+            text-align: center;
+            overflow: hidden;
+        }
+        .ad-slot .adsbygoogle { display: block; min-height: 90px; }
+
         /* ---------- Header / nav ---------- */
         .masthead {
             display: flex;
@@ -714,6 +726,19 @@
                 </ol>
             </section>
 
+            <!-- === AdSense slot (Home) === -->
+            <div class="ad-slot">
+                <ins class="adsbygoogle"
+                     style="display:block"
+                     data-ad-client="ca-pub-6169639727086297"
+                     data-ad-slot="4592466528"
+                     data-ad-format="auto"
+                     data-full-width-responsive="true"></ins>
+                <script>
+                     (adsbygoogle = window.adsbygoogle || []).push({});
+                </script>
+            </div>
+
             <section class="block" aria-labelledby="who-title">
                 <div class="block-intro">
                     <h2 class="heading" id="who-title">Who it is for</h2>
@@ -1184,12 +1209,10 @@
         }[ch]));
 
         /* ---------- Favorites state ---------- */
-        // Set by the Firebase module below (signed-in user and their saved job IDs)
         let currentUser = null;
         let favoriteIds = new Set();
         let currentPageName = "home";
 
-        // Stable ID for a job, used to save it as a favorite
         function offerId(o) {
             const base = [o.p, o.t, o.u || ""].join("|");
             let h = 5381;
@@ -1208,7 +1231,6 @@
 
         async function toggleFavorite(id) {
             if (!currentUser) {
-                // Open the Google sign-in popup directly from the click
                 if (window.googleSignIn) window.googleSignIn();
                 return;
             }
@@ -1233,7 +1255,6 @@
             if (currentPageName === "favorites") renderFavorites();
         }
 
-        // Called by the Firebase module
         window.setCurrentUser = (user) => {
             currentUser = user;
             refreshViews();
@@ -1251,7 +1272,6 @@
 
                 if (!data || !data.jobs) return;
 
-                // On map les catégories d'OpenTrain vers VOS catégories
                 const categoryMap = {
                     "coding-software": "tech",
                     "medical-health": "health",
@@ -1263,7 +1283,6 @@
                 };
 
                 const formattedOffers = data.jobs.map(job => {
-                    // 1. Formater le paiement (ex: $60 - $100)
                     let payText = "Competitive";
                     if (job.pay && job.pay.hourlyMin && job.pay.hourlyMax) {
                         payText = `$${job.pay.hourlyMin} – $${job.pay.hourlyMax}`;
@@ -1273,7 +1292,6 @@
                         payText = `$${job.pay.hourlyMin}`;
                     }
 
-                    // 2. Formater la région (ex: "US only" ou "Global")
                     let region = "Global";
                     if (job.countries && job.countries.length > 0) {
                         if (job.countries.includes("US") && job.countries.length < 10) {
@@ -1285,7 +1303,6 @@
                         }
                     }
 
-                    // 3. Assigner la catégorie (par défaut "tech")
                     const cat = categoryMap[job.category] || "tech";
 
                     return {
@@ -1301,7 +1318,6 @@
                     };
                 });
 
-                // On ajoute les nouvelles offres à notre tableau existant
                 OFFERS.push(...formattedOffers);
 
             } catch (error) {
@@ -1430,8 +1446,6 @@
         }
 
         /* ---------- Search ---------- */
-        // Every word typed must appear somewhere in the offer (title, description,
-        // platform, location, pay, badges, or category name).
         function matchesSearch(o, term) {
             if (!term) return true;
             const haystack = [
@@ -1453,7 +1467,6 @@
         let activePlatform = "all";
         const searchInput = $("#offer-search");
 
-        // Offers of the current category only (used for platform counts)
         function offersInCategory() {
             return activeCategory === "all" ? OFFERS : OFFERS.filter(o => o.c === activeCategory);
         }
@@ -1465,7 +1478,6 @@
 
             const names = Object.keys(counts).sort((a, b) => a.localeCompare(b));
 
-            // If the selected platform does not exist in this category, reset it
             if (activePlatform !== "all" && activePlatform !== "more" && !counts[activePlatform]) {
                 activePlatform = "all";
             }
@@ -1482,7 +1494,6 @@
         function renderList() {
             const term = searchInput.value.trim().toLowerCase();
 
-            // "More opportunities" platform: show the application cards instead of listings
             if (activePlatform === "more") {
                 const matches = MORE_OFFERS
                     .map((o, i) => ({ o, i }))
@@ -1525,7 +1536,6 @@
             renderList();
         }
 
-        // Platform buttons: clicking one filters the list without changing the page
         $("#platform-chips").addEventListener("click", (e) => {
             const button = e.target.closest("button[data-platform]");
             if (!button) return;
@@ -1536,14 +1546,12 @@
 
         searchInput.addEventListener("input", renderList);
 
-        // One click handler for all "Save" buttons (Explore and Favorites)
         document.addEventListener("click", (e) => {
             const button = e.target.closest("button[data-fav]");
             if (!button) return;
             toggleFavorite(button.dataset.fav);
         });
 
-        // One submit handler for all "More opportunities" application forms
         $("#explore-list").addEventListener("submit", async (e) => {
             if (!e.target.classList.contains("more-form")) return;
             e.preventDefault();
@@ -1650,8 +1658,6 @@
             window.scrollTo(0, 0);
         }
 
-        // Charge les offres OpenTrain AVANT d'afficher la page.
-        // Si l'API est lente ou indisponible, le site s'affiche quand même après 8 secondes.
         Promise.race([
             fetchOpenTrainJobs(),
             new Promise(resolve => setTimeout(resolve, 8000))
@@ -1709,7 +1715,6 @@
         await signOut(auth);
       };
 
-      // Saves the current user's favorite job IDs in Firestore: users/{uid}
       window.saveFavorites = async (ids) => {
         const user = auth.currentUser;
         if (!user) throw new Error("Not signed in");
