@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Client Dashboard | AI Talent Network</title>
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--paper:#fff;--wash:#f3f7fd;--ink:#0a1f44;--body:#3a4a66;--muted:#6b7a93;--hairline:#dce4f2;--blue:#1e4fd8;--blue-deep:#163cae;--blue-soft:#e6eefc;--serif:'Fraunces',Georgia,serif;--sans:'Manrope',system-ui,sans-serif}
+    *{box-sizing:border-box;margin:0;padding:0}
+    [hidden]{display:none!important}
+    body{font-family:var(--sans);background:var(--paper);color:var(--body);line-height:1.6;min-height:100vh;display:flex;flex-direction:column}
+    .page{width:100%;max-width:1080px;margin:0 auto;padding:0 24px;flex:1}
+    .masthead{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px 24px;padding:24px 0;border-bottom:1px solid var(--hairline)}
+    .brand{font-family:var(--serif);font-weight:700;font-size:1.1rem;color:var(--ink);text-decoration:none}
+    .brand span{color:var(--blue)}
+    .brand img{height:40px;margin-right:8px;vertical-align:middle}
+    .nav{display:flex;gap:24px;flex-wrap:wrap}
+    .nav a{color:var(--muted);text-decoration:none;font-weight:600;font-size:.95rem;padding:6px 0;border-bottom:2px solid transparent}
+    .nav a:hover{color:var(--ink)}
+    .nav a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--blue)}
+    .auth-box{display:flex;align-items:center;gap:12px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;padding:11px 20px;border-radius:8px;font-size:.9rem;font-weight:600;text-decoration:none;border:1.5px solid var(--blue);cursor:pointer;font-family:var(--sans)}
+    .btn-primary{background:var(--blue);color:#fff}
+    .btn-primary:hover{background:var(--blue-deep)}
+    .btn-ghost{background:transparent;color:var(--blue)}
+    .btn-ghost:hover{background:var(--blue-soft)}
+    .display{font-family:var(--serif);font-weight:700;font-size:clamp(1.9rem,3.5vw,2.5rem);line-height:1.05;color:var(--ink)}
+    h2.heading{font-family:var(--serif);font-weight:600;font-size:clamp(1.4rem,2.5vw,1.8rem);color:var(--ink);margin-bottom:12px}
+    .page-intro{padding:42px 0 24px}
+    .page-intro p{font-size:1rem;max-width:640px;margin-top:8px}
+    .card{background:var(--wash);border:1px solid var(--hairline);border-radius:12px;padding:24px;margin-bottom:24px}
+    .field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+    .field label{font-size:.85rem;font-weight:600;color:var(--ink)}
+    .field input{font-family:var(--sans);font-size:.95rem;color:var(--ink);background:var(--paper);border:1px solid var(--hairline);border-radius:8px;padding:11px 13px;width:100%}
+    .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .status{font-size:.9rem;font-weight:600;padding:4px 10px;border-radius:999px;display:inline-block;margin-top:12px}
+    .status.ok{background:#e3f6ea;color:#17703e}
+    .status.pending{background:#fff5e0;color:#946200}
+    .mission-row{background:var(--paper);border:1px solid var(--hairline);border-radius:10px;padding:16px;margin-bottom:12px}
+    .mission-title{font-weight:700;color:var(--ink);margin-bottom:4px}
+    .mission-meta{font-size:.85rem;color:var(--muted)}
+    .mt-12{margin-top:12px}
+    .auth-prompt{background:var(--wash);border:1px solid var(--hairline);border-radius:12px;padding:28px;display:grid;gap:14px;justify-items:start;max-width:520px}
+    footer{width:100%;max-width:1080px;margin:0 auto;border-top:1px solid var(--hairline);padding:24px;font-size:.875rem;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+    footer a{color:var(--blue);text-decoration:none}
+    @media(max-width:600px){.row{grid-template-columns:1fr}.page{padding:0 18px}}
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="masthead">
+      <a href="index.html" class="brand"><img src="logo.png" alt=""> AI Talent <span>Network</span></a>
+      <nav class="nav">
+        <a href="index.html">Home</a>
+        <a href="missions.html">Missions</a>
+        <a href="dashboard-client.html" aria-current="page">Client Dashboard</a>
+      </nav>
+      <div class="auth-box">
+        <div id="auth-guest"><button type="button" onclick="signIn()" class="btn btn-ghost" style="padding:8px 14px;font-size:.9rem">Sign in with Google</button></div>
+        <div id="auth-user" hidden style="align-items:center;gap:10px">
+          <span style="font-size:.85rem"><strong id="auth-name"></strong></span>
+          <button type="button" onclick="signOutUser()" class="btn btn-ghost" style="padding:6px 12px;font-size:.85rem">Sign out</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="page-intro">
+        <h1 class="display">Client dashboard</h1>
+        <p>Verify your company domain, choose your subscription and pay the tranches of your missions.</p>
+      </section>
+
+      <div id="guest-prompt" class="auth-prompt">
+        <p style="font-weight:600;color:var(--ink)">Sign in with Google to access your dashboard.</p>
+        <button type="button" class="btn btn-primary" onclick="signIn()">Sign in with Google</button>
+      </div>
+
+      <div id="dashboard" hidden>
+        <div class="card">
+          <h2 class="heading">1. Verify your company domain</h2>
+          <p style="font-size:.9rem;margin-bottom:12px">Create the file <code>https://your-domain.com/.well-known/aitn-verify.txt</code> containing the code below, then click Verify.</p>
+          <div class="field"><label for="d-domain">Domain (ex: acme.com)</label><input id="d-domain" type="text" placeholder="acme.com"></div>
+          <div class="field"><label for="d-code">Verification code</label><input id="d-code" type="text" readonly></div>
+          <button type="button" class="btn btn-primary" onclick="verifyDomain()">Verify domain</button>
+          <span id="d-status" class="status pending mt-12" hidden></span>
+        </div>
+
+        <div class="card">
+          <h2 class="heading">2. Choose your plan</h2>
+          <div class="row">
+            <button type="button" class="btn btn-ghost" onclick="subscribe('starter')">Starter – 49 € / month</button>
+            <button type="button" class="btn btn-ghost" onclick="subscribe('pro')">Pro – 199 € / month</button>
+          </div>
+          <p id="plan-status" class="mt-12" style="font-size:.9rem"></p>
+        </div>
+
+        <div class="card">
+          <h2 class="heading">3. My missions & payments</h2>
+          <div id="missions-container"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <footer>
+    <span>© 2026 AI Talent Network.</span>
+    <span><a href="index.html">Home</a> · <a href="mailto:contact@growthdatareferral.com">contact@growthdatareferral.com</a></span>
+  </footer>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+    import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+    import { getFirestore, doc, getDoc, setDoc, collection, getDocs, query, where, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAYNL33Lu7LcsjAdCkfnUtBGZlpPF4PB-k",
+      authDomain: "ai-talent-network.firebaseapp.com",
+      projectId: "ai-talent-network",
+      storageBucket: "ai-talent-network.firebasestorage.app",
+      messagingSenderId: "1038950298681",
+      appId: "1:1038950298681:web:0cfbbfab8db86eda0dc9e8"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const provider = new GoogleAuthProvider();
+    const WORKER = "https://stripe-payments.princessehoulda.workers.dev/";
+
+    const $ = s => document.querySelector(s);
+    window.signIn = async () => { try { await signInWithPopup(auth, provider); } catch(e) { alert(e.message); } };
+    window.signOutUser = async () => { await signOut(auth); };
+
+    let currentUser = null;
+
+    onAuthStateChanged(auth, async (user) => {
+      currentUser = user;
+      const guest = $("#guest-prompt"), dash = $("#dashboard");
+      if (user) {
+        guest.hidden = true; dash.hidden = false;
+        $("#auth-guest").style.display = "none";
+        $("#auth-user").hidden = false; $("#auth-user").style.display = "flex";
+        $("#auth-name").textContent = user.displayName || user.email;
+        const compRef = doc(db, "companies", user.uid);
+        const snap = await getDoc(compRef);
+        let code;
+        if (snap.exists() && snap.data().verifyCode) code = snap.data().verifyCode;
+        else {
+          code = "aitn-" + Math.random().toString(36).slice(2, 12);
+          await setDoc(compRef, { verifyCode: code, domainVerified: false, createdAt: serverTimestamp() }, { merge: true });
+        }
+        $("#d-code").value = code;
+        $("#plan-status").textContent = snap.exists() ? "Current plan: " + (snap.data().plan || "free") : "No active plan";
+        await loadMissions();
+      } else {
+        guest.hidden = false; dash.hidden = true;
+        $("#auth-guest").style.display = "block";
+        $("#auth-user").hidden = true;
+      }
+    });
+
+    window.verifyDomain = async () => {
+      const domain = $("#d-domain").value.trim().toLowerCase();
+      const code = $("#d-code").value.trim();
+      if (!domain) { alert("Enter your domain"); return; }
+      const status = $("#d-status");
+      status.hidden = false; status.className = "status pending mt-12"; status.textContent = "Verifying…";
+      try {
+        const res = await fetch(`${WORKER}/verify-domain`, {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ domain, expected: code })
+        });
+        const data = await res.json();
+        if (data.verified) {
+          await setDoc(doc(db, "companies", currentUser.uid), { domainVerified: true, domain }, { merge: true });
+          status.className = "status ok mt-12"; status.textContent = "Domain verified ✓";
+        } else {
+          status.className = "status pending mt-12"; status.textContent = "Not verified (" + (data.reason || "mismatch") + ")";
+        }
+      } catch (e) { status.textContent = "Error: " + e.message; }
+    };
+
+    window.subscribe = async (plan) => {
+      try {
+        const res = await fetch(`${WORKER}/create-subscription-checkout`, {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ uid: currentUser.uid, email: currentUser.email, plan })
+        });
+        const data = await res.json();
+        if (data.url) window.location.href = data.url;
+        else alert("Error: " + JSON.stringify(data.error));
+      } catch (e) { alert(e.message); }
+    };
+
+    async function loadMissions() {
+      const container = $("#missions-container");
+      try {
+        const snap = await getDocs(query(collection(db, "missions"), where("clientId", "==", currentUser.uid)));
+        if (snap.empty) { container.innerHTML = '<p style="font-size:.9rem;color:var(--muted)">No missions yet. <a href="missions.html">Post one</a>.</p>'; return; }
+        container.innerHTML = snap.docs.map(d => {
+          const m = d.data();
+          const status = m.status || "open";
+          const total = m.budgetTotal || 0;
+          return `<div class="mission-row">
+            <div class="mission-title">${m.title}</div>
+            <div class="mission-meta">Budget: ${m.budget} · Status: ${status}</div>
+            ${total && status === "in_progress" ? `<button class="btn btn-primary mt-12" onclick="payTranche('${d.id}', ${total}, 1)">Pay 30% tranche 1</button>` : ""}
+            ${total && status === "tranche_1_paid" ? `<button class="btn btn-primary mt-12" onclick="payTranche('${d.id}', ${total}, 2)">Pay 70% tranche 2</button>` : ""}
+          </div>`;
+        }).join("");
+      } catch (e) { container.innerHTML = '<p>Error: ' + e.message + '</p>'; }
+    }
+
+    window.payTranche = async (missionId, total, tranche) => {
+      const endpoint = tranche === 1 ? "/create-tranche-1" : "/create-tranche-2";
+      try {
+        const res = await fetch(WORKER + endpoint, {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ uid: currentUser.uid, missionId, budgetTotal: total, email: currentUser.email })
+        });
+        const data = await res.json();
+        if (data.clientSecret) alert("PaymentIntent created. Amount: " + (data.amount / 100) + "€. (Stripe.js à intégrer pour finaliser)");
+        else alert("Error: " + JSON.stringify(data.error));
+      } catch (e) { alert(e.message); }
+    };
+  </script>
+</body>
+</html>
