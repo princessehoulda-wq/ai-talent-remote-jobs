@@ -1,9 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6169639727086297"
-     crossorigin="anonymous"></script>
-     <meta name="google-adsense-account" content="ca-pub-6169639727086297">
+    <meta charset="UTF-8">
+    <meta name="google-adsense-account" content="ca-pub-6169639727086297">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6169639727086297"
+         crossorigin="anonymous"></script>
+
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-DZWQF0EQNC"></script>
     <script>
@@ -68,18 +70,6 @@
         }
 
         .page { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 24px; flex: 1; }
-
-        /* ---------- AdSense container ---------- */
-        .ad-slot {
-            margin: 36px 0;
-            padding: 12px;
-            border: 1px dashed var(--hairline);
-            border-radius: 10px;
-            background: var(--wash);
-            text-align: center;
-            overflow: hidden;
-        }
-        .ad-slot .adsbygoogle { display: block; min-height: 90px; }
 
         /* ---------- Header / nav ---------- */
         .masthead {
@@ -724,19 +714,6 @@
                 </ol>
             </section>
 
-            <!-- === AdSense slot (Home) === -->
-            <div class="ad-slot">
-                <ins class="adsbygoogle"
-                     style="display:block"
-                     data-ad-client="ca-pub-6169639727086297"
-                     data-ad-slot="4592466528"
-                     data-ad-format="auto"
-                     data-full-width-responsive="true"></ins>
-                <script>
-                     (adsbygoogle = window.adsbygoogle || []).push({});
-                </script>
-            </div>
-
             <section class="block" aria-labelledby="who-title">
                 <div class="block-intro">
                     <h2 class="heading" id="who-title">Who it is for</h2>
@@ -1084,7 +1061,6 @@
             { c:"business", p:"Neurai Labs", t:"Public Program Analyst", d:"Evaluate government service workflows, eligibility processes, and program outcomes. Test published claims against case data, map service workflows, and analyze who a program reaches. Requires experience in program evaluation, public administration, or municipal operations.", pay:"$60 – $90", unit:"hr", r:"Global", tags:["Contractor","Public Policy"], u: N+"intake-public-administration" },
             { c:"business", p:"micro1", t:"Freight Damage Claims Examiner", d:"Adjudicate freight damage claims using Carmack Amendment and OS&D standards. Review bills of lading, freight bills, and palletized load photo evidence. 1 opening.", pay:"$40 – $60", unit:"hr", r:"US only", tags:["Logistics","Contractor"], u: M+"15583619-1c91-4492-9a18-3fc0f8d1d654"+R+"&utm_source=referral&utm_medium=share&utm_campaign=job_referral" },
             { c:"business", p:"micro1", t:"Remote Business Analyst, Excel and Forecasting (US)", d:"Run realistic business tasks with AI agents (analysis, reporting, research, communications), check accuracy and completeness, and score results. Requires 5+ years in a business function, daily AI tool use, and access to Dots, Claude, and Grokbot. 100 openings.", pay:"$25 – $45", unit:"hr", r:"US only", tags:["Contractor","AI Evaluation"], u: M+"1acf4c88-0465-478a-9f26-5a1c6be1a6af"+R+"&utm_source=referral&utm_medium=share&utm_campaign=job_referral" },
-            { c:"business", p:"Axujobs", t:"Freelance Business Developer", d:"Identify companies actively hiring, reach hiring decision-makers, and schedule intro calls for AxuJobs. Europe-based, commission-only (25% first role, 10% ongoing). B2B outreach experience required.", pay:"25% – 10%", unit:"commission", r:"Europe", tags:["Freelance","Business Development","Commission-Only"], u: AX+"AXU-1103"+"&referralCode=HG92EOOP" },
 
             /* ----- Creative ----- */
             { c:"creative", p:"micro1", t:"Architect – BIM and Revit Specialist", d:"Review and refine AI-generated architectural content, BIM outputs, and construction documentation.", pay:"$30 – $50", unit:"hr", r:"Global", tags:["Revit / BIM"], u: M+"ab87db4e-6c29-4eed-afce-c5da671bd6e6"+R },
@@ -1207,10 +1183,12 @@
         }[ch]));
 
         /* ---------- Favorites state ---------- */
+        // Set by the Firebase module below (signed-in user and their saved job IDs)
         let currentUser = null;
         let favoriteIds = new Set();
         let currentPageName = "home";
 
+        // Stable ID for a job, used to save it as a favorite
         function offerId(o) {
             const base = [o.p, o.t, o.u || ""].join("|");
             let h = 5381;
@@ -1229,6 +1207,7 @@
 
         async function toggleFavorite(id) {
             if (!currentUser) {
+                // Open the Google sign-in popup directly from the click
                 if (window.googleSignIn) window.googleSignIn();
                 return;
             }
@@ -1253,6 +1232,7 @@
             if (currentPageName === "favorites") renderFavorites();
         }
 
+        // Called by the Firebase module
         window.setCurrentUser = (user) => {
             currentUser = user;
             refreshViews();
@@ -1270,6 +1250,7 @@
 
                 if (!data || !data.jobs) return;
 
+                // On map les catégories d'OpenTrain vers VOS catégories
                 const categoryMap = {
                     "coding-software": "tech",
                     "medical-health": "health",
@@ -1281,6 +1262,7 @@
                 };
 
                 const formattedOffers = data.jobs.map(job => {
+                    // 1. Formater le paiement (ex: $60 - $100)
                     let payText = "Competitive";
                     if (job.pay && job.pay.hourlyMin && job.pay.hourlyMax) {
                         payText = `$${job.pay.hourlyMin} – $${job.pay.hourlyMax}`;
@@ -1290,6 +1272,7 @@
                         payText = `$${job.pay.hourlyMin}`;
                     }
 
+                    // 2. Formater la région (ex: "US only" ou "Global")
                     let region = "Global";
                     if (job.countries && job.countries.length > 0) {
                         if (job.countries.includes("US") && job.countries.length < 10) {
@@ -1301,6 +1284,7 @@
                         }
                     }
 
+                    // 3. Assigner la catégorie (par défaut "tech")
                     const cat = categoryMap[job.category] || "tech";
 
                     return {
@@ -1316,6 +1300,7 @@
                     };
                 });
 
+                // On ajoute les nouvelles offres à notre tableau existant
                 OFFERS.push(...formattedOffers);
 
             } catch (error) {
@@ -1444,6 +1429,8 @@
         }
 
         /* ---------- Search ---------- */
+        // Every word typed must appear somewhere in the offer (title, description,
+        // platform, location, pay, badges, or category name).
         function matchesSearch(o, term) {
             if (!term) return true;
             const haystack = [
@@ -1465,6 +1452,7 @@
         let activePlatform = "all";
         const searchInput = $("#offer-search");
 
+        // Offers of the current category only (used for platform counts)
         function offersInCategory() {
             return activeCategory === "all" ? OFFERS : OFFERS.filter(o => o.c === activeCategory);
         }
@@ -1476,6 +1464,7 @@
 
             const names = Object.keys(counts).sort((a, b) => a.localeCompare(b));
 
+            // If the selected platform does not exist in this category, reset it
             if (activePlatform !== "all" && activePlatform !== "more" && !counts[activePlatform]) {
                 activePlatform = "all";
             }
@@ -1492,6 +1481,7 @@
         function renderList() {
             const term = searchInput.value.trim().toLowerCase();
 
+            // "More opportunities" platform: show the application cards instead of listings
             if (activePlatform === "more") {
                 const matches = MORE_OFFERS
                     .map((o, i) => ({ o, i }))
@@ -1534,6 +1524,7 @@
             renderList();
         }
 
+        // Platform buttons: clicking one filters the list without changing the page
         $("#platform-chips").addEventListener("click", (e) => {
             const button = e.target.closest("button[data-platform]");
             if (!button) return;
@@ -1544,12 +1535,14 @@
 
         searchInput.addEventListener("input", renderList);
 
+        // One click handler for all "Save" buttons (Explore and Favorites)
         document.addEventListener("click", (e) => {
             const button = e.target.closest("button[data-fav]");
             if (!button) return;
             toggleFavorite(button.dataset.fav);
         });
 
+        // One submit handler for all "More opportunities" application forms
         $("#explore-list").addEventListener("submit", async (e) => {
             if (!e.target.classList.contains("more-form")) return;
             e.preventDefault();
@@ -1656,6 +1649,8 @@
             window.scrollTo(0, 0);
         }
 
+        // Charge les offres OpenTrain AVANT d'afficher la page.
+        // Si l'API est lente ou indisponible, le site s'affiche quand même après 8 secondes.
         Promise.race([
             fetchOpenTrainJobs(),
             new Promise(resolve => setTimeout(resolve, 8000))
@@ -1713,6 +1708,7 @@
         await signOut(auth);
       };
 
+      // Saves the current user's favorite job IDs in Firestore: users/{uid}
       window.saveFavorites = async (ids) => {
         const user = auth.currentUser;
         if (!user) throw new Error("Not signed in");
